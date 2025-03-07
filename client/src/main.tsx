@@ -1,31 +1,13 @@
+import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import './index.css';
+import './styles/index.css';
+import App from './App';
 
-import App from './App.tsx';
-import Welcome from './pages/Welcome.tsx';
-import ErrorPage from './pages/ErrorPage.tsx';
-import Login from './pages/Login.tsx';
-
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <App />,
-    errorElement: <ErrorPage />,
-    children: [
-      {
-        index: true,
-        element: <Welcome />
-      }, 
-      {
-        path: '/login',
-        element: <Login />
-      }
-    ]
-  }
-])
-
-const rootElement = document.getElementById('root');
-if (rootElement) {
-  ReactDOM.createRoot(rootElement).render(<RouterProvider router={router} />);
-}
+const root = ReactDOM.createRoot(
+  document.getElementById('root') as HTMLElement
+);
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
