@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useMutation } from '@apollo/client';
 import Auth from '../utils/auth';
-import { CREATE_USER } from '../utils/mutations';
 
 function Signup(props) {
   const [formState, setFormState] = useState({ username: '', password: '' });
-  const [createUser, { error }] = useMutation(CREATE_USER);
 
   const handleFormSubmit = async (event) => {
     event.preventDefault();
