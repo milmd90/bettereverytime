@@ -1,9 +1,8 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import Auth from '../../utils/auth';
 
 const LoginSignup = () => {
-  const logout = (event) => {
+  const logout = (event: any) => {
     event.preventDefault();
     Auth.logout();
   };

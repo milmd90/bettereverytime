@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, MouseEvent } from 'react';
 import {
   IStringData,
   IChordTab,
@@ -12,9 +12,9 @@ import {
 import {
   getQualityFromAbbrev
 } from '../../../helpers/abbreviations';
-import {
-  convertPitchToTone
-} from '../../../helpers/pitchTones';
+// import {
+//   convertPitchToTone
+// } from '../../../helpers/pitchTones';
 import { IChordParams } from './Chord';
 import TabDetail from './TabDetail';
 
@@ -22,7 +22,7 @@ import TabDetail from './TabDetail';
 function Cell(props: {
   data: IStringData
   showColors: boolean
-}): any {
+}): React.ReactElement {
   const { tone, fret } = props.data;
   const className = tone === null || !props.showColors ? '' : `tone-${tone}`;
   const cellValue = fret === null ? '-' : fret;
@@ -42,7 +42,7 @@ function Display(props: {
   const {
     root,
     type: abbrev,
-    shape,
+    // shape,
     position,
     option,
     voicing
@@ -50,7 +50,7 @@ function Display(props: {
 
   const [showDetail, setShowDetail] = useState(false);
 
-  const tone = convertPitchToTone(root);
+  // const tone = convertPitchToTone(root);
   const type = getQualityFromAbbrev(abbrev);
 
   // const { loading, data } = useQuery(QUERY_CHORDS, {
@@ -61,7 +61,11 @@ function Display(props: {
   // });
 
   // if (loading || !data || !data.chords || data.chords.length === 0 || tone === null) {
+  const data = {
+    chords:[]
+  };
 
+  // eslint-disable-next-line no-constant-condition
   if (true) {
     props.onChange(emptyTab);
     return (
@@ -92,7 +96,7 @@ function Display(props: {
   const renderTab = variationArray[voicingIndex];
   props.onChange(renderTab);
 
-  const setDetailPosition = (e: any) => {
+  const setDetailPosition = (_d: any, e: MouseEvent): void => {
     const details = Array.from(document.getElementsByClassName('tab-detail') as HTMLCollectionOf<HTMLElement>)
     details.forEach((detail) => {
       detail.style.left = e.pageX + 20 + 'px';
