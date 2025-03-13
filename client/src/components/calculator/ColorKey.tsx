@@ -1,5 +1,3 @@
-import React from 'react';
-
 const definedTones = [{
   degree: "root",
   offset: 0,

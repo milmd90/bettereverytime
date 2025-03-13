@@ -9,7 +9,7 @@ interface UserAttributes {
 
 interface UserCreationAttributes extends Optional<UserAttributes, 'id'> {}
 
-export class UserModel extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
+export class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
   public id!: number;
   public username!: string;
   public password!: string;
@@ -24,8 +24,8 @@ export class UserModel extends Model<UserAttributes, UserCreationAttributes> imp
   }
 }
 
-export function UserFactory(sequelize: Sequelize): typeof UserModel {
-  UserModel.init(
+export function UserFactory(sequelize: Sequelize): typeof User {
+  User.init(
     {
       id: {
         type: DataTypes.INTEGER,
@@ -45,15 +45,15 @@ export function UserFactory(sequelize: Sequelize): typeof UserModel {
       tableName: 'users',
       sequelize,
       hooks: {
-        beforeCreate: async (user: UserModel) => {
+        beforeCreate: async (user: User) => {
           await user.setPassword(user.password);
         },
-        beforeUpdate: async (user: UserModel) => {
+        beforeUpdate: async (user: User) => {
           await user.setPassword(user.password);
         },
       }
     }
   );
 
-  return UserModel;
+  return User;
 }

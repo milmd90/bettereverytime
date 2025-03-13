@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ColorKey from '../components/calculator/ColorKey';
 import Fretboard from '../components/fretboard';
 import { transposeScale } from '../helpers/scales';

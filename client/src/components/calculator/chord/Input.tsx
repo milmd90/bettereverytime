@@ -1,4 +1,3 @@
-import React from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowsSpin } from '@fortawesome/free-solid-svg-icons';
 import { IChordParams } from '../chord/Chord';
@@ -61,7 +60,7 @@ function Input(props: {
       voicing,
     });
   }
-  const onChangeOption = (e: any) => {
+  const onChangeOption = (_e: any) => {
     onChange({
       root,
       type,
@@ -71,7 +70,7 @@ function Input(props: {
       voicing: 0,
     });
   }
-  const onChangeVoicing = (e: any) => {
+  const onChangeVoicing = (_e: any) => {
     onChange({
       root,
       type,

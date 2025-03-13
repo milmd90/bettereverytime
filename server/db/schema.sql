@@ -1,5 +1,5 @@
 -- DROP DATABASE
-DROP DATABASE IF EXISTS prodbymiller;
+DROP DATABASE IF EXISTS bettereverytime;
 
 -- CREATE DATABASE
-CREATE DATABASE prodbymiller;
+CREATE DATABASE bettereverytime;

@@ -130,7 +130,7 @@ export default function Fretboard(props: {
             fretDoubleMarkers={[12]}
           />
           <div className="fretboard-strings">
-            {tabStrings.map((tabString, i) =>
+            {tabStrings.map((tabString, _i) =>
               <FretboardString
                 key={tabString}
                 start={props.start}
