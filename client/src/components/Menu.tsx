@@ -4,7 +4,6 @@ import { HashLink } from 'react-router-hash-link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCaretDown, faCaretRight } from '@fortawesome/free-solid-svg-icons';
 
-
 function MenuDropdown(props: {
   open: boolean,
   onClick: () => void,
@@ -71,13 +70,14 @@ function MenuDropdown(props: {
 }
 
 function Menu(props: {
+  ref: any,
   open: boolean,
   onClick: () => void,
 }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
-    <div id="menu" className={`${props.open ? 'show' : 'hide'}`}>
+    <div id="menu" className={`${props.open ? 'show' : 'hide'}`} ref={props.ref}>
       <Link to='/' id='menu-home' className='menu-item' onClick={props.onClick}>
         Home
       </Link>
