@@ -1,4 +1,4 @@
-function Profile(props) {
+function Profile() {
   return (
     <div id='profile' className="container">
       <h2>Profile</h2>

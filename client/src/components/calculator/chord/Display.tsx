@@ -96,14 +96,14 @@ function Display(props: {
   const renderTab = variationArray[voicingIndex];
   props.onChange(renderTab);
 
-  const setDetailPosition = (_d: any, e: MouseEvent): void => {
+  const setDetailPosition = (e: MouseEvent): void => {
     const details = Array.from(document.getElementsByClassName('tab-detail') as HTMLCollectionOf<HTMLElement>)
     details.forEach((detail) => {
       detail.style.left = e.pageX + 20 + 'px';
       detail.style.top = e.pageY + 20 + 'px';
     });
   }
-  document.addEventListener('mousemove', setDetailPosition);
+  // document.addEventListener('mousemove', setDetailPosition);
 
   return (
     <div className="display">

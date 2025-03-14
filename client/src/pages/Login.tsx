@@ -1,27 +1,24 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Auth from '../utils/auth';
+// import Auth from '../utils/auth.tsx';
 
 const error = undefined;
 
-function Signup(props) {
+function Login() {
   const [formState, setFormState] = useState({ username: '', password: '' });
 
-  const handleFormSubmit = async (event) => {
-    event.preventDefault();
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement >) => {
+    e.preventDefault();
     try {
-      const mutationResponse = await createUser({
-        variables: { ...formState },
-      });
-      const token = mutationResponse.data.createUser.token;
-      Auth.login(token);
-    } catch (error) {
-      // console.log(error);
+
+      // Auth.login(token);
+    } catch (e) {
+      // console.log(e);
     }
   };
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement >) => {
+    const { name, value } = e.target;
     setFormState({
       ...formState,
       [name]: value,
@@ -29,8 +26,8 @@ function Signup(props) {
   };
 
   return (
-    <div id='signup' className="container">
-      <h2>Signup</h2>
+    <div id='login' className="container">
+      <h2>Login</h2>
       <form className='column' onSubmit={handleFormSubmit}>
         <div className="item center">
           <label htmlFor="username">Username:</label>
@@ -55,21 +52,19 @@ function Signup(props) {
         {error ? (
           <div className='item center'>
             <p className="error-message">
-              {error.message}
+              {error}
             </p>
           </div>
         ) : null}
         <div className='item center'>
-          <button type="submit">Submit</button>
+          <button className='' type="submit">Submit</button>
         </div>
         <div className='item center'>
-          <Link to="/login" >
-            Go to Login
-          </Link>
+          <Link to="/signup">Go to Signup</Link>
         </div>
       </form>
     </div>
   );
 }
 
-export default Signup;
+export default Login;

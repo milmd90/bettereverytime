@@ -1,7 +1,6 @@
-import React from 'react';
 import Footer from '../components/Footer';
 
-function Home(props) {
+function Home() {
   return (
     <div id='home' className="container">
       <div className='item center'>

@@ -1,14 +1,14 @@
-import React, { useRef, useEffect } from "react";
+import { useRef, useEffect, MutableRefObject, ReactElement } from "react";
 
 /**
  * Hook that calls onClick if clicks outside of the passed ref
  */
-function useOutsideClick(ref, onClick, omitElements) {
+function useOutsideClick(ref: MutableRefObject<ReactElement>, onClick: () => void, omitElements: string[]) {
   useEffect(() => {
-    function handleClickOutside(event) {
+    function handleClickOutside(event: React.MouseEvent) {
       let skip = false;
-      omitElements.forEach((omit) => {
-        const match = !!event.target.closest(omit);
+      omitElements.forEach((omit: string) => {
+        const match = !!(event.target as HTMLElement).closest(omit);
         skip = skip || match;
       })
       if (!skip && ref.current && !ref.current.contains(event.target)) {
@@ -24,8 +24,12 @@ function useOutsideClick(ref, onClick, omitElements) {
   }, [ref]);
 }
 
-function OutsideClick(props) {
-  const wrapperRef = useRef(null);
+function OutsideClick(props: {
+  onClick: () => unknown,
+  omitElements: string[],
+  children: React.ReactElement
+}) {
+  const wrapperRef: MutableRefObject<ReactElement> = useRef(null);
   useOutsideClick(wrapperRef, props.onClick, props.omitElements);
   return <div ref={wrapperRef}>{props.children}</div>;
 }

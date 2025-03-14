@@ -1,23 +1,26 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Auth from '../utils/auth';
+// import Auth from '../utils/auth';
 
 const error = undefined;
 
-function Login(props) {
+function Signup() {
   const [formState, setFormState] = useState({ username: '', password: '' });
 
-  const handleFormSubmit = async (event) => {
+  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement >) => {
     event.preventDefault();
     try {
-
-      Auth.login(token);
-    } catch (e) {
-      // console.log(e);
+      // const mutationResponse = await createUser({
+      //   variables: { ...formState },
+      // });
+      // const token = mutationResponse.data.createUser.token;
+      // Auth.login(token);
+    } catch (error) {
+      // console.log(error);
     }
   };
 
-  const handleChange = (event) => {
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement >) => {
     const { name, value } = event.target;
     setFormState({
       ...formState,
@@ -26,8 +29,8 @@ function Login(props) {
   };
 
   return (
-    <div id='login' className="container">
-      <h2>Login</h2>
+    <div id='signup' className="container">
+      <h2>Signup</h2>
       <form className='column' onSubmit={handleFormSubmit}>
         <div className="item center">
           <label htmlFor="username">Username:</label>
@@ -52,19 +55,21 @@ function Login(props) {
         {error ? (
           <div className='item center'>
             <p className="error-message">
-              {error.message}
+              {error}
             </p>
           </div>
         ) : null}
         <div className='item center'>
-          <button className='' type="submit">Submit</button>
+          <button type="submit">Submit</button>
         </div>
         <div className='item center'>
-          <Link to="/signup">Go to Signup</Link>
+          <Link to="/login" >
+            Go to Login
+          </Link>
         </div>
       </form>
     </div>
   );
 }
 
-export default Login;
+export default Signup;
