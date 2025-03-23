@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Header from './components/header/Header';
-import OutsideClick from './components/OutsideClick';
 import Menu from './components/Menu';
 import {
   Home,
@@ -13,29 +12,30 @@ import {
   Signup,
   Profile,
   NoMatch
-} from './pages';
+} from './pages/index.ts';
+import { useOutsideClick } from './components/OutsideClick.tsx';
 
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const ref = useOutsideClick(() => {
+    setMenuOpen(false)
+  });
+
   return (
       <BrowserRouter>
         <div id="app">
           <Header
-            title='Matthew Miller'
+            title='Better Every Time'
             onMenuClick={() => { setMenuOpen(!menuOpen) }}
           />
           <div id='main'>
-            <OutsideClick
-              onClick={() => { setMenuOpen(false) }}
-              omitElements={['#menu-button']}
-            >
               <Menu
+                ref={ref}
                 open={menuOpen}
                 onClick={() => setMenuOpen(false)}
               />
-            </OutsideClick>
             <div className='page'>
               <Routes>
                 <Route

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Display from './Display';
 import Input from './Input';
 import { IChordTab } from '../../../helpers/common';

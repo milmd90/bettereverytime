@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ColorKey from '../components/calculator/ColorKey';
 import Fretboard from '../components/fretboard';
 import { transposeScale } from '../helpers/scales';
@@ -6,20 +6,21 @@ import { pitchDifference } from '../helpers/pitchTones';
 
 export default function Scales() {
   const [key, setKey] = useState('D');
-  const [keyType, setKeyType] = useState('Major');
+  // const [keyType, setKeyType] = useState('Major');
+  const keyType: 'Major' | 'Minor' = 'Major';
   const startFret = 1;
   const endFret = 18;
 
-  function onKeyChange(v: any) {
+  function onKeyChange(v: React.ChangeEvent<HTMLSelectElement>) {
     setKey(v.target.value);
   }
 
-  function onKeyTypeChange(v: any) {
-    setKeyType(v.target.value);
-  }
+  // function onKeyTypeChange(v: any) {
+  //   setKeyType(v.target.value);
+  // }
 
   function getTransposeValue(): number {
-    let value = pitchDifference('D', key);
+    const value = pitchDifference('D', key);
     if (!value) return 0;
     return keyType === 'Minor' ? value + 3 : value;
   }

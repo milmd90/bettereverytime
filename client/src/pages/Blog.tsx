@@ -1,6 +1,4 @@
-import React from 'react';
-
-function Blog(props) {
+function Blog() {
   return (
     <div id='blog' className="container">
       <h2>Blog</h2>

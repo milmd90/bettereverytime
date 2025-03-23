@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import LoginSignup from './LoginSignup';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -21,7 +20,7 @@ function Header(props: {
         </h1>
       </span>
       <span id='header-right'>
-        {/* <LoginSignup /> */}
+        <LoginSignup />
       </span>
     </div>
   );

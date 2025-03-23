@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-function NoMatch(props) {
+function NoMatch() {
   return (
     <div id='no-match' className="container">
       <h2>Error</h2>

@@ -1,26 +1,30 @@
-import React, { useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Auth from '../utils/auth';
+import Auth from '../utils/auth.ts';
+import { login } from "../api/authAPI.tsx";
 
 const error = undefined;
 
-function Login(props) {
-  const [formState, setFormState] = useState({ username: '', password: '' });
+function Login() {
+  const [loginData, setLoginData] = useState({
+    username: '',
+    password: ''
+  });
 
-  const handleFormSubmit = async (event) => {
-    event.preventDefault();
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
     try {
-
-      Auth.login(token);
-    } catch (e) {
-      // console.log(e);
+      const data = await login(loginData);
+      Auth.login(data.token);
+    } catch (err) {
+      console.error('Failed to login', err);
     }
   };
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormState({
-      ...formState,
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement >) => {
+    const { name, value } = e.target;
+    setLoginData({
+      ...loginData,
       [name]: value,
     });
   };
@@ -28,14 +32,14 @@ function Login(props) {
   return (
     <div id='login' className="container">
       <h2>Login</h2>
-      <form className='column' onSubmit={handleFormSubmit}>
+      <form className='column' onSubmit={handleSubmit}>
         <div className="item center">
           <label htmlFor="username">Username:</label>
           <input
             placeholder="username"
-            name="username"
-            type="username"
-            id="username"
+            type='text'
+            name='username'
+            value={loginData.username || ''}
             onChange={handleChange}
           />
         </div>
@@ -43,16 +47,16 @@ function Login(props) {
           <label htmlFor="pwd">Password:</label>
           <input
             placeholder="password"
-            name="password"
-            type="password"
-            id="password"
+            type='password'
+            name='password'
+            value={loginData.password || ''}
             onChange={handleChange}
           />
         </div>
         {error ? (
           <div className='item center'>
             <p className="error-message">
-              {error.message}
+              {error}
             </p>
           </div>
         ) : null}

@@ -1,6 +1,4 @@
-import React from 'react';
-
-function MusicTheory(props) {
+function MusicTheory(): React.ReactElement {
   return (
     <div id='music-theory' className="container center">
       <h2>Music Theory</h2>
