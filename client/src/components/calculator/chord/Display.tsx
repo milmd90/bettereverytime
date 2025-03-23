@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useQuery } from '@apollo/client';
+import { QUERY_CHORDS } from '../../../utils/queries';
 import {
   IStringData,
   IChordTab,
@@ -53,16 +55,14 @@ function Display(props: {
   const tone = convertPitchToTone(root);
   const type = getQualityFromAbbrev(abbrev);
 
-  // const { loading, data } = useQuery(QUERY_CHORDS, {
-  //   variables: {
-  //     shape,
-  //     type,
-  //   },
-  // });
+  const { loading, data } = useQuery(QUERY_CHORDS, {
+    variables: {
+      shape,
+      type,
+    },
+  });
 
-  // if (loading || !data || !data.chords || data.chords.length === 0 || tone === null) {
-
-  if (true) {
+  if (loading || !data || !data.chords || data.chords.length === 0 || tone === null) {
     props.onChange(emptyTab);
     return (
       <div className="display">

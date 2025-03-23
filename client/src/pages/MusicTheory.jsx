@@ -1,5 +1,3 @@
-import React from 'react';
-
 function MusicTheory(props) {
   return (
     <div id='music-theory' className="container center">

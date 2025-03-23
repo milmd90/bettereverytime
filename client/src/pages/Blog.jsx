@@ -1,5 +1,3 @@
-import React from 'react';
-
 function Blog(props) {
   return (
     <div id='blog' className="container">
