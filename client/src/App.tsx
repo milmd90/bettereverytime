@@ -27,7 +27,7 @@ function App() {
       <BrowserRouter>
         <div id="app">
           <Header
-            title='Matthew Miller'
+            title='Better Every Time'
             onMenuClick={() => { setMenuOpen(!menuOpen) }}
           />
           <div id='main'>
