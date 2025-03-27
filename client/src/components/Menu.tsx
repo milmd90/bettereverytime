@@ -70,20 +70,16 @@ function MenuDropdown(props: {
 }
 
 function Menu(props: {
-  ref: any,
   open: boolean,
   onClick: () => void,
 }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
-    <div id="menu" className={`${props.open ? 'show' : 'hide'}`} ref={props.ref}>
+    <div id="menu" className={`${props.open ? 'show' : 'hide'}`}>
       <Link to='/' id='menu-home' className='menu-item' onClick={props.onClick}>
         Home
       </Link>
-      {/* <Link to='/blog' id='menu-blog' className='menu-item' onClick={props.onClick}>
-        Blog
-      </Link> */}
       <Link to='/tabulator' id='menu-tabulator' className='menu-item' onClick={props.onClick}>
         Tabulator
       </Link>

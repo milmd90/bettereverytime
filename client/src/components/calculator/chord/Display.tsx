@@ -1,4 +1,6 @@
 import { useState, MouseEvent } from 'react';
+import { useQuery } from '@apollo/client';
+import { QUERY_CHORDS } from '../../../utils/queries';
 import {
   IStringData,
   IChordTab,
@@ -12,9 +14,9 @@ import {
 import {
   getQualityFromAbbrev
 } from '../../../helpers/abbreviations';
-// import {
-//   convertPitchToTone
-// } from '../../../helpers/pitchTones';
+import {
+  convertPitchToTone
+} from '../../../helpers/pitchTones';
 import { IChordParams } from './Chord';
 import TabDetail from './TabDetail';
 
@@ -42,7 +44,7 @@ function Display(props: {
   const {
     root,
     type: abbrev,
-    // shape,
+    shape,
     position,
     option,
     voicing
@@ -50,23 +52,17 @@ function Display(props: {
 
   const [showDetail, setShowDetail] = useState(false);
 
-  // const tone = convertPitchToTone(root);
+  const tone = convertPitchToTone(root);
   const type = getQualityFromAbbrev(abbrev);
 
-  // const { loading, data } = useQuery(QUERY_CHORDS, {
-  //   variables: {
-  //     shape,
-  //     type,
-  //   },
-  // });
+  const { loading, data } = useQuery(QUERY_CHORDS, {
+    variables: {
+      shape,
+      type,
+    },
+  });
 
-  // if (loading || !data || !data.chords || data.chords.length === 0 || tone === null) {
-  const data = {
-    chords:[]
-  };
-
-  // eslint-disable-next-line no-constant-condition
-  if (true) {
+  if (loading || !data || !data.chords || data.chords.length === 0 || tone === null) {
     props.onChange(emptyTab);
     return (
       <div className="display">
@@ -103,7 +99,7 @@ function Display(props: {
       detail.style.top = e.pageY + 20 + 'px';
     });
   }
-  // document.addEventListener('mousemove', setDetailPosition);
+  document.addEventListener('mousemove', setDetailPosition);
 
   return (
     <div className="display">

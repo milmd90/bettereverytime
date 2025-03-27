@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useMutation } from '@apollo/client';
 import Auth from '../utils/auth';
-import { signUp } from "../api/authAPI.tsx";
-
-const error = undefined;
+import { CREATE_USER } from '../utils/mutations';
 
 function Signup() {
   const [loginData, setLoginData] = useState({
@@ -11,14 +10,18 @@ function Signup() {
     email: '',
     password: ''
   });
+  const [createUser, { error }] = useMutation(CREATE_USER);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement >) => {
     event.preventDefault();
     try {
-      const data = await signUp(loginData);
-      Auth.login(data.token);
+      const mutationResponse = await createUser({
+        variables: { ...loginData },
+      });
+      const token = mutationResponse.data.createUser.token;
+      Auth.login(token);
     } catch (error) {
-      console.error('Failed to sign up', err);
+      console.error('Failed to sign up', error);
     }
   };
 
@@ -67,7 +70,7 @@ function Signup() {
         {error ? (
           <div className='item center'>
             <p className="error-message">
-              {error}
+              {error.message}
             </p>
           </div>
         ) : null}

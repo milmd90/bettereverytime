@@ -1,9 +1,8 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useMutation } from '@apollo/client';
+import { LOGIN } from '../utils/mutations';
 import Auth from '../utils/auth.ts';
-import { login } from "../api/authAPI.tsx";
-
-const error = undefined;
 
 function Login() {
   const [loginData, setLoginData] = useState({
@@ -11,13 +10,18 @@ function Login() {
     password: ''
   });
 
+  const [login, { error }] = useMutation(LOGIN);
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const data = await login(loginData);
-      Auth.login(data.token);
-    } catch (err) {
-      console.error('Failed to login', err);
+      const mutationResponse = await login({
+        variables: { ...loginData },
+      });
+      const token = mutationResponse.data.login.token;
+      Auth.login(token);
+    } catch (e) {
+      // console.log(e);
     }
   };
 
@@ -56,7 +60,7 @@ function Login() {
         {error ? (
           <div className='item center'>
             <p className="error-message">
-              {error}
+              {error.message}
             </p>
           </div>
         ) : null}
