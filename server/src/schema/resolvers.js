@@ -1,6 +1,6 @@
 import { ApolloError, AuthenticationError } from 'apollo-server-express';
-import { Chord, User } from '../models';
-import { signToken } from '../services/auth-service';
+import { Chord, User } from '../models/index.js';
+import { signToken } from '../services/auth-service.js';
 
 const resolvers = {
   Query: {
