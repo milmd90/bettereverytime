@@ -1,6 +1,6 @@
 import { seedUsers } from './user-seeds.js';
 import { seedChords } from './chord-seeds.js';
-import { sequelize } from '../models/index';
+import sequelize from '../config/connection.js';
 
 const seedAll = async (): Promise<void> => {
   try {

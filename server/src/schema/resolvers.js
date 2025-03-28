@@ -1,6 +1,6 @@
-const { ApolloError, AuthenticationError } = require('apollo-server-express');
-const { Chord, User } = require('../models');
-const { signToken } = require('../middleware/auth')
+import { ApolloError, AuthenticationError } from 'apollo-server-express';
+import { Chord, User } from '../models';
+import { signToken } from '../services/auth-service';
 
 const resolvers = {
   Query: {
@@ -62,4 +62,4 @@ const resolvers = {
   }
 };
 
-module.exports = resolvers;
+export default resolvers;
