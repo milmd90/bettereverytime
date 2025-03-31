@@ -5,9 +5,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 interface JwtPayload {
-  _id: unknown;
   username: string;
-  email: string,
 }
 
 export const authenticateToken = ({ req }: { req: Request }) => {
@@ -32,8 +30,8 @@ export const authenticateToken = ({ req }: { req: Request }) => {
   return req;
 };
 
-export const signToken = (username: string, email: string, _id: unknown) => {
-  const payload = { username, email, _id };
+export const signToken = (username: string) => {
+  const payload = { username };
   const secretKey: any = process.env.JWT_SECRET_KEY;
 
   return jwt.sign({data: payload}, secretKey, { expiresIn: '2h' });

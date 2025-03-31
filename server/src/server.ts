@@ -31,11 +31,13 @@ const startApolloServer = async () => {
   app.use(express.urlencoded({ extended: false }));
   app.use(express.json());
 
-  app.use('/graphql', expressMiddleware(server as any,
-    {
-      context: authenticateToken as any
-    }
-  ));
+  app.use('/graphql', expressMiddleware(server as any));
+
+  // app.use('/graphql', expressMiddleware(server as any,
+  //   {
+  //     context: authenticateToken as any
+  //   }
+  // ));
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, '../client/build')));
@@ -52,6 +54,7 @@ const startApolloServer = async () => {
     }
     app.listen(PORT, () => {
       console.log(`Server is listening on port ${PORT}`);
+      console.log(`Use GraphQL at http://localhost:${PORT}/graphql`);
     });
   });
 };
