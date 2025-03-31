@@ -1,12 +1,8 @@
 import { seedUsers } from './user-seeds.js';
 import { seedChords } from './chord-seeds.js';
-import sequelize from '../config/connection.js';
 
-const seedAll = async (): Promise<void> => {
+export const seedAll = async (): Promise<void> => {
   try {
-    await sequelize.sync({ force: true });
-    console.log('\n----- DATABASE SYNCED -----\n');
-
     await seedUsers();
     console.log('\n----- USERS SEEDED -----\n');
     
@@ -19,5 +15,3 @@ const seedAll = async (): Promise<void> => {
     process.exit(1);
   }
 };
-
-seedAll();

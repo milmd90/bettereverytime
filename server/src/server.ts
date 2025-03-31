@@ -3,6 +3,9 @@ import path from 'path';
 
 import sequelize from './config/connection.js';
 
+//
+const RECREATE_DATABASE = true;
+
 import {
   ApolloServer,
 } from '@apollo/server';
@@ -12,6 +15,7 @@ import {
 import { typeDefs, resolvers } from './schema/index.js';
 
 import { authenticateToken } from './services/auth-service.js';
+import { seedAll } from './seeds/index.js';
 
 const PORT = process.env.PORT || 3001;
 const app = express();
@@ -41,7 +45,11 @@ const startApolloServer = async () => {
     res.sendFile(path.join(__dirname, '../client/build/index.html'));
   });
 
-  sequelize.sync({force: true}).then(() => {
+  sequelize.sync({force: RECREATE_DATABASE}).then(async () => {
+    if (RECREATE_DATABASE) {
+      await seedAll();
+      console.log("SEEDED DATABASE")
+    }
     app.listen(PORT, () => {
       console.log(`Server is listening on port ${PORT}`);
     });
