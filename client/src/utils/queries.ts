@@ -5,7 +5,13 @@ export const QUERY_CHORDS = gql`
     chords(type: $type, shape: $shape) {
       type
       shape
-      frets 
+      first
+      second
+      third
+      fourth
+      fifth
+      sixth
+      user_id 
     }
   }
 `;

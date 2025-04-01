@@ -2,18 +2,22 @@ import { gql } from 'apollo-server-express';
 
 const typeDefs = gql`
   type Chord {
-    _id: ID
+    id: ID
     type: String
     shape: String
-    frets: [Int]
-    user: User
+    first: Int
+    second: Int
+    third: Int
+    fourth: Int
+    fifth: Int
+    sixth: Int
+    user_id: ID
   }
   type User {
-    _id: ID
+    id: ID
     username: String
     password: String
     userType: String
-    chords: [Chord]
   }
   type Auth {
     token: ID

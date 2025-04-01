@@ -10,7 +10,7 @@ const resolvers = {
       //@ts-ignore
       if (shape) params.shape = shape;
       //@ts-ignore
-      if (type) params.type = shape;
+      if (type) params.type = type;
       return Chord.findAll({
         where: params
       });

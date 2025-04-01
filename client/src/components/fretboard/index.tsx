@@ -3,9 +3,9 @@ import { tabStrings, IScale, TabString, getStringPitch } from "../../helpers/com
 import { useEffect, useState } from "react";
 
 function range(min: number, max: number) {
-  var len = max - min + 1;
-  var arr = [];
-  for (var i = 0; i < len; i++) {
+  const len = max - min + 1;
+  const arr = [];
+  for (let i = 0; i < len; i++) {
     arr[i] = min + i;
   }
   return arr;
@@ -68,7 +68,7 @@ function Frets(props: {
   fretDoubleMarkers: number[],
 }) {
   const frets = range(props.start, props.end).map((i) => {
-    let fretMarkers = [];
+    const fretMarkers = [];
     if (props.fretDoubleMarkers.includes(i)) {
       fretMarkers.push(<div key={1} className='fret-marker'>{'\u2022'}</div>);
       fretMarkers.push(<div key={2} className='fret-marker'>{'\u2022'}</div>);

@@ -3,9 +3,6 @@ import path from 'path';
 
 import sequelize from './config/connection.js';
 
-//
-const RECREATE_DATABASE = true;
-
 import {
   ApolloServer,
 } from '@apollo/server';
@@ -31,27 +28,25 @@ const startApolloServer = async () => {
   app.use(express.urlencoded({ extended: false }));
   app.use(express.json());
 
-  app.use('/graphql', expressMiddleware(server as any));
-
-  // app.use('/graphql', expressMiddleware(server as any,
-  //   {
-  //     context: authenticateToken as any
-  //   }
-  // ));
+  app.use('/graphql', expressMiddleware(server));
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, '../client/build')));
+
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(__dirname, '../client/build/index.html'));
+    });
   }
 
-  app.get('*', (_req, res) => {
-    res.sendFile(path.join(__dirname, '../client/build/index.html'));
-  });
-
+  // TODO BUG
+  const RECREATE_DATABASE = false;
   sequelize.sync({force: RECREATE_DATABASE}).then(async () => {
     if (RECREATE_DATABASE) {
+      console.log("SEEDIN IN PROGRESS")
       await seedAll();
       console.log("SEEDED DATABASE")
     }
+  }).then(async () => {
     app.listen(PORT, () => {
       console.log(`Server is listening on port ${PORT}`);
       console.log(`Use GraphQL at http://localhost:${PORT}/graphql`);
