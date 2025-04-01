@@ -17,7 +17,9 @@ const resolvers = {
     },
     user: async (_parent, _args, context) => {
       if (context.user) {
-        const user = await User.findByPk(context.user._id);
+        const user = await User.findOne({
+          where: {username: context.user.username}
+        });
         return user;
       }
 

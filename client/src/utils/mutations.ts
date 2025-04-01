@@ -4,8 +4,7 @@ export const LOGIN = gql`
   mutation login($username: String!, $password: String!) {
     login(username: $username, password: $password) {
       token
-      users {
-        _id,
+      user {
         username
       }
     }
@@ -23,7 +22,7 @@ export const CREATE_USER = gql`
     ) {
       token
       user {
-        _id
+        username
       }
     }
   }
