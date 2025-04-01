@@ -16,8 +16,8 @@ const typeDefs = gql`
   type User {
     id: ID
     username: String
+    email: String
     password: String
-    userType: String
   }
   type Auth {
     token: ID
@@ -28,8 +28,7 @@ const typeDefs = gql`
     user(username: String!): User
   }
   type Mutation {
-    createUser(username: String!, password: String!): Auth
-    updateUser(username: String, password: String): User
+    createUser(username: String!, email: String!, password: String!): Auth
     login(username: String!, password: String!): Auth
   }
 `;

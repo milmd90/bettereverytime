@@ -27,24 +27,25 @@ const resolvers = {
     },
   },
   Mutation: {
-    createUser: async (_parent, _args, _context) => {
-      throw new AuthenticationError('Not logged in'); 
-      // const user = await User.findAll({ username: args.username });
-      // if (user.length > 0) {
-      //   throw new ApolloError('Username taken')
-      // }
+    createUser: async (_parent, args, _context) => {
+      const usersWithUsername = await User.findAll({ 
+        where:{username: args.username }
+      });
+      if (usersWithUsername.length > 0) {
+        throw new ApolloError('Username taken')
+      }
 
-      // const newUser = await User.create(args);
-      // const token = signToken(newUser);
+      const usersWithEmail = await User.findAll({ 
+        where:{email: args.email }
+      });
+      if (usersWithEmail.length > 0) {
+        throw new ApolloError('Email taken')
+      }
 
-      // return { token, user: newUser };
-    },
-    updateUser: async (_parent, _args, _context) => {
-      // if (context.user) {
-      //   return await User.findByIdAndUpdate(context.user._id, args, { new: true });
-      // }
+      const newUser = await User.create(args);
+      const token = signToken(newUser.username);
 
-      throw new ApolloError('Not logged in');
+      return { token, user: newUser };
     },
     login: async (_parent, args) => {
       const { username, password } = args;
