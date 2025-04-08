@@ -13,7 +13,7 @@ interface ChordAttributes {
   userId?: number;
 }
 
-interface ChordCreationAttributes extends Optional<ChordAttributes, 'id'> {}
+interface ChordCreationAttributes extends Optional<ChordAttributes, 'id'|'userId'> {}
 
 export class Chord extends Model<ChordAttributes, ChordCreationAttributes> implements ChordAttributes {
   public id!: number;
@@ -66,6 +66,7 @@ export function ChordFactory(sequelize: Sequelize): typeof Chord {
       userId: {
         type: DataTypes.INTEGER,
         allowNull: true,
+        defaultValue: null,
       },
     },
     {

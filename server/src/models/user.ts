@@ -6,15 +6,17 @@ interface UserAttributes {
   username: string;
   email: string;
   password: string;
+  type: string;
 }
 
-interface UserCreationAttributes extends Optional<UserAttributes, 'id'> {}
+interface UserCreationAttributes extends Optional<UserAttributes, 'id'|'type'> {}
 
 export class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
   public id!: number;
   public username!: string;
   public email!: string;
   public password!: string;
+  public type!: string;
 
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
@@ -41,14 +43,20 @@ export function UserFactory(sequelize: Sequelize): typeof User {
       username: {
         type: DataTypes.STRING,
         allowNull: false,
+        unique: true
       },
       email: {
         type: DataTypes.STRING,
         allowNull: false,
+        unique: true
       },
       password: {
         type: DataTypes.STRING,
         allowNull: false,
+      },
+      type: {
+        type: DataTypes.STRING,
+        defaultValue: "basic",
       },
     },
     {

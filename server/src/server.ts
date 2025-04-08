@@ -42,8 +42,8 @@ const startApolloServer = async () => {
   }
 
   // TODO BUG
-  const RECREATE_DATABASE = false;
-  const SEED_DATABASE = false;
+  const RECREATE_DATABASE = true;
+  const SEED_DATABASE = true;
   sequelize.sync({force: RECREATE_DATABASE}).then(async () => {
     if (SEED_DATABASE) {
       console.log("SEEDIN IN PROGRESS")
