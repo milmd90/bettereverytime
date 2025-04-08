@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCaretDown, faCaretRight } from '@fortawesome/free-solid-svg-icons';
-
 
 function MenuDropdown(props: {
   open: boolean,
@@ -81,9 +80,6 @@ function Menu(props: {
       <Link to='/' id='menu-home' className='menu-item' onClick={props.onClick}>
         Home
       </Link>
-      {/* <Link to='/blog' id='menu-blog' className='menu-item' onClick={props.onClick}>
-        Blog
-      </Link> */}
       <Link to='/tabulator' id='menu-tabulator' className='menu-item' onClick={props.onClick}>
         Tabulator
       </Link>

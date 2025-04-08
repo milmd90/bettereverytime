@@ -1,0 +1,78 @@
+import { DataTypes, Sequelize, Model, Optional } from 'sequelize';
+
+interface ChordAttributes {
+  id: number;
+  shape: string;
+  type: string;
+  first: number;
+  second: number;
+  third: number;
+  fourth: number;
+  fifth: number;
+  sixth: number;
+  user_id?: number;
+}
+
+interface ChordCreationAttributes extends Optional<ChordAttributes, 'id'> {}
+
+export class Chord extends Model<ChordAttributes, ChordCreationAttributes> implements ChordAttributes {
+  public id!: number;
+  public shape!: string;
+  public type!: string;
+  public first!: number;
+  public second!: number;
+  public third!: number;
+  public fourth!: number;
+  public fifth!: number;
+  public sixth!: number;
+  public user_id?: number;
+
+  public readonly createdAt!: Date;
+  public readonly updatedAt!: Date;
+}
+
+export function ChordFactory(sequelize: Sequelize): typeof Chord {
+  Chord.init(
+    {
+      id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
+      },
+      shape: {
+        type: DataTypes.STRING,
+      },
+      type: {
+        type: DataTypes.STRING,
+      },
+      first: {
+        type: DataTypes.INTEGER,
+      },
+      second: {
+        type: DataTypes.INTEGER,
+      },
+      third: {
+        type: DataTypes.INTEGER,
+      },
+      fourth: {
+        type: DataTypes.INTEGER,
+      },
+      fifth: {
+        type: DataTypes.INTEGER,
+      },
+      sixth: {
+        type: DataTypes.INTEGER,
+      },
+      user_id: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+      },
+    },
+    {
+      tableName: 'chords',
+      sequelize,
+    }
+  );
+
+  return Chord;
+}

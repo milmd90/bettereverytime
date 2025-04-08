@@ -75,14 +75,15 @@ export function getTone(root: string, fret: TabValue, string: stringPitch): TabV
 }
 
 export function pitchDownInSemitones(chord: IChordData, semitones: number): IChordData {
-  const newFrets = chord.frets.map(fret => {
-    if (fret === null ) return null;
-    return fret - semitones;
-  })
   return {
     shape: chord.shape,
     type: chord.type,
     option: chord.option,
-    frets: newFrets,
+    first: chord.first - semitones,
+    second: chord.second - semitones,
+    third: chord.third - semitones,
+    fourth: chord.fourth - semitones,
+    fifth: chord.fifth - semitones,
+    sixth: chord.sixth - semitones,
   };
 }

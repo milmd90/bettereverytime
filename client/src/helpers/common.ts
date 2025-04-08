@@ -9,14 +9,19 @@ export type TabValue = number | null;
 export interface IStringData {
   "fret": TabValue,
   "tone": TabValue
-};
+}
 
 export interface IChordData {
-  "shape": any,
-  "type": any,
-  "option": any,
-  "frets": TabValue[],
-};
+  "shape": string,
+  "type": string,
+  "option": number,
+  "first": number,
+  "second": number,
+  "third": number,
+  "fourth": number,
+  "fifth": number,
+  "sixth": number
+}
 
 export interface IChordTab {
   "first": IStringData,
@@ -44,7 +49,7 @@ export const strings: stringPitch[] = ['e', 'B', 'G', 'D', 'A', 'E']
 
 function getMinOrMaxFretValue(tab: IChordTab, comparator: (a: number, b: number) => boolean): number {
   let minOrMax: number | undefined;
-  for (let tabString of tabStrings) {
+  for (const tabString of tabStrings) {
     const fretValue = tab[tabString].fret;
     if (
       typeof fretValue === 'number' &&
@@ -89,10 +94,8 @@ export function convertChordsToTabs(chords: IChordData[], root: string): IChordT
   }
 
   function getStringValue(root: string, chord: IChordData, string: TabString): IStringData {
-    const {shape, frets} = chord;
-    const offset = pitchDifference(shape, root);
-    const index = tabStrings.indexOf(string);
-    const relativeFret = frets[index];
+    const offset = pitchDifference(chord.shape, root);
+    const relativeFret = chord[string];
     const fret = getValue(relativeFret, offset);
     const stringPitch = getStringPitch(string);
     if (!stringPitch) return emptyStringData;
@@ -135,12 +138,12 @@ export function updateChordsWithPosition(tabArray: IChordTab[], position: string
   if (isNaN(numPos)) numPos = 0;
 
   return tabArray.map((startTab) => {
-    let tab = JSON.parse(JSON.stringify(startTab));
+    const tab = JSON.parse(JSON.stringify(startTab));
     let minFret = getMinFretValue(tab);
     if (typeof minFret !== 'number') return tab;
 
     while (minFret < numPos) {
-      for (let s of tabStrings) {
+      for (const s of tabStrings) {
         const f = tab[s].fret;
         if (typeof f === 'number') {
           tab[s].fret = f + 12;

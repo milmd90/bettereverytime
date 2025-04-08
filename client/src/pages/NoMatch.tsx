@@ -1,0 +1,18 @@
+import { Link } from 'react-router-dom';
+
+function NoMatch() {
+  return (
+    <div id='no-match' className="container">
+      <h2>Error</h2>
+      <div className='column'>
+        <div className='item'>
+          <Link to='/'>
+            Click to return home
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default NoMatch;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Config from '../components/calculator/Config';
 import ColorKey from '../components/calculator/ColorKey';
 import Tab from '../components/calculator/Tab';

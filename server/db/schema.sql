@@ -1,0 +1,5 @@
+-- DROP DATABASE
+DROP DATABASE IF EXISTS bettereverytime;
+
+-- CREATE DATABASE
+CREATE DATABASE bettereverytime;

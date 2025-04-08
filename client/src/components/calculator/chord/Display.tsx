@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, MouseEvent } from 'react';
 import { useQuery } from '@apollo/client';
 import { QUERY_CHORDS } from '../../../utils/queries';
 import {
@@ -24,7 +24,7 @@ import TabDetail from './TabDetail';
 function Cell(props: {
   data: IStringData
   showColors: boolean
-}): any {
+}): React.ReactElement {
   const { tone, fret } = props.data;
   const className = tone === null || !props.showColors ? '' : `tone-${tone}`;
   const cellValue = fret === null ? '-' : fret;
@@ -92,14 +92,14 @@ function Display(props: {
   const renderTab = variationArray[voicingIndex];
   props.onChange(renderTab);
 
-  const setDetailPosition = (e: any) => {
+  const setDetailPosition = (e: MouseEvent): void => {
     const details = Array.from(document.getElementsByClassName('tab-detail') as HTMLCollectionOf<HTMLElement>)
     details.forEach((detail) => {
       detail.style.left = e.pageX + 20 + 'px';
       detail.style.top = e.pageY + 20 + 'px';
     });
   }
-  document.addEventListener('mousemove', setDetailPosition);
+  // document.addEventListener('mousemove', setDetailPosition);
 
   return (
     <div className="display">
