@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-function NoMatch() {
+function ErrorPage() {
   return (
     <div id='no-match' className="container">
       <h2>Error</h2>
@@ -15,4 +15,4 @@ function NoMatch() {
   );
 }
 
-export default NoMatch;
+export default ErrorPage;

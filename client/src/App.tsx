@@ -9,6 +9,7 @@ import Header from './components/header/Header';
 import Menu from './components/Menu';
 import {
   Home,
+  About,
   Blog,
   Tabulator,
   Scales,
@@ -16,7 +17,7 @@ import {
   Login,
   Signup,
   Profile,
-  NoMatch
+  Error
 } from './pages/index.ts';
 
 
@@ -48,6 +49,22 @@ function App() {
                   element={<Home />}
                 />
                 <Route
+                  path="/signup"
+                  element={<Signup />}
+                />
+                <Route
+                  path="/login"
+                  element={<Login />}
+                />
+                <Route
+                  path="/profile"
+                  element={<Profile />}
+                />
+                <Route
+                  path="/about"
+                  element={<About />}
+                />
+                <Route
                   path="/blog"
                   element={<Blog />}
                 />
@@ -64,20 +81,8 @@ function App() {
                   element={<MusicTheory />}
                 />
                 <Route
-                  path="/signup"
-                  element={<Signup />}
-                />
-                <Route
-                  path="/login"
-                  element={<Login />}
-                />
-                <Route
-                  path="/profile"
-                  element={<Profile />}
-                />
-                <Route
                   path="*"
-                  element={<NoMatch />}
+                  element={<Error />}
                 />
               </Routes>
             </div>

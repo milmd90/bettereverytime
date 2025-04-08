@@ -80,6 +80,9 @@ function Menu(props: {
       <Link to='/' id='menu-home' className='menu-item' onClick={props.onClick}>
         Home
       </Link>
+      <Link to='/about' id='menu-about' className='menu-item' onClick={props.onClick}>
+        About
+      </Link>
       <Link to='/tabulator' id='menu-tabulator' className='menu-item' onClick={props.onClick}>
         Tabulator
       </Link>
