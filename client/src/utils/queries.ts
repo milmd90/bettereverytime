@@ -11,7 +11,7 @@ export const QUERY_CHORDS = gql`
       fourth
       fifth
       sixth
-      user_id 
+      userId 
     }
   }
 `;

@@ -11,7 +11,7 @@ const typeDefs = gql`
     fourth: Int
     fifth: Int
     sixth: Int
-    user_id: ID
+    userId: ID
   }
   type User {
     id: ID

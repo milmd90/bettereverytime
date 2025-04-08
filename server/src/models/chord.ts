@@ -10,7 +10,7 @@ interface ChordAttributes {
   fourth: number;
   fifth: number;
   sixth: number;
-  user_id?: number;
+  userId?: number;
 }
 
 interface ChordCreationAttributes extends Optional<ChordAttributes, 'id'> {}
@@ -25,7 +25,7 @@ export class Chord extends Model<ChordAttributes, ChordCreationAttributes> imple
   public fourth!: number;
   public fifth!: number;
   public sixth!: number;
-  public user_id?: number;
+  public userId?: number;
 
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
@@ -63,7 +63,7 @@ export function ChordFactory(sequelize: Sequelize): typeof Chord {
       sixth: {
         type: DataTypes.INTEGER,
       },
-      user_id: {
+      userId: {
         type: DataTypes.INTEGER,
         allowNull: true,
       },

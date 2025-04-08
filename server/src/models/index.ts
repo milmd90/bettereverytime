@@ -5,7 +5,7 @@ import { ChordFactory } from './chord.js';
 const User = UserFactory(sequelize);
 const Chord = ChordFactory(sequelize);
 
-User.hasMany(Chord, { foreignKey: 'user_id'});
-Chord.belongsTo(User, { foreignKey: 'user_id', as: 'user'});
+User.hasMany(Chord, { foreignKey: 'userId'});
+Chord.belongsTo(User, { foreignKey: 'userId', as: 'user'});
 
 export { User, Chord };
