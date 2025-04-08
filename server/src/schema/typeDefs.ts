@@ -1,6 +1,10 @@
 import { gql } from 'apollo-server-express';
 
 const typeDefs = gql`
+  type Health {
+    status: String
+    message: String
+  }
   type Chord {
     id: ID
     type: String
@@ -18,14 +22,17 @@ const typeDefs = gql`
     username: String
     email: String
     password: String
+    type: String
   }
   type Auth {
     token: ID
     user: User
   }
   type Query {
+    health(): Health
     chords(shape: String, type: String): [Chord]
     user(username: String!): User
+    profile(): User
   }
   type Mutation {
     createUser(username: String!, email: String!, password: String!): Auth

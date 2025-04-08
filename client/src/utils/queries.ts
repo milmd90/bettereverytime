@@ -1,5 +1,14 @@
 import { gql } from '@apollo/client';
 
+export const HEALTH = gql`
+  query health() {
+    health() {
+      status
+      message
+    }
+  }
+`;
+
 export const QUERY_CHORDS = gql`
   query chords($type: String!, $shape: String) {
     chords(type: $type, shape: $shape) {
@@ -12,6 +21,15 @@ export const QUERY_CHORDS = gql`
       fifth
       sixth
       userId 
+    }
+  }
+`;
+
+export const GET_USER_BY_USERNAME = gql`
+  query getUserByUsername($username: String!) {
+    user(username: $username) {
+      username
+      email
     }
   }
 `;
