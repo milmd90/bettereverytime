@@ -16,8 +16,8 @@ import sequelize from './config/connection.js';
 // import { authenticateToken } from './services/auth-service.js';
 import { seedAll } from './seeds/index.js';
 
-const RECREATE_DATABASE = true;
-const SEED_DATABASE = true;
+const RECREATE_DATABASE = false;
+const SEED_DATABASE = false;
 
 const PORT = process.env.PORT || 3001;
 const app = express();
