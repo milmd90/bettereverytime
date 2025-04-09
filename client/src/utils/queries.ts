@@ -16,6 +16,16 @@ export const QUERY_CHORDS = gql`
   }
 `;
 
+export const GET_PROFILE= gql`
+  query getProfile {
+    profile {
+      username
+      email
+      type
+    }
+  }
+`;
+
 export const GET_USER_BY_USERNAME = gql`
   query getUserByUsername($username: String!) {
     user(username: $username) {

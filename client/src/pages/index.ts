@@ -8,6 +8,7 @@ import Profile from './Profile.tsx';
 import Scales from './Scales';
 import Signup from './SignupPage.tsx';
 import Tabulator from './Tabulator';
+import UserPage from './UserPage';
 
 export {
   About,
@@ -20,4 +21,5 @@ export {
   Scales,
   Signup,
   Tabulator,
+  UserPage,
 };

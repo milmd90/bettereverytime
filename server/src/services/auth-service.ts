@@ -6,6 +6,8 @@ dotenv.config();
 
 interface JwtPayload {
   username: string;
+  email: string;
+  type: string;
 }
 
 export const authenticateToken = ({ req }: { req: Request }) => {

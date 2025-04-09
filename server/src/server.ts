@@ -13,7 +13,7 @@ import {
 import { typeDefs, resolvers } from './schema/index.js';
 
 import sequelize from './config/connection.js';
-// import { authenticateToken } from './services/auth-service.js';
+import { authenticateToken } from './services/auth-service.js';
 import { seedAll } from './seeds/index.js';
 
 const RECREATE_DATABASE = false;
@@ -33,7 +33,11 @@ const startApolloServer = async () => {
   app.use(express.urlencoded({ extended: false }));
   app.use(express.json());
 
-  app.use('/graphql', expressMiddleware(server));
+  app.use('/graphql', expressMiddleware(server as any,
+    {
+      context: authenticateToken as any
+    }
+  ));
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, '../../client/dist')));

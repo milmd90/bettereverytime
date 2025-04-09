@@ -2,16 +2,19 @@ import { Link } from 'react-router-dom';
 import Auth from '../../utils/auth';
 
 const LoginSignup = () => {
-  const logout = (event: any) => {
+  const logout = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     Auth.logout();
   };
+
+  const username = Auth.loggedIn() ? Auth.getProfile().data.username : '';
+
   return (
     <div id="login-signup">
       {Auth.loggedIn() ? (
         <>
-          <Link className="profile" to="/profile">
-            Profile
+          <Link className="profile" to={`/profile`}>
+          {`${username}'s`} Profile 
           </Link>
           <button className="logout" onClick={logout}>
             Logout

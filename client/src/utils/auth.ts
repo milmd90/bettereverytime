@@ -1,7 +1,15 @@
 import { JwtPayload, jwtDecode } from 'jwt-decode';
 
+interface ExtendedJwt extends JwtPayload {
+  data:{
+    username: string,
+    email: string,
+    type: string
+  }
+}
+
 class AuthService {
-  getProfile() {
+  getProfile(): ExtendedJwt {
     return jwtDecode(this.getToken());
   }
 
@@ -12,7 +20,7 @@ class AuthService {
   
   isTokenExpired(token: string) {
     try {
-      const decoded = jwtDecode<JwtPayload>(token);
+      const decoded = jwtDecode<ExtendedJwt>(token);
       if(decoded?.exp && decoded?.exp < Date.now() / 1000 )  {
         return true;
       }
@@ -28,7 +36,7 @@ class AuthService {
 
   login(idToken: string) {
     localStorage.setItem('id_token', idToken);
-    window.location.assign('/');
+    window.location.assign('/profile');
   }
 
   logout() {

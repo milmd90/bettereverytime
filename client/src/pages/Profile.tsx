@@ -1,18 +1,23 @@
-import { useParams } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
-import { GET_USER_BY_USERNAME } from '../utils/queries';
+import Auth from '..//utils/auth';
+import { GET_PROFILE } from '../utils/queries';
 
 function Profile() {
-  const { username } = useParams();
-  const { data } = useQuery(GET_USER_BY_USERNAME, {
-    variables: { username },
-  });
+  if (!Auth.loggedIn()) {
+    window.location.assign('/login');
+  }
+  const { loading, data } = useQuery(GET_PROFILE);
 
-  console.log(username, data)
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  // const username = Auth.loggedIn() ? Auth.getProfile().data.username : '';
+  const username = data.profile.username
 
   return (
     <div id='profile' className="container">
-      <h2>Profile</h2>
+      <h2> {`${username}'s Profile`} </h2>
       <div className='column'>
         <div className='item'>
           Features coming soon

@@ -4,7 +4,9 @@ import {
   ApolloClient,
   InMemoryCache,
   ApolloProvider,
+  createHttpLink
 } from '@apollo/client';
+import { setContext } from '@apollo/client/link/context';
 import Header from './components/header/Header';
 import Menu from './components/Menu';
 import {
@@ -17,12 +19,31 @@ import {
   Profile,
   Scales,
   Signup,
-  Tabulator
+  Tabulator,
+  UserPage
 } from './pages/index.ts';
 import OutsideClickHandler from './components/OutsideClickHandler.tsx';
 
-const client = new ApolloClient({
+const httpLink = createHttpLink({
   uri: '/graphql',
+});
+
+// Construct request middleware that will attach the JWT token to every request as an `authorization` header
+const authLink = setContext((_, { headers }) => {
+  // get the authentication token from local storage if it exists
+  const token = localStorage.getItem('id_token');
+  // return the headers to the context so httpLink can read them
+  return {
+    headers: {
+      ...headers,
+      authorization: token ? `Bearer ${token}` : '',
+    },
+  };
+});
+
+
+const client = new ApolloClient({
+  link: authLink.concat(httpLink),
   cache: new InMemoryCache(),
 });
 
@@ -67,8 +88,12 @@ function App() {
                   element={<MusicTheory />}
                 />
                 <Route
-                  path="/profile/:username"
+                  path="/profile"
                   element={<Profile />}
+                />
+                <Route
+                  path="/u/:username"
+                  element={<UserPage />}
                 />
                 <Route
                   path="/tabulator"

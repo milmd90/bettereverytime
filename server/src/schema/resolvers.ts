@@ -1,6 +1,7 @@
 import Sequelize from 'sequelize';
 import { ApolloError, AuthenticationError } from 'apollo-server-express';
 import { Chord, User } from '../models/index.js';
+import type IUserContext from '../interfaces/UserContext.js';
 import { signToken } from '../services/auth-service.js';
 
 const resolvers = {
@@ -30,8 +31,8 @@ const resolvers = {
       }
       throw new ApolloError('No username provided');
     },
-    profile: async (_parent, _args, context) => {
-      if (context.user) {
+    profile: async (_parent, _args, context: IUserContext) => {
+      if (context.user?.username) {
         const user = await User.findOne({
           where: {username: context.user.username}
         });

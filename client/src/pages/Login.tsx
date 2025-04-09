@@ -13,15 +13,12 @@ function Login() {
   const [login, { error }] = useMutation(LOGIN);
 
   const handleSubmit = async (e: FormEvent) => {
-    console.log('login submit')
     e.preventDefault();
     try {
       const mutationResponse = await login({
         variables: { ...loginData },
       });
-      console.log('mutationResponse', mutationResponse)
       const token = mutationResponse.data.login.token;
-      console.log('token', token)
       Auth.login(token);
     } catch (e) {
       console.log(e);
