@@ -19,7 +19,7 @@ import {
   Signup,
   Tabulator
 } from './pages/index.ts';
-
+import OutsideClickHandler from './components/OutsideClickHandler.tsx';
 
 const client = new ApolloClient({
   uri: '/graphql',
@@ -38,10 +38,12 @@ function App() {
             onMenuClick={() => { setMenuOpen(!menuOpen) }}
           />
           <div id='main'>
+            <OutsideClickHandler onOutsideClick={() => setMenuOpen(false)}>
               <Menu
                 open={menuOpen}
                 onClick={() => setMenuOpen(false)}
               />
+            </OutsideClickHandler>
             <div className='page'>
               <Routes>
                 <Route
