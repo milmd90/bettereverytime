@@ -16,6 +16,9 @@ import sequelize from './config/connection.js';
 // import { authenticateToken } from './services/auth-service.js';
 import { seedAll } from './seeds/index.js';
 
+const RECREATE_DATABASE = true;
+const SEED_DATABASE = true;
+
 const PORT = process.env.PORT || 3001;
 const app = express();
 const server = new ApolloServer({
@@ -29,7 +32,6 @@ const startApolloServer = async () => {
 
   app.use(express.urlencoded({ extended: false }));
   app.use(express.json());
-  console.log("hit")
 
   app.use('/graphql', expressMiddleware(server));
 
@@ -41,16 +43,12 @@ const startApolloServer = async () => {
     });
   }
 
-  // TODO BUG
-  const RECREATE_DATABASE = true;
-  const SEED_DATABASE = true;
   sequelize.sync({force: RECREATE_DATABASE}).then(async () => {
     if (SEED_DATABASE) {
-      console.log("SEEDIN IN PROGRESS")
+      console.log("SEEDING IN PROGRESS")
       await seedAll();
       console.log("SEEDED DATABASE")
     }
-  }).then(async () => {
     app.listen(PORT, () => {
       console.log(`Server is listening on port ${PORT}`);
       console.log(`Use GraphQL at http://localhost:${PORT}/graphql`);

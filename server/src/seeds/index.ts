@@ -9,9 +9,9 @@ export const seedAll = async (): Promise<void> => {
     await seedChords();
     console.log('\n----- CHORDS SEEDED -----\n');
     
-    process.exit(0);
+    // process.exit(0);
   } catch (error) {
     console.error('Error seeding database:', error);
-    process.exit(1);
+    // process.exit(1);
   }
 };
