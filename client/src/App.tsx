@@ -12,11 +12,13 @@ import Menu from './components/Menu';
 import {
   About,
   Blog,
+  Checkout,
   Error,
   Home,
   Login,
   MusicTheory,
   Profile,
+  Return,
   Scales,
   Signup,
   Tabulator,
@@ -110,6 +112,14 @@ function App() {
                 <Route
                   path="*"
                   element={<Error />}
+                />
+                <Route
+                  path="/checkout"
+                  element={<Checkout />}
+                />
+                <Route
+                  path="/checkoutStatus"
+                  element={<Return />}
                 />
               </Routes>
             </div>
