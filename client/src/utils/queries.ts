@@ -1,14 +1,5 @@
 import { gql } from '@apollo/client';
 
-export const HEALTH = gql`
-  query health() {
-    health() {
-      status
-      message
-    }
-  }
-`;
-
 export const QUERY_CHORDS = gql`
   query chords($type: String!, $shape: String) {
     chords(type: $type, shape: $shape) {
