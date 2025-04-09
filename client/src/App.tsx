@@ -8,16 +8,16 @@ import {
 import Header from './components/header/Header';
 import Menu from './components/Menu';
 import {
-  Home,
   About,
   Blog,
-  Tabulator,
-  Scales,
-  MusicTheory,
+  Error,
+  Home,
   Login,
-  Signup,
+  MusicTheory,
   Profile,
-  Error
+  Scales,
+  Signup,
+  Tabulator
 } from './pages/index.ts';
 
 
@@ -49,24 +49,24 @@ function App() {
                   element={<Home />}
                 />
                 <Route
-                  path="/signup"
-                  element={<Signup />}
-                />
-                <Route
-                  path="/login"
-                  element={<Login />}
-                />
-                <Route
-                  path="/profile"
-                  element={<Profile />}
-                />
-                <Route
                   path="/about"
                   element={<About />}
                 />
                 <Route
                   path="/blog"
                   element={<Blog />}
+                />
+                <Route
+                  path="/login"
+                  element={<Login />}
+                />
+                <Route
+                  path="/music-theory"
+                  element={<MusicTheory />}
+                />
+                <Route
+                  path="/profile/:username"
+                  element={<Profile />}
                 />
                 <Route
                   path="/tabulator"
@@ -77,8 +77,8 @@ function App() {
                   element={<Scales />}
                 />
                 <Route
-                  path="/music-theory"
-                  element={<MusicTheory />}
+                  path="/signup"
+                  element={<Signup />}
                 />
                 <Route
                   path="*"

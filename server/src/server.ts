@@ -4,8 +4,6 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-import sequelize from './config/connection.js';
-
 import {
   ApolloServer,
 } from '@apollo/server';
@@ -14,7 +12,8 @@ import {
 } from '@apollo/server/express4';
 import { typeDefs, resolvers } from './schema/index.js';
 
-import { authenticateToken } from './services/auth-service.js';
+import sequelize from './config/connection.js';
+// import { authenticateToken } from './services/auth-service.js';
 import { seedAll } from './seeds/index.js';
 
 const PORT = process.env.PORT || 3001;
@@ -30,6 +29,7 @@ const startApolloServer = async () => {
 
   app.use(express.urlencoded({ extended: false }));
   app.use(express.json());
+  console.log("hit")
 
   app.use('/graphql', expressMiddleware(server));
 

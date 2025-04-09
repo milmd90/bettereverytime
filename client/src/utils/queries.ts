@@ -15,3 +15,12 @@ export const QUERY_CHORDS = gql`
     }
   }
 `;
+
+export const GET_USER_BY_USERNAME = gql`
+  query getUserByUsername($username: String!) {
+    user(username: $username) {
+      username
+      email
+    }
+  }
+`;

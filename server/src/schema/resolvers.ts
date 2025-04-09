@@ -5,6 +5,12 @@ import { signToken } from '../services/auth-service.js';
 
 const resolvers = {
   Query: {
+    health: () => {
+      return {
+        status: 'OK',
+        message: 'Server is running'
+      };
+    },
     chords: async (_parent, { shape, type }) => {
       let params: Sequelize.WhereOptions<typeof Chord> = {};
       //@ts-ignore
@@ -15,7 +21,16 @@ const resolvers = {
         where: params
       });
     },
-    user: async (_parent, _args, context) => {
+    user: async (_parent, args) => {
+      if (args.username) {
+        const user = await User.findOne({
+          where: {username: args.username}
+        });
+        return user;
+      }
+      throw new ApolloError('No username provided');
+    },
+    profile: async (_parent, _args, context) => {
       if (context.user) {
         const user = await User.findOne({
           where: {username: context.user.username}
