@@ -36,6 +36,7 @@ p {
 
 input {
   min-width: 0;
+  width: 165px;
 }
 
 label {
@@ -204,6 +205,11 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.right {
+  display: flex;
+  justify-content: right;
 }
 
 .spaced {
@@ -503,7 +509,8 @@ a {
 
 #login,
 #signup {
-  width: 30%;
+  width: 40%;
+  min-width: 300px;
 }
 
 #music-theory img.full {
