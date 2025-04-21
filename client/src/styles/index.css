@@ -246,6 +246,26 @@ a {
   max-height: 80vh;
 }
 
+#modal {
+  display: flex;
+  position: fixed;
+  width: 500px;
+  height: 400px;
+  z-index: 5;
+}
+
+#modal-content {
+  display: flex;
+  position: fixed;
+  width: 500px;
+  height: 400px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #999;
+  border-radius: 8px;
+}
+
 #tab {
   display: flex;
   flex-direction: column;

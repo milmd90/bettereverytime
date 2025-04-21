@@ -1,14 +1,22 @@
 import { useState } from 'react';
+import { useQuery } from '@apollo/client';
+import { GET_PROFILE } from '../utils/queries';
 import Config from '../components/calculator/Config';
 import ColorKey from '../components/calculator/ColorKey';
 import Tab from '../components/calculator/Tab';
 import { IChordTab } from '../helpers/common';
 import { getTabsFromChordTabArray } from '../helpers/export';
+import OutsideClickHandler from '../components/OutsideClickHandler';
+import Modal from '../components/Modal';
 
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(16);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, toggleShowColors] = useState<boolean>(true);
+  const [modalOpen, setModalOpen] = useState(false);
+  const { loading, data } = useQuery(GET_PROFILE);
+
+  if (loading) return <div>Loading...</div>;
 
   const tabColumns: IChordTab[][] = [];
   function onChange(rowNum: number) {
@@ -22,11 +30,27 @@ export default function Tabulator() {
     }
   }
   function downloadTab() {
+    if (data.profile.type === 'basic') {
+      setModalOpen(true);
+      return;
+    }
     getTabsFromChordTabArray(tabColumns);
+  }
+
+  function renderModal() {
+    if (modalOpen) {
+      return (
+        <Modal 
+          closeModal={() => setModalOpen(false)}
+        />
+      );
+    }
+    return null;
   }
 
   return (
     <div id="tabulator" className=''>
+      {renderModal()}
       <div id='tab-mobile' className='container'>
         <Tab
           onChange={onChange}
