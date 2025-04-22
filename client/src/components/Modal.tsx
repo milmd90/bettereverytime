@@ -16,8 +16,8 @@ export default function Modal(props: ModalProps) {
         <div id="modal-content">
           <h2>{title}</h2>
           {messages.map((message, i) => {
-              return <p key={i}>{message}</p>
-            }) }
+            return <p key={i}>{message}</p>
+          })}
           <button
             className='button'
             onClick={props.closeModal}
