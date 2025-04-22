@@ -6,7 +6,6 @@ import ColorKey from '../components/calculator/ColorKey';
 import Tab from '../components/calculator/Tab';
 import { IChordTab } from '../helpers/common';
 import { getTabsFromChordTabArray } from '../helpers/export';
-import OutsideClickHandler from '../components/OutsideClickHandler';
 import Modal from '../components/Modal';
 
 export default function Tabulator() {
@@ -30,7 +29,7 @@ export default function Tabulator() {
     }
   }
   function downloadTab() {
-    if (data.profile.type === 'basic') {
+    if (!data || data.profile.type === 'basic') {
       setModalOpen(true);
       return;
     }
