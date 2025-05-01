@@ -264,6 +264,7 @@ a {
   align-items: center;
   background: #bbb;
   border-radius: 8px;
+  border: 1px solid black;
 }
 
 #tab {
