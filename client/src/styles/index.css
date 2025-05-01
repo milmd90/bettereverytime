@@ -23,7 +23,7 @@ code {
 }
 
 body {
-  background-color: #13133c;
+  background-color: #404090;
 }
 
 h3,
@@ -63,7 +63,7 @@ a {
   align-items: center;
   padding: 20px 40px 20px 20px;
   color: #ddd;
-  background-color: #080815;
+  background-color: #080820;
 }
 
 #header a,
@@ -248,20 +248,21 @@ a {
 #modal {
   display: flex;
   position: fixed;
-  width: 500px;
-  height: 400px;
+  width: 450px;
+  height: 300px;
+  top: 200px;
   z-index: 5;
 }
 
 #modal-content {
   display: flex;
   position: fixed;
-  width: 500px;
-  height: 400px;
+  width: 450px;
+  height: 300px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: #999;
+  background: #bbb;
   border-radius: 8px;
 }
 

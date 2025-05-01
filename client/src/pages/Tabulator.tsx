@@ -29,7 +29,12 @@ export default function Tabulator() {
     }
   }
   function downloadTab() {
-    if (!data || data.profile.type === 'basic') {
+    //Currently, just require login
+    const canExport = data && data.profile;
+    //Next, require a paid subscription
+    // const canExport = data && !data.profile.type === 'basic';
+
+    if (!canExport) {
       setModalOpen(true);
       return;
     }

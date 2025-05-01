@@ -7,8 +7,8 @@ interface ModalProps {
 }
 
 export default function Modal(props: ModalProps) {
-  const title = props.title || "Upgrade Required";
-  const messages = props.messages || ["To download tabs, you need to upgrade your account.", "Please visit the Profile page to upgrade."];
+  const title = props.title || "Login Required";
+  const messages = props.messages || ["To download tabs, you need to be logged in."];
   
   return (
     <div id="modal">
