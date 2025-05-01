@@ -36,36 +36,38 @@ function Signup() {
   return (
     <div id='signup' className="container">
       <h2>Signup</h2>
-      <form className='column' onSubmit={handleSubmit}>
-        <div className="item center">
-          <label htmlFor="username">Username:</label>
-          <input
-            placeholder="username"
-            name="username"
-            type="username"
-            id="username"
-            onChange={handleChange}
-          />
-        </div>
-        <div className="item center">
-          <label htmlFor="pwd">Email:</label>
-          <input
-            placeholder="placeholder@email.com"
-            name="email"
-            type="email"
-            id="email"
-            onChange={handleChange}
-          />
-        </div>
-        <div className="item center">
-          <label htmlFor="pwd">Password:</label>
-          <input
-            placeholder="password"
-            name="password"
-            type="password"
-            id="password"
-            onChange={handleChange}
-          />
+      <form className='column center' onSubmit={handleSubmit}>
+        <div className="column">
+          <div className="item right">
+            <label htmlFor="username">Username:</label>
+            <input
+              placeholder="username"
+              name="username"
+              type="username"
+              id="username"
+              onChange={handleChange}
+            />
+          </div>
+          <div className="item right">
+            <label htmlFor="pwd">Email:</label>
+            <input
+              placeholder="placeholder@email.com"
+              name="email"
+              type="email"
+              id="email"
+              onChange={handleChange}
+            />
+          </div>
+          <div className="item right">
+            <label htmlFor="pwd">Password:</label>
+            <input
+              placeholder="password"
+              name="password"
+              type="password"
+              id="password"
+              onChange={handleChange}
+            />
+          </div>
         </div>
         {error ? (
           <div className='item center'>

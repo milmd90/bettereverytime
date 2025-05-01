@@ -29,3 +29,21 @@ export const CREATE_USER = gql`
     }
   }
 `;
+
+// export const CHECKOUT = gql`
+//   mutation checkout(
+//     $sessionId: String!
+//   ) {
+//     checkout {
+//   }
+//   }
+// `;
+
+// export const CHECKOUT_STATUS = gql`
+//   mutation checkoutStatus(
+//     $sessionId: String!
+//   ) {
+//     checkout {
+//   }
+//   }
+// `;

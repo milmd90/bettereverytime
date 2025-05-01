@@ -28,6 +28,13 @@ const typeDefs = gql`
     token: ID
     user: User
   }
+  type CheckoutResponse {
+    clientSecret: String
+  }
+  type CheckoutStatusResponse {
+    status: String
+    customerEmail: String
+  }
   type Query {
     health: Health
     chords(shape: String, type: String): [Chord]
@@ -37,6 +44,8 @@ const typeDefs = gql`
   type Mutation {
     createUser(username: String!, email: String!, password: String!): Auth
     login(username: String!, password: String!): Auth
+    checkout: CheckoutResponse
+    checkoutStatus: CheckoutStatusResponse
   }
 `;
 

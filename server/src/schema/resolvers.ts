@@ -1,8 +1,11 @@
 import Sequelize from 'sequelize';
 import { ApolloError, AuthenticationError } from 'apollo-server-express';
+import Stripe from 'stripe';
 import { Chord, User } from '../models/index.js';
 import type IUserContext from '../interfaces/UserContext.js';
 import { signToken } from '../services/auth-service.js';
+
+const stripe = new Stripe(process.env.STRIPE_KEY || '');
 
 const resolvers = {
   Query: {
@@ -82,6 +85,31 @@ const resolvers = {
       const token = signToken(username);
 
       return { token, user };
+    },
+    checkout: async (_parent, args, _context) => {
+      const YOUR_DOMAIN = 'http://localhost:3000';
+      const session = await stripe.checkout.sessions.create({
+        ui_mode: 'embedded',
+        line_items: [
+          {
+            // Provide the exact Price ID (for example, pr_1234) of the product you want to sell
+            price: 'prod_S63INC79fmzk02',
+            quantity: 1,
+          },
+        ],
+        mode: 'payment',
+        return_url: `${YOUR_DOMAIN}/return?session_id=${args.session_id}`,
+      });
+    
+      return {clientSecret: session.client_secret};
+    },
+    checkoutStatus: async (_parent, args, _context) => {
+      const session = await stripe.checkout.sessions.retrieve(args.session_id);
+    
+      return {
+        status: session.status,
+        customerEmail: session.customer_details?.email || ''
+      };
     }
   }
 };

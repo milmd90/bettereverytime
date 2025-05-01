@@ -23,7 +23,7 @@ code {
 }
 
 body {
-  background-color: #13133c;
+  background-color: #404090;
 }
 
 h3,
@@ -63,7 +63,7 @@ a {
   align-items: center;
   padding: 20px 40px 20px 20px;
   color: #ddd;
-  background-color: #080815;
+  background-color: #080820;
 }
 
 #header a,
@@ -206,6 +206,11 @@ a {
   align-items: center;
 }
 
+.right {
+  display: flex;
+  justify-content: right;
+}
+
 .spaced {
   justify-content: space-between;
 }
@@ -238,6 +243,28 @@ a {
   margin-bottom: 40px;
   min-height: 0;
   max-height: 80vh;
+}
+
+#modal {
+  display: flex;
+  position: fixed;
+  width: 450px;
+  height: 300px;
+  top: 200px;
+  z-index: 5;
+}
+
+#modal-content {
+  display: flex;
+  position: fixed;
+  width: 450px;
+  height: 300px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #bbb;
+  border-radius: 8px;
+  border: 1px solid black;
 }
 
 #tab {
@@ -503,7 +530,14 @@ a {
 
 #login,
 #signup {
-  width: 30%;
+  width: 40%;
+  min-width: 300px;
+}
+
+
+#login input,
+#signup input {
+  width: 165px;
 }
 
 #music-theory img.full {
