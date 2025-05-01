@@ -5,7 +5,6 @@ import { Chord, User } from '../models/index.js';
 import type IUserContext from '../interfaces/UserContext.js';
 import { signToken } from '../services/auth-service.js';
 
-console.log('Stripe key:', process.env.STRIPE_KEY);
 const stripe = new Stripe(process.env.STRIPE_KEY || '');
 
 const resolvers = {
