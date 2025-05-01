@@ -113,14 +113,14 @@ function App() {
                   path="*"
                   element={<Error />}
                 />
-                <Route
+                {/* <Route
                   path="/checkout"
                   element={<Checkout />}
                 />
                 <Route
                   path="/checkoutStatus"
                   element={<Return />}
-                />
+                /> */}
               </Routes>
             </div>
           </div>
