@@ -1,3 +1,4 @@
+import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
 import { tabStrings, IScale, TabString, getStringPitch } from "../../helpers/common";
 import { useEffect, useState } from "react";

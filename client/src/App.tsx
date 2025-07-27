@@ -7,8 +7,8 @@ import {
   createHttpLink
 } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
-import Header from './components/header/Header';
-import Menu from './components/Menu';
+import Header from './components/header/Header.tsx';
+import Menu from './components/menu/Menu.tsx';
 import {
   About,
   Blog,

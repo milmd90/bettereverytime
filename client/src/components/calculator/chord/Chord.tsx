@@ -1,3 +1,4 @@
+import './chord.css';
 import { useState } from 'react';
 import Display from './Display';
 import Input from './Input';

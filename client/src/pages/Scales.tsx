@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ColorKey from '../components/calculator/ColorKey';
+import ColorKey from '../components/calculator/color-key/ColorKey';
 import Fretboard from '../components/fretboard';
 import { transposeScale } from '../helpers/scales';
 import { pitchDifference } from '../helpers/pitchTones';

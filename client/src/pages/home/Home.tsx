@@ -1,4 +1,5 @@
-import Panel from "../components/Panel";
+import './home.css'
+import Panel from "../../components/panel/Panel";
 
 function Home() {
   return (

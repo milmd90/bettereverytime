@@ -9,7 +9,7 @@ function UserPage() {
   // });
 
   return (
-    <div id='profile' className="container">
+    <div id='user-page' className="container">
       <h2> UserPage </h2>
       <div className='column'>
         <div className='item'>

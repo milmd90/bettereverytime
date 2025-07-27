@@ -1,3 +1,5 @@
+import './Panel.css';
+
 interface PanelProps {
   panelImage?: string;
   header?: string
