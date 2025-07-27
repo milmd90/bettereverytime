@@ -3,16 +3,12 @@ import Footer from '../components/Footer';
 function About() {
   return (
     <div id='about' className="container">
-      <div className='item center'>
-        <img id='logo' src="/images/logo_black.png" alt="MDM"/>
-      </div>
       <div className='item center column'>
-        <h2>Welcome!</h2>
+        <div className='item center'>
+          <img id='profile' src="/images/profile.jpg" alt="MDM"/>
+        </div>
         <p>
-          I'm Matthew Miller, a music producer, audio engineer, and musician in Los Angeles.
-        </p>
-        <p>
-          I plan to use this site to share projects I work on, as well as tools for musicians and engineers.
+          Hey! This site was created and maintained by Matthew Miller.
         </p>
         <p>
           All business inqueries can be sent to me at productionbymiller@gmail.com

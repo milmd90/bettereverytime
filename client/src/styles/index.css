@@ -231,8 +231,9 @@ a {
   margin-bottom: 10px;
 }
 
-#logo {
-  width: 150px;
+#profile {
+  width: 200px;
+  border-radius: 1000%;
 }
 
 #tabulator {
