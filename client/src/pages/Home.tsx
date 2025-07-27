@@ -1,3 +1,5 @@
+import Panel from "../components/Panel";
+
 function Home() {
   return (
     <div id='about' className="container">
@@ -6,6 +8,32 @@ function Home() {
         <h3>
           Explore ...
         </h3>
+        <div className="panels"> 
+          <Panel
+            header="Music Theory"
+            description="Learn music theory from the very beginning!"
+            panelImage="/images/music-theory/circle-of-fifths.png"
+            handleClick={() => window.location.href = "/music-theory"}
+          />
+          <Panel
+            header="Tabulator"
+            description="Generate tabs from chord progressions"
+            panelImage="/images/music-theory/circle-of-fifths.png"
+            handleClick={() => window.location.href = "/tabulator"}
+          />
+          <Panel
+            header="Scales"
+            description="Explore guitar scale patterns"
+            panelImage="/images/music-theory/circle-of-fifths.png"
+            handleClick={() => window.location.href = "/scales"}
+          />
+          <Panel
+            header="Blog"
+            description="Blog coming soon!"
+            panelImage="/images/music-theory/circle-of-fifths.png"
+            handleClick={() => window.location.href = "/blog"}
+          />
+        </div>
       </div>
     </div>
   );
