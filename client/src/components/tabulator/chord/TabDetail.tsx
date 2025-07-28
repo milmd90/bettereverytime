@@ -1,3 +1,4 @@
+import '../tabulator.css';
 import {
   IChordTab,
   tabStrings,
