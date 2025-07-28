@@ -1,3 +1,4 @@
+/* Tab */
 #tab {
   display: flex;
   flex-direction: column;
@@ -15,6 +16,13 @@
   display: flex;
   padding-top: 20px;
   padding-right: 20px;
+}
+
+.edit {
+  position: absolute;
+  left: 20px;
+  bottom: -20px;
+  padding-right: 15px;
 }
 
 .start-column {
@@ -43,4 +51,104 @@
 
 .start-column .input-row-label svg {
   margin-left: 6px;
+}
+
+/* Chord */
+.chord {
+  display: flex;
+  flex-direction: column;
+  width: 40px;
+}
+
+/* Display */
+.display {
+  display: flex;
+}
+
+/* Input */
+.input-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 150px;
+  margin: 10px 0;
+}
+
+.input-row input,
+.input-row button {
+  flex: 1 1 auto;
+}
+
+/* Tab detail */
+.tab-detail {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  width: 180px;
+  background-color: white;
+  z-index: 1;
+}
+
+.tab-detail.hide {
+  display: none;
+}
+
+.tab-detail-row {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.tab-detail-cell {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  width: 0;
+  margin-top: -1px;
+  margin-left: -1px;
+  border: 1px solid black;
+}
+
+.tab-detail-cell:first-child {
+  justify-content: flex-end;
+  padding-right: 5px;
+}
+
+.tab-row {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-around;
+  height: 150px;
+  position: sticky;
+}
+
+/* Mobile sizing */
+@media all and (max-width: 700px) {
+  #tabulator {
+    align-items: center;
+  }
+
+  #tab-mobile {
+    display: flex;
+    width: 250px;
+  }
+
+  #sidebar {
+    margin: 0;
+    width: 250px;
+  }
+
+  #tab,
+  #config {
+    display: none;
+  }
+
+  #tabulator {
+    flex-direction: column;
+    max-height: none;
+  }
+
+  .edit {
+    display: none;
+  }
 }

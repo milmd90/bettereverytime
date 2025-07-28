@@ -3,7 +3,7 @@ import Footer from '../../components/footer/Footer';
 
 function About() {
   return (
-    <div id='about' className="container">
+    <div id='about' className="page">
       <div className='item center column'>
         <div className='item center'>
           <img id='headshot' src="/images/profile.jpg" alt="MDM"/>

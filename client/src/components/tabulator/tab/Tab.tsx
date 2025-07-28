@@ -1,7 +1,7 @@
 import './tab.css';
 import { useState } from 'react';
 import { IChordTab, tabStrings, getStringName } from '../../../helpers/common';
-import Chord from '../chord/Chord';
+import Chord from './Chord';
 import { Tooltip } from 'react-tooltip';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEdit, faCircleQuestion } from '@fortawesome/free-regular-svg-icons'

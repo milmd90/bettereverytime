@@ -27,7 +27,7 @@ export default function Scales() {
   }
 
   return (
-    <div id='scales-page' className="container center">
+    <div id='scales-page' className="page center">
       <h2>Guitar Scale Patterns</h2>
       <div className='column narrow'>
         <div className='item'>

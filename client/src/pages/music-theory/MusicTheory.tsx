@@ -2,7 +2,7 @@ import './music-theory.css';
 
 function MusicTheory(): React.ReactElement {
   return (
-    <div id='music-theory' className="container center">
+    <div id='music-theory' className="page center">
       <h2>Music Theory</h2>
       <div className='column narrow'>
         <div className='item'>

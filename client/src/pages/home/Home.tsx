@@ -3,8 +3,8 @@ import Panel from "../../components/panel/Panel";
 
 function Home() {
   return (
-    <div id='home' className="container">
-      <div className='item center column'>
+    <div id='home' className="page">
+      <div className='center column'>
         <h1>Welcome to Better Every Time!</h1>
         <div className='home-disclaimer home-section'>
           <h3>(THIS SITE IS IN DEVELOPMENT)</h3>

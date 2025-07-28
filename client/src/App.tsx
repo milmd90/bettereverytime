@@ -1,4 +1,5 @@
-import './app.css';
+import './style/app.css';
+import './style/tone-colors.css';
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import {

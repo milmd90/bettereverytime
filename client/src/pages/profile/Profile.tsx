@@ -17,7 +17,7 @@ function Profile() {
   const username = data.profile.username
 
   return (
-    <div id='profile' className="container">
+    <div id='profile' className="page">
       <h2> {`${username}'s Profile`} </h2>
       <div className='column'>
         <div className='item'>

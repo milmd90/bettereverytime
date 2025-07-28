@@ -15,17 +15,3 @@
   width: 30%;
   margin-left: 20px;
 }
-
-
-.input-row {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  height: 150px;
-  margin: 10px 0;
-}
-
-.input-row input,
-.input-row button {
-  flex: 1 1 auto;
-}
