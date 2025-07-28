@@ -186,13 +186,13 @@ a {
 
 /* Major sixth */
 .tone-9 {
-  background-color: rgb(150, 125, 250);
+  background-color: rgb(160, 125, 250);
   /* background-color: rgb(200, 100, 250); */
 }
 
 /* Minor sixth */
 .tone-8 {
-  background-color: rgb(135, 135, 240);
+  background-color: rgb(125, 135, 240);
   /* background-color: rgb(150, 100, 250); */
 }
 
@@ -222,7 +222,7 @@ a {
 
 /* Minor third */
 .tone-3 {
-  background-color: rgb(250, 222, 100);
+  background-color: rgb(250, 200, 100);
   /* background-color: rgb(100, 250, 100); */
 }
 
@@ -234,7 +234,7 @@ a {
 
 /* Minor second */
 .tone-1 {
-  background-color: rgb(250, 142, 100);
+  background-color: rgb(240, 132, 100);
   /* background-color: rgb(250, 175, 100); */
 }
 
