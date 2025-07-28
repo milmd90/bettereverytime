@@ -1,4 +1,4 @@
-import './anel.css';
+import './panel.css';
 
 interface PanelProps {
   panelImage?: string;
