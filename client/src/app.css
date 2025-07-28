@@ -190,7 +190,7 @@ a {
   /* background-color: rgb(200, 100, 250); */
 }
 
-/* Major sixth */
+/* Minor sixth */
 .tone-8 {
   background-color: rgb(135, 135, 240);
   /* background-color: rgb(150, 100, 250); */
@@ -202,7 +202,7 @@ a {
   /* background-color: rgb(100, 100, 250); */
 }
 
-/* Minor fifth */
+/* Tritone */
 .tone-6 {
   background-color: rgb(100, 200, 200);
   /* background-color: rgb(100, 175, 250); */
