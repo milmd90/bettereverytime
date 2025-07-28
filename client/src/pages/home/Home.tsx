@@ -9,7 +9,7 @@ function Home() {
         <h3>
           Explore ...
         </h3>
-        <div className="panels"> 
+        <div className="home-panels"> 
           <Panel
             header="Music Theory"
             description="Learn music theory from the very beginning!"

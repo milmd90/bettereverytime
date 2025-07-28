@@ -68,7 +68,7 @@ function App() {
                 onClick={() => setMenuOpen(false)}
               />
             </OutsideClickHandler>
-            <div className='page'>
+            <div className='app-page'>
               <Routes>
                 <Route
                   path="/"

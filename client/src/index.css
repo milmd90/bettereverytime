@@ -1,3 +1,4 @@
+/* Global styles */
 * {
   font-family: 'Roboto', sans-serif;
 }
@@ -43,10 +44,7 @@ a {
   text-decoration: none;
 }
 
-.icon {
-  cursor: pointer;
-}
-
+/* App */
 #app {
   display: flex;
   flex-direction: column;
@@ -54,17 +52,18 @@ a {
   height: 100vh;
 }
 
-.page {
+.app-page {
   display: flex;
   justify-content: center;
   align-items: center;
   margin: 20px 100px 40px 100px;
 }
 
-.page>div {
+.app-page>div {
   width: 100%;
 }
 
+/* General formatting*/
 .container {
   display: flex;
   flex-direction: column;
@@ -125,7 +124,9 @@ a {
   margin-bottom: 10px;
 }
 
-
+.icon {
+  cursor: pointer;
+}
 
 .react-tooltip {
   z-index: 3;
@@ -217,23 +218,6 @@ a {
 .tone-11 {
   background-color: rgb(150, 100, 255);
 }
-
-.input-row {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  height: 150px;
-  margin: 10px 0;
-}
-
-.input-row input,
-.input-row button {
-  flex: 1 1 auto;
-}
-
-
-
-
 
 /* mobile styles */
 .mobile {
