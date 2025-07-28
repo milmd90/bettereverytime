@@ -29,11 +29,19 @@ export default function Tabulator() {
       }
     }
   }
+
+  // function saveTab() {
+  //   // Next, require a paid subscription
+  //   const canExport = data && data.profile.type !== 'basic';
+
+  //   if (!canExport) {
+  //     setModalOpen(true);
+  //     return;
+  //   }
+  // }
+
   function downloadTab() {
-    //Currently, just require login
-    const canExport = data && data.profile;
-    //Next, require a paid subscription
-    // const canExport = data && !data.profile.type === 'basic';
+    const canExport = true;
 
     if (!canExport) {
       setModalOpen(true);
