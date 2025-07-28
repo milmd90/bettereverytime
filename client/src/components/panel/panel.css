@@ -4,10 +4,10 @@
   border: solid 1px black;
   background: #d0d0d0;
   border-radius: 8px;
-  height: 220px;
+  min-height: 220px;
   width: 40%;
   margin: 12px;
-  padding: 12px;
+  padding: 12px 30px 4px;
 }
 
 .panel:hover {
@@ -28,6 +28,7 @@
 .panel-content {
   display: flex;
   justify-content: center;
+  margin-bottom: 8px;
 }
 
 .panel-content img {
