@@ -27,6 +27,12 @@ function Home() {
             description="Explore guitar scale patterns"
             panelImage="/images/music-theory/circle-of-fifths.png"
             handleClick={() => window.location.href = "/scales"}
+          />          
+          <Panel
+            header="About"
+            description="Hello fellow person!"
+            panelImage="/images/music-theory/circle-of-fifths.png"
+            handleClick={() => window.location.href = "/about"}
           />
           <Panel
             header="Blog"

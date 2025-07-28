@@ -1,4 +1,4 @@
-import About from './About.tsx';
+import About from './about/About.tsx';
 import Blog from './Blog.tsx';
 import Checkout from './Checkout.tsx';
 import Error from './Error.tsx';
