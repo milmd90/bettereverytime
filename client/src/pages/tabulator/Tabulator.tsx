@@ -1,4 +1,4 @@
-import './Tabulator.css';
+import './tabulator.css';
 import { useState } from 'react';
 import { useQuery } from '@apollo/client';
 import { GET_PROFILE } from '../../utils/queries';
