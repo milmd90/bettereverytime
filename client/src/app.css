@@ -169,55 +169,67 @@ a {
 }
 
 .tone-x {
-  background-color: rgb(255, 255, 255);
-}
-
-.tone-7 {
-  background-color: rgb(100, 100, 255);
-}
-
-.tone-6 {
-  background-color: rgb(100, 175, 255);
-}
-
-.tone-5 {
-  background-color: rgb(100, 255, 255);
-}
-
-.tone-4 {
-  background-color: rgb(100, 255, 175);
-}
-
-.tone-3 {
-  background-color: rgb(100, 255, 100);
-}
-
-.tone-2 {
-  background-color: rgb(255, 255, 100);
-}
-
-.tone-1 {
-  background-color: rgb(255, 175, 100);
-}
-
-.tone-0 {
-  background-color: rgb(255, 100, 100);
+  background-color: rgb(250, 250, 250);
 }
 
 .tone-11 {
-  background-color: rgb(255, 100, 150);
+  background-color: rgb(250, 100, 200);
+  /* background-color: rgb(250, 100, 150); */
 }
 
 .tone-10 {
-  background-color: rgb(255, 100, 200);
+  background-color: rgb(200, 100, 250);
+  /* background-color: rgb(250, 100, 200); */
 }
 
 .tone-9 {
-  background-color: rgb(200, 100, 255);
+  background-color: rgb(150, 100, 250);
+  /* background-color: rgb(200, 100, 250); */
 }
 
 .tone-8 {
-  background-color: rgb(150, 100, 255);
+  background-color: rgb(100, 100, 250);
+  /* background-color: rgb(150, 100, 250); */
+}
+
+.tone-7 {
+  background-color: rgb(100, 175, 250);
+  /* background-color: rgb(100, 100, 250); */
+}
+
+.tone-6 {
+  background-color: rgb(100, 250, 250);
+  /* background-color: rgb(100, 175, 250); */
+}
+
+.tone-5 {
+  background-color: rgb(100, 250, 100);
+  /* background-color: rgb(100, 250, 250); */
+}
+
+.tone-4 {
+  background-color: rgb(250, 250, 100);
+  /* background-color: rgb(100, 250, 175); */
+}
+
+.tone-3 {
+  background-color: rgb(250, 222, 100);
+  /* background-color: rgb(100, 250, 100); */
+}
+
+.tone-2 {
+  background-color: rgb(250, 175, 100);
+  /* background-color: rgb(250, 250, 100); */
+}
+
+.tone-1 {
+  background-color: rgb(250, 137, 100);
+  /* background-color: rgb(250, 175, 100); */
+}
+
+.tone-0 {
+  background-color: rgb(250, 100, 100);
+  /* background-color: rgb(250, 100, 100); */
 }
 
 /* mobile styles */
