@@ -1,21 +1,27 @@
 #modal {
   display: flex;
+  justify-content: center;
+  align-items: center;
   position: fixed;
-  width: 450px;
-  height: 300px;
+  width: 100%;
   top: 200px;
   z-index: 5;
+}
+
+#modal .outside-click-handler {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 #modal-content {
   display: flex;
   position: fixed;
-  width: 450px;
-  height: 300px;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  background: #bbb;
-  border-radius: 8px;
+  background: #ccc;
   border: 1px solid black;
+  border-radius: 8px;
+  max-width: 500px;
+  padding: 20px 30px 12px;
 }

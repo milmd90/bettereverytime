@@ -7,13 +7,13 @@ import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Tab from '../../components/tabulator/tab/Tab';
 import { IChordTab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
-import Modal from '../../components/modal/Modal';
+import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
 
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(8);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, toggleShowColors] = useState<boolean>(true);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState('');
   const { loading, data } = useQuery(GET_PROFILE);
 
   if (loading) return <div>Loading...</div>;
@@ -30,46 +30,22 @@ export default function Tabulator() {
     }
   }
 
-  // function saveTab() {
-  //   // Next, require a paid subscription
-  //   const canExport = data && data.profile.type !== 'basic';
-
-  //   if (!canExport) {
-  //     setModalOpen(true);
-  //     return;
-  //   }
-  // }
-
   function downloadTab() {
-    const canExport = true;
-
-    if (!canExport) {
-      setModalOpen(true);
-      return;
-    }
     getTabsFromChordTabArray(tabColumns);
-  }
-
-  function renderModal() {
-    if (modalOpen) {
-      return (
-        <Modal 
-          closeModal={() => setModalOpen(false)}
-        />
-      );
-    }
-    return null;
   }
 
   return (
     <div id="tabulator" className=''>
-      {renderModal()}
+      {modalOpen === 'qualities' && (
+        <QualitiesModal closeModal={() => setModalOpen('')} />
+      )}
       <div id='tab-mobile' className='container'>
         <Tab
           onChange={onChange}
           showColors={showColors}
           numRows={1}
           numColumns={1}
+          handleClick={(modalName) => setModalOpen(modalName)}
         />
       </div>
       <div id='tab' className='container'>
@@ -78,6 +54,7 @@ export default function Tabulator() {
           showColors={showColors}
           numRows={numRows}
           numColumns={numColumns}
+          handleClick={(modalName) => setModalOpen(modalName)}
         />
       </div>
       <div id='sidebar' className='column'>

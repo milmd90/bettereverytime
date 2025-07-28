@@ -60,7 +60,7 @@ function App() {
         <div id="app">
           <Header
             title='Better Every Time'
-            onMenuClick={() => { setMenuOpen(!menuOpen) }}
+            onMenuClick={() => { !menuOpen && setMenuOpen(true) }}
           />
           <div id='main'>
             <OutsideClickHandler onOutsideClick={() => setMenuOpen(false)}>

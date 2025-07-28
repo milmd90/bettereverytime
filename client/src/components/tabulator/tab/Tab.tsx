@@ -4,10 +4,11 @@ import { IChordTab, tabStrings, getStringName } from '../../../helpers/common';
 import Chord from './Chord';
 import { Tooltip } from 'react-tooltip';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEdit, faCircleQuestion } from '@fortawesome/free-regular-svg-icons'
+import { faEdit, faCircleQuestion } from '@fortawesome/free-regular-svg-icons';
 
 function StartColumn(props: {
   isEditing: boolean,
+  handleClick: (modalName: string) => void
 }) {
 
   return (
@@ -38,15 +39,17 @@ function StartColumn(props: {
           <div className='input-row-label'>
             type
             <FontAwesomeIcon
+              className='type-icon'
               data-tooltip-id="type-tooltip"
               icon={faCircleQuestion}
               size='xs'
+              onClick={() => props.handleClick('qualities')}
             />
             <Tooltip
               id="type-tooltip"
               place="top-start"
               content="Type the quality of your chord (ex: minor, maj 7, half dim, etc).
-              Default value is major."
+              Default value is major. (Click to learn more)"
             />
           </div>
           <div className='input-row-label'>
@@ -131,6 +134,7 @@ function TabView(props: {
   isEditing: boolean,
   handleEditClick: () => void,
   onChange: (columnNum: number) => (data: IChordTab) => void
+  handleClick: (modalName) => void
 }) {
   function renderChords(numColumns: number) {
     const chords = [];
@@ -151,6 +155,7 @@ function TabView(props: {
     <div className='tab-view'>
       <StartColumn
         isEditing={props.isEditing}
+        handleClick={props.handleClick}
       />
       {renderChords(props.numColumns)}
       <EndColumn
@@ -166,6 +171,7 @@ export default function Tab(props: {
   numRows: number,
   numColumns: number,
   onChange: (rowNum: number) => (columnNum: number) => (data: IChordTab) => void,
+  handleClick: (modalName) => void
 }) {
   const [editingRow, setEditingRow] = useState<number | undefined>(0);
 
@@ -179,6 +185,7 @@ export default function Tab(props: {
         isEditing={editingRow === rowNum}
         handleEditClick={() => setEditingRow(editingRow === rowNum ? undefined : rowNum)}
         onChange={props.onChange(rowNum)}
+        handleClick={props.handleClick}
       />
     )
   }

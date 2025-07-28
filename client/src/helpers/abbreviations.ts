@@ -8,14 +8,14 @@ const abbreviations = {
   "maj 7": "major 7th",
   "major7": "major 7th",
   "major 7": "major 7th",
-  "7": "dominate 7th",
-  "dominate 7": "dominate 7th",
-  "dom": "dominate 7th",
-  "dom7": "dominate 7th",
-  "dom 7": "dominate 7th",
-  "9": "dominate 9th",
-  "dom9": "dominate 9th",
-  "dom 9": "dominate 9th",
+  "7": "dominant 7th",
+  "dominant 7": "dominant 7th",
+  "dom": "dominant 7th",
+  "dom7": "dominant 7th",
+  "dom 7": "dominant 7th",
+  "9": "dominant 9th",
+  "dom9": "dominant 9th",
+  "dom 9": "dominant 9th",
   "-": "minor",
   "m": "minor",
   "mi": "minor",
@@ -40,6 +40,21 @@ const abbreviations = {
   "di": "diminished",
   "dim": "diminished"
 };
+
+//
+const abbreviationOrder = ["major", "minor", "major 7th", "dominant 7th", "minor 7th", "half diminished", "diminished", "major 9th", "dominant 9th", "minor 9th"].reverse();
+
+export function getAllQualities(): string[] {
+  return [...new Set(Object.values(abbreviations))].sort((a, b) => {
+    const IndexA = abbreviationOrder.indexOf(a);
+    const IndexB = abbreviationOrder.indexOf(b);
+    return IndexB-IndexA;
+  })
+}
+
+export function getAbbrevFromQuality(quality: string): string[] {
+  return Object.keys(abbreviations).filter(abbrev => abbreviations[abbrev] === quality);
+}
 
 export function getQualityFromAbbrev(abbrev: string): string {
   if (abbrev === "") return "major";
