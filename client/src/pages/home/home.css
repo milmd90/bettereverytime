@@ -1,3 +1,13 @@
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12pt;
+  /* padding: 50px; */
+}
+
 .home-panels {
   display: flex;
   flex-direction: row;

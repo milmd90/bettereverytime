@@ -7,7 +7,7 @@ import Login from './login/Login.tsx';
 import MusicTheory from './music-theory/MusicTheory.tsx';
 import Profile from './profile/Profile.tsx';
 import Return from './Return.tsx';
-import Scales from './Scales';
+import Scales from './scales/Scales.tsx';
 import Signup from './login/Signup.tsx';
 import Tabulator from './tabulator/Tabulator.tsx';
 import UserPage from './UserPage';

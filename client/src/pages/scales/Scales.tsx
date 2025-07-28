@@ -1,8 +1,9 @@
+import './scales.css';
 import { useState } from 'react';
-import ColorKey from '../components/tabulator/color-key/ColorKey';
-import Fretboard from '../components/fretboard';
-import { transposeScale } from '../helpers/scales';
-import { pitchDifference } from '../helpers/pitchTones';
+import ColorKey from '../../components/tabulator/color-key/ColorKey';
+import Fretboard from '../../components/fretboard/';
+import { transposeScale } from '../../helpers/scales';
+import { pitchDifference } from '../../helpers/pitchTones';
 
 export default function Scales() {
   const [key, setKey] = useState('D');
@@ -40,7 +41,9 @@ export default function Scales() {
             The number on the circle shows the finger used to play that note in the pattern
             (1: Index, 2: Middle, 3: Ring, 4: Pinky, 0: Open).
           </p>
-          <p>Select the key for your scale patterns:</p>
+        </div>
+        <div className='item'>
+          <h3>Select the key for your scale patterns:</h3>
           <p>
             <select onChange={onKeyChange} value={key}>
               <option value='Ab'>A♭</option>
