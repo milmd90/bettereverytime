@@ -281,7 +281,7 @@ function MusicTheory(): React.ReactElement {
             Thank you for reading!
             If you got this far, please reach out to me and let me know your thoughts.
             I will continue adding more sections and would be happy to hear what you found useful or confusing.
-            My contact information is on the home page.
+            My contact information is on the about page.
           </p>
         </div>
       </div>
