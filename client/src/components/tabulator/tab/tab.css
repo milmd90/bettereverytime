@@ -53,6 +53,10 @@
   margin-left: 6px;
 }
 
+.type-icon {
+  cursor: pointer;
+}
+
 /* Chord */
 .chord {
   display: flex;

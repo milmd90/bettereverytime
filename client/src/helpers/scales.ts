@@ -1,9 +1,9 @@
 import { IScale, tabStrings } from "./common";
 
 export function transposeScale(scale: IScale, offset: number): IScale {
-  let minFret = getMinScaleFretValue(scale);
+  const minFret = getMinScaleFretValue(scale);
   if (minFret + offset > 12) offset -= 12;
-  let newScale: IScale = {
+  const newScale: IScale = {
     'first': [],
     'second': [],
     'third': [],
@@ -11,7 +11,7 @@ export function transposeScale(scale: IScale, offset: number): IScale {
     'fifth': [],
     'sixth': []
   };
-  for (let tabString of tabStrings) {
+  for (const tabString of tabStrings) {
     newScale[tabString] = scale[tabString].map((fret) => {
       return fret + offset;
     });
@@ -21,7 +21,7 @@ export function transposeScale(scale: IScale, offset: number): IScale {
 
 export function getMinScaleFretValue(scale: IScale): number {
   const fretValues: number[] = [];
-  for (let tabString of tabStrings) {
+  for (const tabString of tabStrings) {
     fretValues.push(...scale[tabString]);
   }
   return Math.min(...fretValues);

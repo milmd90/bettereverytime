@@ -39,6 +39,7 @@ function StartColumn(props: {
           <div className='input-row-label'>
             type
             <FontAwesomeIcon
+              className='type-icon'
               data-tooltip-id="type-tooltip"
               icon={faCircleQuestion}
               size='xs'

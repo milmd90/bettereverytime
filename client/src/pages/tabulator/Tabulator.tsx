@@ -7,7 +7,7 @@ import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Tab from '../../components/tabulator/tab/Tab';
 import { IChordTab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
-import AbbrevModal from '../../components/abbrev-modal/AbbrevModal';
+import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
 
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(8);
@@ -36,7 +36,7 @@ export default function Tabulator() {
 
   return (
     <div id="tabulator" className=''>
-      <AbbrevModal
+      <QualitiesModal
         modalOpen={modalOpen}
         closeModal={() => setModalOpen(false)}
       />

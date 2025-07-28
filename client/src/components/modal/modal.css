@@ -1,9 +1,17 @@
 #modal {
   display: flex;
+  justify-content: center;
+  align-items: center;
   position: fixed;
-  width: 450px;
+  width: 100%;
   top: 200px;
   z-index: 5;
+}
+
+#modal .outside-click-handler {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 #modal-content {
@@ -12,9 +20,7 @@
   flex-direction: column;
   align-items: center;
   background: #ccc;
-  width: 450px;
-  height: 300px;
   border: 1px solid black;
   border-radius: 8px;
-  padding-top: 20px
+  padding-top: 20px;
 }
