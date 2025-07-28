@@ -2,14 +2,14 @@ import './modal.css'
 import OutsideClickHandler from "../OutsideClickHandler";
 
 interface ModalProps {
-  title?: string
-  messages?: string[];
+  title: string
+  messages: string[];
   closeModal: () => void;
 }
 
 export default function Modal(props: ModalProps) {
-  const title = props.title || "Login Required";
-  const messages = props.messages || ["To download tabs, you need to be logged in."];
+  const title = props.title;
+  const messages = props.messages;
   
   return (
     <div id="modal">

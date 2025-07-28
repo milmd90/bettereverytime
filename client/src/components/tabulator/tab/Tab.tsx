@@ -4,10 +4,11 @@ import { IChordTab, tabStrings, getStringName } from '../../../helpers/common';
 import Chord from './Chord';
 import { Tooltip } from 'react-tooltip';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEdit, faCircleQuestion } from '@fortawesome/free-regular-svg-icons'
+import { faEdit, faCircleQuestion } from '@fortawesome/free-regular-svg-icons';
 
 function StartColumn(props: {
   isEditing: boolean,
+  toggleChordTypeModal: () => void
 }) {
 
   return (
@@ -41,12 +42,13 @@ function StartColumn(props: {
               data-tooltip-id="type-tooltip"
               icon={faCircleQuestion}
               size='xs'
+              onClick={props.toggleChordTypeModal}
             />
             <Tooltip
               id="type-tooltip"
               place="top-start"
               content="Type the quality of your chord (ex: minor, maj 7, half dim, etc).
-              Default value is major."
+              Default value is major. (Click to learn more)"
             />
           </div>
           <div className='input-row-label'>
@@ -131,6 +133,7 @@ function TabView(props: {
   isEditing: boolean,
   handleEditClick: () => void,
   onChange: (columnNum: number) => (data: IChordTab) => void
+  toggleChordTypeModal: () => void
 }) {
   function renderChords(numColumns: number) {
     const chords = [];
@@ -151,6 +154,7 @@ function TabView(props: {
     <div className='tab-view'>
       <StartColumn
         isEditing={props.isEditing}
+        toggleChordTypeModal={props.toggleChordTypeModal}
       />
       {renderChords(props.numColumns)}
       <EndColumn
@@ -166,6 +170,7 @@ export default function Tab(props: {
   numRows: number,
   numColumns: number,
   onChange: (rowNum: number) => (columnNum: number) => (data: IChordTab) => void,
+  toggleChordTypeModal: () => void
 }) {
   const [editingRow, setEditingRow] = useState<number | undefined>(0);
 
@@ -179,6 +184,7 @@ export default function Tab(props: {
         isEditing={editingRow === rowNum}
         handleEditClick={() => setEditingRow(editingRow === rowNum ? undefined : rowNum)}
         onChange={props.onChange(rowNum)}
+        toggleChordTypeModal={props.toggleChordTypeModal}
       />
     )
   }

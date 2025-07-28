@@ -41,12 +41,6 @@ export default function Tabulator() {
   // }
 
   function downloadTab() {
-    const canExport = true;
-
-    if (!canExport) {
-      setModalOpen(true);
-      return;
-    }
     getTabsFromChordTabArray(tabColumns);
   }
 
@@ -54,6 +48,8 @@ export default function Tabulator() {
     if (modalOpen) {
       return (
         <Modal 
+          title="Chord Types and Abreviations"
+          messages={["test"]}
           closeModal={() => setModalOpen(false)}
         />
       );
@@ -70,6 +66,7 @@ export default function Tabulator() {
           showColors={showColors}
           numRows={1}
           numColumns={1}
+          toggleChordTypeModal={() => setModalOpen(!modalOpen)}
         />
       </div>
       <div id='tab' className='container'>
@@ -78,6 +75,7 @@ export default function Tabulator() {
           showColors={showColors}
           numRows={numRows}
           numColumns={numColumns}
+          toggleChordTypeModal={() => setModalOpen(!modalOpen)}
         />
       </div>
       <div id='sidebar' className='column'>
