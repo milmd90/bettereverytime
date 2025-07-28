@@ -1,4 +1,9 @@
+h2 {
+  margin-top: 0;
+}
+
 #headshot {
   width: 200px;
   border-radius: 1000%;
+  margin-top: 12px;
 }

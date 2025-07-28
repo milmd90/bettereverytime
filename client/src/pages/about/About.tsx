@@ -8,7 +8,7 @@ function About() {
         <div className='item center'>
           <img id='headshot' src="/images/profile.jpg" alt="MDM"/>
         </div>
-        <h3>Hey!</h3>
+        <h2>Hey!</h2>
         <p>
           This site was created by Matthew Miller, a musician/producer in Los Angeles.
         </p>
