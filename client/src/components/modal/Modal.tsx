@@ -3,13 +3,14 @@ import OutsideClickHandler from "../OutsideClickHandler";
 
 interface ModalProps {
   title: string
-  messages: string[];
+  messages?: string[];
+  children?: React.ReactNode;
   closeModal: () => void;
 }
 
 export default function Modal(props: ModalProps) {
   const title = props.title;
-  const messages = props.messages;
+  const messages = props.messages || [];
   
   return (
     <div id="modal">
@@ -19,6 +20,7 @@ export default function Modal(props: ModalProps) {
           {messages.map((message, i) => {
             return <p key={i}>{message}</p>
           })}
+          {props.children}
           <button
             className='button'
             onClick={props.closeModal}

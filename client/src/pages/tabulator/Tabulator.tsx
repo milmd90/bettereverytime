@@ -7,7 +7,7 @@ import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Tab from '../../components/tabulator/tab/Tab';
 import { IChordTab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
-import Modal from '../../components/modal/Modal';
+import AbbrevModal from '../../components/abbrev-modal/AbbrevModal';
 
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(8);
@@ -30,36 +30,16 @@ export default function Tabulator() {
     }
   }
 
-  // function saveTab() {
-  //   // Next, require a paid subscription
-  //   const canExport = data && data.profile.type !== 'basic';
-
-  //   if (!canExport) {
-  //     setModalOpen(true);
-  //     return;
-  //   }
-  // }
-
   function downloadTab() {
     getTabsFromChordTabArray(tabColumns);
   }
 
-  function renderModal() {
-    if (modalOpen) {
-      return (
-        <Modal 
-          title="Chord Types and Abreviations"
-          messages={["test"]}
-          closeModal={() => setModalOpen(false)}
-        />
-      );
-    }
-    return null;
-  }
-
   return (
     <div id="tabulator" className=''>
-      {renderModal()}
+      <AbbrevModal
+        modalOpen={modalOpen}
+        closeModal={() => setModalOpen(false)}
+      />
       <div id='tab-mobile' className='container'>
         <Tab
           onChange={onChange}

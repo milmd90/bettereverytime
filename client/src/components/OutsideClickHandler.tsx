@@ -22,7 +22,7 @@ const OutsideClickHandler = ({ children, onOutsideClick }: OutsideClickProps) =>
     };
   }, [componentRef, onOutsideClick]);
 
-  return <div ref={componentRef}>{children}</div>;
+  return <div className="outside-click-handler" ref={componentRef}>{children}</div>;
 };
 
 export default OutsideClickHandler;
