@@ -144,11 +144,13 @@ a {
 }
 
 .button {
-  font-size: 14pt;
-  padding: 5px;
-  border-radius: 12px;
+  font-size: 12pt;
+  padding: 4px 8px;
+  border-radius: 8px;
   background-color: white;
   margin-bottom: 10px;
+  border-width: 1.5px;
+  cursor: pointer;
 }
 
 .icon {
