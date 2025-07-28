@@ -1,4 +1,4 @@
-import './index.css';
+import './app.css';
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import {
@@ -13,13 +13,13 @@ import Menu from './components/menu/Menu.tsx';
 import {
   About,
   Blog,
-  Checkout,
+  // Checkout,
   Error,
   Home,
   Login,
   MusicTheory,
   Profile,
-  Return,
+  // Return,
   Scales,
   Signup,
   Tabulator,
