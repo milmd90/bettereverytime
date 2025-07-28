@@ -6,11 +6,11 @@ function Home() {
     <div id='about' className="container">
       <div className='item center column'>
         <h1>Welcome to Better Every Time!</h1>
-        <div className='home-intro'>
-        <h4>(THIS SITE IS IN DEVELOPMENT)</h4>
-        <h5>(If you are interest in any of these tools, please let me know!)</h5>
-        <p>Accelerate your guitar practice using these tools and music theory!</p>
-        <p>Dive into music theory, generate tabs, and practice scales</p>
+        <div className='home-overview'>
+          <h3>(THIS SITE IS IN DEVELOPMENT)</h3>
+          <h4>(If you are interest in any of these tools, please let me know!)</h4>
+          <h5>Accelerate your guitar practice using these tools and music theory!</h5>
+          <h5>Dive into music theory, generate tabs, or practice scales</h5>
         </div>
         <div className="home-panels"> 
           <Panel

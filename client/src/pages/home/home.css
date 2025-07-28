@@ -1,11 +1,10 @@
-.home-intro {
+.home-overview {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 12pt;
-  /* padding: 50px; */
+  /* font-size: 12pt; */
 }
 
 .home-panels {
