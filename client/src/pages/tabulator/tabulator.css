@@ -1,0 +1,31 @@
+#tabulator {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-grow: 1;
+  margin-bottom: 0px;
+  min-height: 0;
+  max-height: 80vh;
+}
+
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 30%;
+  margin-left: 20px;
+}
+
+
+.input-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 150px;
+  margin: 10px 0;
+}
+
+.input-row input,
+.input-row button {
+  flex: 1 1 auto;
+}

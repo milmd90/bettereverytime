@@ -1,3 +1,5 @@
+import './music-theory.css';
+
 function MusicTheory(): React.ReactElement {
   return (
     <div id='music-theory' className="container center">

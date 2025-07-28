@@ -1,3 +1,4 @@
+import './app.css';
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import {
@@ -7,18 +8,18 @@ import {
   createHttpLink
 } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
-import Header from './components/header/Header';
-import Menu from './components/Menu';
+import Header from './components/header/Header.tsx';
+import Menu from './components/menu/Menu.tsx';
 import {
   About,
   Blog,
-  Checkout,
+  // Checkout,
   Error,
   Home,
   Login,
   MusicTheory,
   Profile,
-  Return,
+  // Return,
   Scales,
   Signup,
   Tabulator,
@@ -67,7 +68,7 @@ function App() {
                 onClick={() => setMenuOpen(false)}
               />
             </OutsideClickHandler>
-            <div className='page'>
+            <div className='app-page'>
               <Routes>
                 <Route
                   path="/"

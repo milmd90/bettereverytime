@@ -1,0 +1,10 @@
+#login,
+#signup {
+  width: 400px;
+}
+
+
+#login input,
+#signup input {
+  width: 165px;
+}

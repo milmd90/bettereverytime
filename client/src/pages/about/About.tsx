@@ -1,11 +1,12 @@
-import Footer from '../components/Footer';
+import './about.css';
+import Footer from '../../components/footer/Footer';
 
 function About() {
   return (
     <div id='about' className="container">
       <div className='item center column'>
         <div className='item center'>
-          <img id='profile' src="/images/profile.jpg" alt="MDM"/>
+          <img id='headshot' src="/images/profile.jpg" alt="MDM"/>
         </div>
         <p>
           Hey! This site was created and maintained by Matthew Miller.

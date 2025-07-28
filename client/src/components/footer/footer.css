@@ -1,0 +1,10 @@
+#footer {
+  display: flex;
+  justify-content: space-between;
+  width: 250px;
+}
+
+#footer .icon {
+  height: 30px;
+  width: 30px;
+}

@@ -1,3 +1,4 @@
+import './header.css'; 
 import { Link } from 'react-router-dom';
 import LoginSignup from './LoginSignup';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';

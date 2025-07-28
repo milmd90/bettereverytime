@@ -1,15 +1,16 @@
+import './tabulator.css';
 import { useState } from 'react';
 import { useQuery } from '@apollo/client';
-import { GET_PROFILE } from '../utils/queries';
-import Config from '../components/calculator/Config';
-import ColorKey from '../components/calculator/ColorKey';
-import Tab from '../components/calculator/Tab';
-import { IChordTab } from '../helpers/common';
-import { getTabsFromChordTabArray } from '../helpers/export';
-import Modal from '../components/Modal';
+import { GET_PROFILE } from '../../utils/queries';
+import Config from '../../components/tabulator/config/Config';
+import ColorKey from '../../components/tabulator/color-key/ColorKey';
+import Tab from '../../components/tabulator/tab/Tab';
+import { IChordTab } from '../../helpers/common';
+import { getTabsFromChordTabArray } from '../../helpers/export';
+import Modal from '../../components/modal/Modal';
 
 export default function Tabulator() {
-  const [numColumns, setNumColumns] = useState<number>(16);
+  const [numColumns, setNumColumns] = useState<number>(8);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, toggleShowColors] = useState<boolean>(true);
   const [modalOpen, setModalOpen] = useState(false);

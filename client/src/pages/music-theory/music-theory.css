@@ -1,0 +1,17 @@
+#music-theory img.full {
+  width: 100%;
+  padding-bottom: 12px;
+}
+
+.circle-of-fifths-diagram.desktop {
+  position: relative;
+  top: -15px;
+  width: 40%;
+  padding-left: 20px;
+}
+
+.circle-of-fifths-diagram.mobile {
+  align-self: center;
+  max-width: 250px;
+  padding-bottom: 20px;
+}

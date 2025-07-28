@@ -1,3 +1,4 @@
+import './config.css';
 import React from 'react';
 
 function SetNumChords(props: {

@@ -1,3 +1,5 @@
+import './color-key.css';
+
 const definedTones = [{
   degree: "root",
   offset: 0,

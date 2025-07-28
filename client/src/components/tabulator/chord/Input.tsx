@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowsSpin } from '@fortawesome/free-solid-svg-icons';
-import { IChordParams } from '../chord/Chord';
+import { IChordParams } from './Chord';
 
 function Input(props: {
   data: IChordParams,

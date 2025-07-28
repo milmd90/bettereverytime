@@ -1,4 +1,5 @@
-import OutsideClickHandler from "./OutsideClickHandler";
+import './modal.css'
+import OutsideClickHandler from "../OutsideClickHandler";
 
 interface ModalProps {
   title?: string

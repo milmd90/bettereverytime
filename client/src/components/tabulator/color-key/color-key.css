@@ -1,0 +1,10 @@
+#color-key {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+}
+
+.color-key-sample {
+  display: inline-block;
+  width: 20px;
+}

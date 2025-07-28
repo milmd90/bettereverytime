@@ -1,6 +1,7 @@
+import './profile.css';
 import { useQuery } from '@apollo/client';
-import Auth from '..//utils/auth';
-import { GET_PROFILE } from '../utils/queries';
+import Auth from '../..//utils/auth';
+import { GET_PROFILE } from '../../utils/queries';
 
 function Profile() {
   if (!Auth.loggedIn()) {
