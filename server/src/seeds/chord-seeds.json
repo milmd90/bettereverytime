@@ -1,7 +1,7 @@
 [
   {
     "shape": "C",
-    "type": "6",
+    "type": "major 6th",
     "first": 0,
     "second": 1,
     "third": 2,
@@ -11,7 +11,7 @@
   },
   {
     "shape": "C",
-    "type": "6",
+    "type": "major 6th",
     "first": 0,
     "second": 1,
     "third": 0,
@@ -131,7 +131,7 @@
   },
   {
     "shape": "D#",
-    "type": "6",
+    "type": "major 6th",
     "first": -1,
     "second": 1,
     "third": 3,
@@ -151,7 +151,7 @@
   },
   {
     "shape": "D#",
-    "type": "6",
+    "type": "major 6th",
     "first": 3,
     "second": 1,
     "third": 3,
@@ -171,7 +171,7 @@
   },
   {
     "shape": "A",
-    "type": "6",
+    "type": "major 6th",
     "first": 2,
     "second": 2,
     "third": 2,
@@ -341,7 +341,7 @@
   },
   {
     "shape": "G",
-    "type": "6",
+    "type": "major 6th",
     "first": 0,
     "second": 0,
     "third": 0,
@@ -351,7 +351,7 @@
   },
   {
     "shape": "G",
-    "type": "6",
+    "type": "major 6th",
     "first": 0,
     "second": 0,
     "third": 0,
@@ -441,7 +441,7 @@
   },
   {
     "shape": "A#",
-    "type": "6",
+    "type": "major 6th",
     "first": 1,
     "second": -1,
     "third": 0,
@@ -451,7 +451,7 @@
   },
   {
     "shape": "E",
-    "type": "6",
+    "type": "major 6th",
     "first": 0,
     "second": 2,
     "third": 1,
@@ -581,7 +581,7 @@
   },
   {
     "shape": "D",
-    "type": "6",
+    "type": "major 6th",
     "first": 2,
     "second": 0,
     "third": 2,
@@ -691,7 +691,7 @@
   },
   {
     "shape": "F",
-    "type": "6",
+    "type": "major 6th",
     "first": 1,
     "second": 1,
     "third": 2,

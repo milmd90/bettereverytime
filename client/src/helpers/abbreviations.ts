@@ -41,7 +41,7 @@ const abbreviations = {
   "dim": "diminished"
 };
 
-//
+// This is the display order of chord qualities. Any not listed here, will appear last
 const abbreviationOrder = ["major", "minor", "major 7th", "dominant 7th", "minor 7th", "half diminished", "diminished", "major 9th", "dominant 9th", "minor 9th"].reverse();
 
 export function getAllQualities(): string[] {
