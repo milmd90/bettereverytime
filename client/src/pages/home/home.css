@@ -1,16 +1,22 @@
-.home-overview {
+.home-section {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.home-disclaimer {
+  flex-direction: column;
+}
+
+.home-overview {
+  flex-direction: column;
   text-align: center;
   /* font-size: 12pt; */
 }
 
 .home-panels {
-  display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
 }
