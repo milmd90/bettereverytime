@@ -8,7 +8,7 @@ import { faEdit, faCircleQuestion } from '@fortawesome/free-regular-svg-icons';
 
 function StartColumn(props: {
   isEditing: boolean,
-  toggleChordTypeModal: () => void
+  handleClick: (modalName: string) => void
 }) {
 
   return (
@@ -43,7 +43,7 @@ function StartColumn(props: {
               data-tooltip-id="type-tooltip"
               icon={faCircleQuestion}
               size='xs'
-              onClick={props.toggleChordTypeModal}
+              onClick={() => props.handleClick('qualities')}
             />
             <Tooltip
               id="type-tooltip"
@@ -134,7 +134,7 @@ function TabView(props: {
   isEditing: boolean,
   handleEditClick: () => void,
   onChange: (columnNum: number) => (data: IChordTab) => void
-  toggleChordTypeModal: () => void
+  handleClick: (modalName) => void
 }) {
   function renderChords(numColumns: number) {
     const chords = [];
@@ -155,7 +155,7 @@ function TabView(props: {
     <div className='tab-view'>
       <StartColumn
         isEditing={props.isEditing}
-        toggleChordTypeModal={props.toggleChordTypeModal}
+        handleClick={props.handleClick}
       />
       {renderChords(props.numColumns)}
       <EndColumn
@@ -171,7 +171,7 @@ export default function Tab(props: {
   numRows: number,
   numColumns: number,
   onChange: (rowNum: number) => (columnNum: number) => (data: IChordTab) => void,
-  toggleChordTypeModal: () => void
+  handleClick: (modalName) => void
 }) {
   const [editingRow, setEditingRow] = useState<number | undefined>(0);
 
@@ -185,7 +185,7 @@ export default function Tab(props: {
         isEditing={editingRow === rowNum}
         handleEditClick={() => setEditingRow(editingRow === rowNum ? undefined : rowNum)}
         onChange={props.onChange(rowNum)}
-        toggleChordTypeModal={props.toggleChordTypeModal}
+        handleClick={props.handleClick}
       />
     )
   }

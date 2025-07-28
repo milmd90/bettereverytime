@@ -13,7 +13,7 @@ export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(8);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, toggleShowColors] = useState<boolean>(true);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState('');
   const { loading, data } = useQuery(GET_PROFILE);
 
   if (loading) return <div>Loading...</div>;
@@ -36,17 +36,16 @@ export default function Tabulator() {
 
   return (
     <div id="tabulator" className=''>
-      <QualitiesModal
-        modalOpen={modalOpen}
-        closeModal={() => setModalOpen(false)}
-      />
+      {modalOpen === 'qualities' && (
+        <QualitiesModal closeModal={() => setModalOpen('')} />
+      )}
       <div id='tab-mobile' className='container'>
         <Tab
           onChange={onChange}
           showColors={showColors}
           numRows={1}
           numColumns={1}
-          toggleChordTypeModal={() => setModalOpen(!modalOpen)}
+          handleClick={(modalName) => setModalOpen(modalName)}
         />
       </div>
       <div id='tab' className='container'>
@@ -55,7 +54,7 @@ export default function Tabulator() {
           showColors={showColors}
           numRows={numRows}
           numColumns={numColumns}
-          toggleChordTypeModal={() => setModalOpen(!modalOpen)}
+          handleClick={(modalName) => setModalOpen(modalName)}
         />
       </div>
       <div id='sidebar' className='column'>
