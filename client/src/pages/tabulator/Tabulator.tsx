@@ -10,7 +10,7 @@ import { getTabsFromChordTabArray } from '../../helpers/export';
 import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
 
 export default function Tabulator() {
-  const [numColumns, setNumColumns] = useState<number>(8);
+  const [numColumns, setNumColumns] = useState<number>(12);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, toggleShowColors] = useState<boolean>(true);
   const [modalOpen, setModalOpen] = useState('');
