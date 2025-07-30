@@ -1,15 +1,25 @@
-import './home.css'
+import './home.css';
+import { useState } from 'react';
 import Panel from "../../components/panel/Panel";
+import Banner from '../../components/banner/Banner';
+import { BANNER_CLOSED_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
 
 function Home() {
+  const [showBanner, setShowBanner] = useState(!hasLocalFlag(BANNER_CLOSED_FLAG));
+
+  function handleBannerClose() {
+    setLocalFlag(BANNER_CLOSED_FLAG);
+    setShowBanner(false);
+  }
+
   return (
     <div id='home' className="page">
       <div className='center column'>
+        {showBanner && <Banner
+          handleClick={handleBannerClose}
+        />}
         <h1>Welcome to Better Every Time!</h1>
-        <div className='home-disclaimer home-section'>
-          <h3>(THIS SITE IS IN DEVELOPMENT)</h3>
-          <h3>(If you are interest in any of these tools, please let me know!)</h3>
-        </div>
+
         <div className='home-overview home-section'>
           <h2>Accelerate your guitar practice using these tools and music theory!</h2>
           <h3>Dive into music theory, generate tabs, or practice scales</h3>
@@ -29,7 +39,7 @@ function Home() {
           />     
           <Panel
             header="Music Theory"
-            description="Learn music theory from the very beginning!"
+            description="Learn music theory from the very beginning"
             panelImage="/images/music-theory/circle-of-fifths.png"
             handleClick={() => window.location.href = "/music-theory"}
           />     

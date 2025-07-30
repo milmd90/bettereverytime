@@ -6,10 +6,6 @@
   margin-bottom: 8px;
 }
 
-.home-disclaimer {
-  flex-direction: column;
-}
-
 .home-overview {
   flex-direction: column;
   text-align: center;
