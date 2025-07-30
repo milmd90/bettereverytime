@@ -608,6 +608,16 @@
     "fourth": 0,
     "fifth": 2,
     "sixth": 0
+  },  
+  {
+    "shape": "E",
+    "type": "minor 7th",
+    "first": 0,
+    "second": 0,
+    "third": 0,
+    "fourth": 0,
+    "fifth": -2,
+    "sixth": -2
   },
   {
     "shape": "E",
@@ -714,7 +724,7 @@
     "first": 1,
     "second": 1,
     "third": 2,
-    "fourth": 3,
+    "fourth": 0,
     "fifth": 0,
     "sixth": -2
   },
@@ -724,9 +734,19 @@
     "first": 1,
     "second": 1,
     "third": 2,
-    "fourth": 0,
+    "fourth": 3,
     "fifth": 0,
     "sixth": -2
+  },
+  {
+    "shape": "D",
+    "type": "minor 7th",
+    "first": 1,
+    "second": 3,
+    "third": 2,
+    "fourth": 3,
+    "fifth": 3,
+    "sixth": 1
   },
   {
     "shape": "D",
