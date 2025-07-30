@@ -13,6 +13,10 @@ function About() {
           This site was created by Matthew Miller, a musician/producer in Los Angeles.
         </p>
         <p>
+          As a guitarist, I made these tools for myself as practice tools.
+          I hope you find them useful as well.
+        </p>
+        <p>
           Please, feel free to contact me at productionbymiller@gmail.com
         </p>
       </div>
