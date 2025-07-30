@@ -1,8 +1,8 @@
 import './scales.css';
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Fretboard from '../../components/fretboard/';
-import { scales, arpeggios } from './scaleArrays';
+import { scales } from './scaleArrays';
 import { transposeScale } from '../../helpers/scales';
 import { pitchDifference } from '../../helpers/pitchTones';
 
@@ -15,25 +15,25 @@ export default function Scales() {
   const startFret = 1;
   const endFret = 18;
 
-  function onKeyChange(v: React.ChangeEvent<HTMLSelectElement>) {
+  function onKeyChange(v: ChangeEvent<HTMLSelectElement>) {
     setKey(v.target.value);
   }
 
-  function onScaleChange(v: any) {
+  function onScaleChange(v: ChangeEvent<HTMLSelectElement>) {
     setScale(v.target.value);
   }
 
-  function onPatternChange(v: any) {
+  function onPatternChange(v: ChangeEvent<HTMLSelectElement>) {
     setPattern(v.target.value);
   }
 
   function getTransposeValue(): number {
     const value = pitchDifference('D', key);
-    if (!value) return 0;
     return scale === 'Minor' ? value + 3 : value;
   }
 
-  const data = pattern === 'Scale' ? scales : arpeggios;
+  const data = scales;
+
 
   return (
     <div id='scales-page' className="page center">
@@ -44,7 +44,7 @@ export default function Scales() {
             Overview
           </h3>
           <p>
-            Below are 6 common patterns for playing major scales.
+            Below are 6 common patterns for playing major and minor scales.
             Each colored circle shows the string and fret location of a note in the pattern.
             The color of the circle represents the scale degree of that note (key at the bottom).
             The number on the circle shows the finger used to play that note in the pattern
@@ -52,7 +52,7 @@ export default function Scales() {
           </p>
         </div>
         <div className='item'>
-          <h3>Select the key for your scale patterns:</h3>
+          <h3>Use the dropdowns to choose your key and pattern</h3>
           <p>
             <select className='key' onChange={onKeyChange} value={key}>
               <option value='Ab'>A♭</option>
@@ -94,6 +94,8 @@ export default function Scales() {
             frets={transposeScale(data['C Shape'].frets, getTransposeValue())}
             fingers={data['C Shape'].fingers}
             root={key}
+            scale={scale}
+            pattern={pattern}
           />
         </div>
         <div className='item'>
@@ -107,6 +109,8 @@ export default function Scales() {
             frets={transposeScale(data['A Shape'].frets, getTransposeValue())}
             fingers={data['A Shape'].fingers}
             root={key}
+            scale={scale}
+            pattern={pattern}
           />
         </div>
         <div className='item'>
@@ -120,6 +124,8 @@ export default function Scales() {
             frets={transposeScale(data['A/G Shape'].frets, getTransposeValue())}
             fingers={data['A/G Shape'].fingers}
             root={key}
+            scale={scale}
+            pattern={pattern}
           />
         </div>
         <div className='item'>
@@ -133,6 +139,8 @@ export default function Scales() {
             frets={transposeScale(data['G Shape'].frets, getTransposeValue())}
             fingers={data['G Shape'].fingers}
             root={key}
+            scale={scale}
+            pattern={pattern}
           />
         </div>
         <div className='item'>
@@ -146,6 +154,8 @@ export default function Scales() {
             frets={transposeScale(data['E Shape'].frets, getTransposeValue())}
             fingers={data['E Shape'].fingers}
             root={key}
+            scale={scale}
+            pattern={pattern}
           />
         </div>
         <div className='item'>
@@ -159,6 +169,8 @@ export default function Scales() {
             frets={transposeScale(data['D Shape'].frets, getTransposeValue())}
             fingers={data['D Shape'].fingers}
             root={key}
+            scale={scale}
+            pattern={pattern}
           />
         </div>
         <div className='item'>

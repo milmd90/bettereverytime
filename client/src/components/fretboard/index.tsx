@@ -95,6 +95,8 @@ export default function Fretboard(props: {
   frets: IScale
   fingers?: IScale
   root: string
+  scale: string
+  pattern: string
 }) {
   const {
     fingers
@@ -120,8 +122,11 @@ export default function Fretboard(props: {
     setOffset(offset + center - toneCenter);
   }, [props.root])
 
+  // const scalePatternClass = `${props.scale}-${props.pattern}`.toLowerCase();
+  const scalePatternClass = `${props.pattern}`.toLowerCase();
+
   return (
-    <div id={`${props.id}`} className="fretboard">
+    <div id={`${props.id}`} className={`fretboard ${scalePatternClass}`}>
       <div style={{ left: offset }}>
         <div className="fretboard-content">
           <Frets
