@@ -53,7 +53,7 @@ const abbreviations = {
   "m6": "minor 6th",
   "mi6": "minor 6th",
   "min6": "minor 6th",
-  
+
   // Major 6/9 Abbreviations
   "6/9": "major 6/9",
   "69": "major 6/9",
@@ -78,11 +78,23 @@ const abbreviations = {
   "dim": "diminished",
 };
 
+/* JSON ORDER */
+// "major", 
+// "major 7th", "major 9th", 
+// "dominant 7th", "dominant 9th", "7 alts"
+// "major 6th", "major 6/9", 
+// "minor", 
+// "minor 7th", "minor 9th", 
+// "minor 6th", "minor 6/9",
+// "half diminished", "diminished"
+
+/* FRONTEND ORDER */
 // This is the display order of chord qualities. Any not listed here, will appear last
 const abbreviationOrder = [
   "major", "minor", 
   "major 7th", "dominant 7th", "minor 7th", 
   "major 9th", "dominant 9th", "minor 9th", 
+  "7#9", "7b9", "7#11", "7b13", "7#5", "7b5",
   "major 6th", "minor 6th", 
   "major 6/9", "minor 6/9",
   "half diminished", "diminished"
