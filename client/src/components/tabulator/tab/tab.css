@@ -4,6 +4,7 @@
   flex-direction: column;
   overflow: scroll;
   width: 70%;
+  max-height: 75vh;
   padding-top: 20px;
   padding-bottom: 40px;
 }
