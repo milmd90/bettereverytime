@@ -35,41 +35,44 @@ export default function Tabulator() {
   }
 
   return (
-    <div id="tabulator" className=''>
+    <div id="tabulator-page" className='page center'>
+      <h2>Tabulator</h2>
       {modalOpen === 'qualities' && (
         <QualitiesModal closeModal={() => setModalOpen('')} />
       )}
-      <div id='tab-mobile' className='container'>
-        <Tab
-          onChange={onChange}
-          showColors={showColors}
-          numRows={1}
-          numColumns={1}
-          handleClick={(modalName) => setModalOpen(modalName)}
-        />
-      </div>
-      <div id='tab' className='container'>
-        <Tab
-          onChange={onChange}
-          showColors={showColors}
-          numRows={numRows}
-          numColumns={numColumns}
-          handleClick={(modalName) => setModalOpen(modalName)}
-        />
-      </div>
-      <div id='sidebar' className='column'>
-        <Config
-          showColors={showColors}
-          toggleShowColors={() => toggleShowColors(!showColors)}
-          numColumns={numColumns}
-          setNumColumns={setNumColumns}
-          numRows={numRows}
-          setNumRows={setNumRows}
-          downloadTab={downloadTab}
-        />
-        <ColorKey
-          showColors={showColors}
-        />
+      <div id="tabulator">
+        <div id='tab-mobile' className='container container-panel'>
+          <Tab
+            onChange={onChange}
+            showColors={showColors}
+            numRows={1}
+            numColumns={1}
+            handleClick={(modalName) => setModalOpen(modalName)}
+          />
+        </div>
+        <div id='tab' className='container container-panel'>
+          <Tab
+            onChange={onChange}
+            showColors={showColors}
+            numRows={numRows}
+            numColumns={numColumns}
+            handleClick={(modalName) => setModalOpen(modalName)}
+          />
+        </div>
+        <div id='sidebar' className='column'>
+          <Config
+            showColors={showColors}
+            toggleShowColors={() => toggleShowColors(!showColors)}
+            numColumns={numColumns}
+            setNumColumns={setNumColumns}
+            numRows={numRows}
+            setNumRows={setNumRows}
+            downloadTab={downloadTab}
+          />
+          <ColorKey
+            showColors={showColors}
+          />
+        </div>
       </div>
     </div>
   );

@@ -6,8 +6,6 @@ import { scales } from './scaleArrays';
 import { transposeScale } from '../../helpers/scales';
 import { pitchDifference } from '../../helpers/pitchTones';
 
-
-
 export default function Scales() {
   const [key, setKey] = useState('D');
   const [scale, setScale] = useState('Major');
