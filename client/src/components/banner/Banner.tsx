@@ -12,9 +12,10 @@ export default function Banner(props: BannerProps){
       <button 
         className='button'
         onClick={() => {
-        props.handleClick();
-        window.location.href = "/about";
-      }}>
+          props.handleClick();
+          window.location.href = "/about";
+        }}
+      >
         Contact Me
       </button>
       <button 

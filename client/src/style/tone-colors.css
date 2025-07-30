@@ -1,64 +1,64 @@
 
 .tone-x {
-  background-color: rgb(250, 250, 250);
+  background: rgb(250, 250, 250);
 }
 
 /* Major seventh */
 .tone-11 {
-  background-color: rgb(250, 135, 200);
+  background: rgb(250, 135, 200);
 }
 
 /* Minor seventh */
 .tone-10 {
-  background-color: rgb(200, 135, 250);
+  background: rgb(200, 135, 250);
 }
 
 /* Major sixth */
 .tone-9 {
-  background-color: rgb(160, 125, 250);
+  background: rgb(160, 125, 250);
 }
 
 /* Minor sixth */
 .tone-8 {
-  background-color: rgb(100, 135, 240);
+  background: rgb(100, 135, 240);
 }
 
 /* Perfect fifth */
 .tone-7 {
-  background-color: rgb(100, 175, 250);
+  background: rgb(100, 175, 250);
 }
 
 /* Tritone */
 .tone-6 {
-  background-color: rgb(100, 200, 200);
+  background: rgb(100, 200, 200);
 }
 
 /* Perfect fourth */
 .tone-5 {
-  background-color: rgb(122, 230, 122);
+  background: rgb(122, 230, 122);
 }
 
 /* Major third */
 .tone-4 {
-  background-color: rgb(240, 240, 100);
+  background: rgb(240, 240, 100);
 }
 
 /* Minor third */
 .tone-3 {
-  background-color: rgb(250, 200, 100);
+  background: rgb(250, 200, 100);
 }
 
 /* Major second */
 .tone-2 {
-  background-color: rgb(250, 175, 100);
+  background: rgb(250, 175, 100);
 }
 
 /* Minor second */
 .tone-1 {
-  background-color: rgb(240, 132, 100);
+  background: rgb(240, 132, 100);
 }
 
 /* Root */
 .tone-0 {
-  background-color: rgb(222, 100, 100);
+  background: rgb(222, 100, 100);
 }
