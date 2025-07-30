@@ -93,11 +93,11 @@ const abbreviations = {
 const abbreviationOrder = [
   "major", "minor", 
   "major 7th", "dominant 7th", "minor 7th", 
-  "major 9th", "dominant 9th", "minor 9th", 
+  "half diminished", "diminished",
   "7#9", "7b9", "7#11", "7b13", "7#5", "7b5",
+  "major 9th", "dominant 9th", "minor 9th", 
   "major 6th", "minor 6th", 
   "major 6/9", "minor 6/9",
-  "half diminished", "diminished"
 ].reverse();
 
 export function getAllQualities(): string[] {

@@ -18,7 +18,7 @@ export default function QualitiesModal(props: QualitiesModalProps) {
       <div className="abbrev-modal-body">
         <div className="abbrev-modal-intro">
           <p>
-            The following is a list of all the supported chord types and abbreviations.
+            The following is a list of some of the supported chord abbreviations.
           </p>
         </div>
         <table className="abbrev-modal-table">
