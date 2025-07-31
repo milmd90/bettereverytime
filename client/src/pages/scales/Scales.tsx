@@ -39,10 +39,10 @@ export default function Scales() {
     <div id='scales-page' className="page center">
       <h2>Guitar Scale Patterns</h2>
       <div className='column narrow'>
-        <div className='item'>
-          <h3 id='scale-overview'>
+        <div className='item left'>
+          <h4 id='scale-overview'>
             Overview
-          </h3>
+          </h4>
           <p>
             Below are 6 common patterns for playing major and minor scales.
             Each colored circle shows the string and fret location of a note in the pattern.
@@ -51,8 +51,8 @@ export default function Scales() {
             (1: Index, 2: Middle, 3: Ring, 4: Pinky, 0: Open).
           </p>
         </div>
-        <div className='item'>
-          <h3>Use the dropdowns to choose your key and pattern</h3>
+        <div className='item left'>
+          <h4>Use the dropdowns to choose your key and pattern</h4>
           <p>
             <select className='key' onChange={onKeyChange} value={key}>
               <option value='Ab'>A♭</option>
@@ -83,10 +83,10 @@ export default function Scales() {
             </select>
           </p>
         </div>
-        <div className='item'>
-          <h3>
+        <div className='item left'>
+          <h4>
             {`${key} ${scale}`} Scale: C Shape (5, 4)
-          </h3>
+          </h4>
           <Fretboard
             id='c-shape'
             start={startFret}
@@ -98,10 +98,10 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
-          <h3>
+        <div className='item left'>
+          <h4>
             {`${key} ${scale}`} Scale: A Shape (5, 2)
-          </h3>
+          </h4>
           <Fretboard
             id='a-shape'
             start={startFret}
@@ -113,10 +113,10 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
-          <h3>
+        <div className='item left'>
+          <h4>
             {`${key} ${scale}`} Scale: A/G Shape (5, 1)
-          </h3>
+          </h4>
           <Fretboard
             id='a-g-shape'
             start={startFret}
@@ -128,10 +128,10 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
-          <h3>
+        <div className='item left'>
+          <h4>
             {`${key} ${scale}`} Scale: G Shape (6, 4)
-          </h3>
+          </h4>
           <Fretboard
             id='g-shape'
             start={startFret}
@@ -143,10 +143,10 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
-          <h3>
+        <div className='item left'>
+          <h4>
             {`${key} ${scale}`} Scale: E Shape (6, 2)
-          </h3>
+          </h4>
           <Fretboard
             id='e-shape'
             start={startFret}
@@ -158,10 +158,10 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
-          <h3>
+        <div className='item left'>
+          <h4>
             {`${key} ${scale}`} Scale: D Shape (6, 1)
-          </h3>
+          </h4>
           <Fretboard
             id='d-shape'
             start={startFret}
@@ -173,13 +173,13 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <ColorKey showColors={true} />
         </div>
-        <div className='item'>
-          <h3 id='scale-names'>
+        <div className='item left'>
+          <h4 id='scale-names'>
             Pattern Names
-          </h3>
+          </h4>
           <p>
             There are two ways to refer to each of these patterns.
             The first is by the open chord contained in the pattern.
@@ -190,10 +190,10 @@ export default function Scales() {
             Alternatively, we can also refer to the pattern as 5, 4, because we play the bottom root on the A string (5) using our pinky (4) finger.
           </p>
         </div>
-        <div className='item'>
-          <h3 id='scale-practice'>
+        <div className='item left'>
+          <h4 id='scale-practice'>
             Practicing
-          </h3>
+          </h4>
           <p>
             Each one of these patterns can be used to play a major scale in any key.
             Use the dropsdown below to practice these patterns in all 12 keys.

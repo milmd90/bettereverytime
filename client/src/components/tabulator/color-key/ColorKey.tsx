@@ -44,7 +44,7 @@ function ColorKey(props: {
   if (!props.showColors) return null;
 
   return (
-    <div id="color-key" className='container container-panel'>
+    <div id="color-key" className='container container-panel left'>
       <h3>Color Key</h3>
       {definedTones.map(notes =>
         <div key={`${notes.offset}`}>

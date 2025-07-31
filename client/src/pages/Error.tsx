@@ -5,7 +5,7 @@ function ErrorPage() {
     <div id='no-match' className="container">
       <h2>Error</h2>
       <div className='column'>
-        <div className='item'>
+        <div className='item left'>
           <Link to='/'>
             Click to return home
           </Link>

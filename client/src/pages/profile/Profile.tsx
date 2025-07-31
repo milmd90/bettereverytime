@@ -20,7 +20,7 @@ function Profile() {
     <div id='profile' className="page">
       <h2> {`${username}'s Profile`} </h2>
       <div className='column'>
-        <div className='item'>
+        <div className='item left'>
           Features coming soon
         </div>
       </div>

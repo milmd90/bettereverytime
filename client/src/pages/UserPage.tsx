@@ -12,7 +12,7 @@ function UserPage() {
     <div id='user-page' className="container">
       <h2> UserPage </h2>
       <div className='column'>
-        <div className='item'>
+        <div className='item left'>
           Features coming soon
         </div>
       </div>
