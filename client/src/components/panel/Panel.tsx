@@ -18,7 +18,7 @@ export default function Panel(props: PanelProps) {
         <img src={panelImage}/>
       </div>
       <div className="panel-header">
-        <h4>{header}</h4>
+        <h5>{header}</h5>
       </div>
       <div className="panel-description">
         <p>{description}</p>

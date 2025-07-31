@@ -18,12 +18,9 @@ function Home() {
         {showBanner && <Banner
           handleClick={handleBannerClose}
         />}
-        <h1>Welcome to Better Every Time!</h1>
 
-        <div className='home-overview home-section'>
-          <h2>Accelerate your guitar practice using these tools and music theory!</h2>
-          <h3>Dive into music theory, generate tabs, or practice scales</h3>
-        </div>
+        <h2>Welcome to Better Every Time!</h2>
+        <h4>Accelerate your guitar practice using these tools and music theory!</h4>
         <div className="home-panels home-section"> 
           <Panel
             header="Tabulator"
@@ -32,8 +29,8 @@ function Home() {
             handleClick={() => window.location.href = "/tabulator"}
           />
           <Panel
-            header="Scales"
-            description="Explore guitar scale patterns"
+            header="Guitar Scales"
+            description="Visualize guitar scales and arpeggios"
             panelImage="/images/screenshots/scale.png"
             handleClick={() => window.location.href = "/scales"}
           />     
