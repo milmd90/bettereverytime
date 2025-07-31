@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 40px 20px 20px;
+  padding: 12px 30px;
   color: #ddd;
   background: #080820;
 }
@@ -20,11 +20,11 @@
 
 #header h1 {
   padding: 0px;
-  margin: 0 20px;
+  margin: 0px;
 }
 
 #header #menu-button {
-  margin: 0 20px;
+  margin-right: 20px;
 }
 
 .signup,
