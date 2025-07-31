@@ -5,7 +5,7 @@ function MusicTheory(): React.ReactElement {
     <div id='music-theory' className="page center">
       <h2>Music Theory</h2>
       <div className='column narrow'>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='sound'>
             Sound
           </h4>
@@ -19,7 +19,7 @@ function MusicTheory(): React.ReactElement {
             By labeling some of these frequencies with letters, we can more easily communicate and analyze patterns in pitches.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='pitch'>
             Pitch
           </h4>
@@ -34,7 +34,7 @@ function MusicTheory(): React.ReactElement {
             We will discuss accidentals more shortly.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='notes'>
             Notes
           </h4>
@@ -45,7 +45,7 @@ function MusicTheory(): React.ReactElement {
             I might use the term note when I mean pitch if it is clear in context.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='octaves'>
             Octaves
           </h4>
@@ -59,7 +59,7 @@ function MusicTheory(): React.ReactElement {
             This is usually unnecessary information and is omitted.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='intervals'>
             Intervals
           </h4>
@@ -94,7 +94,7 @@ function MusicTheory(): React.ReactElement {
             Since each named pitch is a half-step away from the next, there are 12 different pitch classes.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='harmonic-equivalence'>
             Harmonic Equivalence
           </h4>
@@ -106,7 +106,7 @@ function MusicTheory(): React.ReactElement {
             The reason why the same pitch might need different names will become more clear once we start discussing keys and scales.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='chromatic-scale'>
             Chromatic Scale
           </h4>
@@ -127,7 +127,7 @@ function MusicTheory(): React.ReactElement {
             Scales end on the same pitch they started with since the pattern repeats at octaves.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='major-scale'>
             Major Scale
           </h4>
@@ -142,7 +142,7 @@ function MusicTheory(): React.ReactElement {
           </p>
           <img className='full' src='/images/music-theory/keyboard-with-intervals.png' alt='keyboard-with-intervals' />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='key'>
             Key
           </h4>
@@ -155,7 +155,7 @@ function MusicTheory(): React.ReactElement {
             Since all the white keys are in the C major scale, if you play random white keys, you are in the key of C major.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='sheet-music'>
             Sheet Music
           </h4>
@@ -173,7 +173,7 @@ function MusicTheory(): React.ReactElement {
           </p>
           <img className='full' src='/images/music-theory/sheet-music.png' alt='sheet-music' />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='circle-of-fifths'>
             Circle of Fifths
           </h4>
@@ -210,7 +210,7 @@ function MusicTheory(): React.ReactElement {
             Since G major has only one sharp, C and G share 6 of 7 pitches.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='minor-scale'>
             Minor Scale
           </h4>
@@ -228,7 +228,7 @@ function MusicTheory(): React.ReactElement {
           </p>
           <img className='full' src='/images/music-theory/minor-major.png' alt='minor-major' />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='chords'>
             Chords
           </h4>
@@ -273,7 +273,7 @@ function MusicTheory(): React.ReactElement {
             Later, we will discuss other patterns that can be used to derive other quality chords that also commonly used.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='more-to-come'>
             More to come...
           </h4>

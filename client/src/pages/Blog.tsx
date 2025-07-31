@@ -3,7 +3,7 @@ function Blog() {
     <div id='blog' className="container">
       <h2>Blog</h2>
       <div className='column'>
-        <div className='item'>
+        <div className='item left'>
           Blog coming soon
         </div>
       </div>

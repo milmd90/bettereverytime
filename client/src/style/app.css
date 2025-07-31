@@ -145,6 +145,14 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
+  text-align: center;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  text-align: left;
 }
 
 .right {

@@ -39,7 +39,7 @@ export default function Scales() {
     <div id='scales-page' className="page center">
       <h2>Guitar Scale Patterns</h2>
       <div className='column narrow'>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='scale-overview'>
             Overview
           </h4>
@@ -51,7 +51,7 @@ export default function Scales() {
             (1: Index, 2: Middle, 3: Ring, 4: Pinky, 0: Open).
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4>Use the dropdowns to choose your key and pattern</h4>
           <p>
             <select className='key' onChange={onKeyChange} value={key}>
@@ -83,7 +83,7 @@ export default function Scales() {
             </select>
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4>
             {`${key} ${scale}`} Scale: C Shape (5, 4)
           </h4>
@@ -98,7 +98,7 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4>
             {`${key} ${scale}`} Scale: A Shape (5, 2)
           </h4>
@@ -113,7 +113,7 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4>
             {`${key} ${scale}`} Scale: A/G Shape (5, 1)
           </h4>
@@ -128,7 +128,7 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4>
             {`${key} ${scale}`} Scale: G Shape (6, 4)
           </h4>
@@ -143,7 +143,7 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4>
             {`${key} ${scale}`} Scale: E Shape (6, 2)
           </h4>
@@ -158,7 +158,7 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4>
             {`${key} ${scale}`} Scale: D Shape (6, 1)
           </h4>
@@ -173,10 +173,10 @@ export default function Scales() {
             pattern={pattern}
           />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <ColorKey showColors={true} />
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='scale-names'>
             Pattern Names
           </h4>
@@ -190,7 +190,7 @@ export default function Scales() {
             Alternatively, we can also refer to the pattern as 5, 4, because we play the bottom root on the A string (5) using our pinky (4) finger.
           </p>
         </div>
-        <div className='item'>
+        <div className='item left'>
           <h4 id='scale-practice'>
             Practicing
           </h4>
