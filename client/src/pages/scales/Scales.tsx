@@ -49,7 +49,8 @@ export default function Scales() {
             The color of the circle represents the scale degree of that note (key at the bottom).
             The number on the circle shows the finger used to play that note in the pattern
             (1: Index, 2: Middle, 3: Ring, 4: Pinky, 0: Open).
-            Note: The values for which finger to use are based on the scales and sometimes awkward for the arpeggios. 
+            Note: The values for which finger to use are based on the scales 
+            and are sometimes awkward for the arpeggios. 
           </p>
         </div>
         <div className='item left'>
