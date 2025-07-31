@@ -83,11 +83,9 @@ function MusicTheory(): React.ReactElement {
             Black keys play pitches with accidentals.
             Every key on the piano plays a pitch one half-step from the two beside it.
             Since E and F and B and C are only a half-step apart, there is no black key in between those keys on the piano.
-          </p>
-          <img className='full' src='/images/music-theory/keyboard.png' alt='keyboard' />
-          <p>
             This pattern probably seems odd, but will make sense when we discuss the major scale.
           </p>
+          <img className='full' src='/images/music-theory/keyboard.png' alt='keyboard' />
           <p>
             If you start on any pitch and count the half steps to the next pitch with the same name, you will count 12 half-steps.
             This means that there are 12 half-steps (6 whole steps) in an octave.
@@ -238,7 +236,7 @@ function MusicTheory(): React.ReactElement {
             Let's explore that pattern!
           </p>
           <p>
-            First, choose a key (ex: C major, Bb major, D minor, etc).
+            First, choose a key (ex: C major, Bb major, D# minor, etc).
             Then, choose one pitch that is in that key.
             Starting with that pitch and counting upward, find the first, third, and fifth pitches in the key.
             Playing these three pitches together will result in a chord that is in key!
@@ -264,13 +262,13 @@ function MusicTheory(): React.ReactElement {
             In minor chords that distance is only 3 half steps.
             In both major and minor chords, the distance from the first to the fifth is 7 half steps.
             The odd chord out above is the B diminished.
-            A diminished chord has 3 half steps between both the first and third and the third and fifth.
+            Every diminished chord has 3 half steps between both the first and third and the third and fifth.
           </p>
           <p>
             You can start on any pitch in any key and following this pattern find a chord in that key.
             Since each key has seven pitches, this pattern can make seven chords in any key.
             However, this is not the only pattern people use the make chords.
-            Later, we will discuss other patterns that can be used to derive other quality chords that also commonly used.
+            Later, we will discuss other patterns that can be used to derive other quality chords that are also commonly used.
           </p>
         </div>
         <div className='item left'>
