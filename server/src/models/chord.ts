@@ -3,7 +3,7 @@ import { DataTypes, Sequelize, Model, Optional } from 'sequelize';
 interface ChordAttributes {
   id: number;
   shape: string;
-  type: string;
+  quality: string;
   first: number;
   second: number;
   third: number;
@@ -18,7 +18,7 @@ interface ChordCreationAttributes extends Optional<ChordAttributes, 'id'|'userId
 export class Chord extends Model<ChordAttributes, ChordCreationAttributes> implements ChordAttributes {
   public id!: number;
   public shape!: string;
-  public type!: string;
+  public quality!: string;
   public first!: number;
   public second!: number;
   public third!: number;
@@ -42,7 +42,7 @@ export function ChordFactory(sequelize: Sequelize): typeof Chord {
       shape: {
         type: DataTypes.STRING,
       },
-      type: {
+      quality: {
         type: DataTypes.STRING,
       },
       first: {

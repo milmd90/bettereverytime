@@ -5,7 +5,7 @@ import { IChordTab } from '../../../helpers/common';
 
 export interface IChordParams {
   root: string,
-  type: string,
+  quality: string,
   shape: string,
   position: string,
   option: number,
@@ -19,7 +19,7 @@ function Chord(props: {
 }) {
   const [data, setData] = useState<IChordParams>({
     root: '',
-    type: '',
+    quality: '',
     shape: '',
     position: '',
     option: 0,
