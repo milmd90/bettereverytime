@@ -43,7 +43,7 @@ function Display(props: {
 }) {
   const {
     root,
-    type: abbrev,
+    quality: abbrev,
     shape,
     position,
     option,
@@ -53,12 +53,12 @@ function Display(props: {
   const [showDetail, setShowDetail] = useState(false);
 
   const tone = convertPitchToTone(root);
-  const type = getQualityFromAbbrev(abbrev);
+  const quality = getQualityFromAbbrev(abbrev);
 
   const { loading, data } = useQuery(QUERY_CHORDS, {
     variables: {
       shape,
-      type,
+      quality,
     },
   });
 
@@ -87,7 +87,7 @@ function Display(props: {
   const optionIndex: number = option % tabArray.length;
   const baseTab = tabArray[optionIndex];
 
-  const variationArray = createChordVariations([baseTab], type);
+  const variationArray = createChordVariations([baseTab], quality);
   const voicingIndex: number = voicing % variationArray.length;
   const renderTab = variationArray[voicingIndex];
   props.onChange(renderTab);

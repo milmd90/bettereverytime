@@ -77,7 +77,7 @@ export function getTone(root: string, fret: TabValue, string: stringPitch): TabV
 export function pitchDownInSemitones(chord: IChordData, semitones: number): IChordData {
   return {
     shape: chord.shape,
-    type: chord.type,
+    quality: chord.quality,
     option: chord.option,
     first: chord.first - semitones,
     second: chord.second - semitones,

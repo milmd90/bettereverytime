@@ -37,16 +37,16 @@ function StartColumn(props: {
             />
           </div>
           <div className='input-row-label'>
-            type
+            quality
             <FontAwesomeIcon
               className='type-icon'
-              data-tooltip-id="type-tooltip"
+              data-tooltip-id="quality-tooltip"
               icon={faCircleQuestion}
               size='xs'
               onClick={() => props.handleClick('qualities')}
             />
             <Tooltip
-              id="type-tooltip"
+              id="quality-tooltip"
               place="top-start"
               content="Type the quality of your chord (ex: minor, maj 7, half dim, etc).
               Default value is major. (Click to learn more)"

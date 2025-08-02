@@ -7,7 +7,7 @@ const typeDefs = gql`
   }
   type Chord {
     id: ID
-    type: String
+    quality: String
     shape: String
     first: Int
     second: Int
@@ -37,7 +37,7 @@ const typeDefs = gql`
   }
   type Query {
     health: Health
-    chords(shape: String, type: String): [Chord]
+    chords(shape: String, quality: String): [Chord]
     user(username: String!): User
     profile: User
   }
