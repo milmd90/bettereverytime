@@ -2,6 +2,10 @@
   margin-bottom: 20px;
 }
 
+.abbrev-modal-table {
+  text-align: left;
+}
+
 .abbrev-modal .quality {
   font-weight: bold;
 }

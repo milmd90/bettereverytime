@@ -48,13 +48,14 @@
 
 .start-column .input-row-label svg {
   margin-left: 6px;
+
 }
 
-.start-column .input-row-label svg {
-  margin-left: 6px;
+.start-column .input-row-label svg:focus {
+  outline: none;
 }
 
-.type-icon {
+.quality-icon {
   cursor: pointer;
 }
 

@@ -4,6 +4,7 @@ import { getAllQualities, getAbbrevFromQuality } from '../../helpers/abbreviatio
 
 interface QualitiesModalProps {
   closeModal: () => void;
+  ignoreClickSelectors?: string[];
 }
 
 export default function QualitiesModal(props: QualitiesModalProps) {
@@ -12,13 +13,14 @@ export default function QualitiesModal(props: QualitiesModalProps) {
 
   return (
     <Modal 
-      title="Chord Types and Abreviations"
+      title="Chord Qualities and Abreviations"
       closeModal={props.closeModal}
+      ignoreClickSelectors={props.ignoreClickSelectors}
     >
       <div className="abbrev-modal-body">
         <div className="abbrev-modal-intro">
           <p>
-            The following is a list of some of the supported chord abbreviations.
+            The following is a list of some of the supported chords and abbreviations.
           </p>
         </div>
         <table className="abbrev-modal-table">
