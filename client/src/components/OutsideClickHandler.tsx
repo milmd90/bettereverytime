@@ -11,6 +11,9 @@ const OutsideClickHandler = ({ children, onOutsideClick }: OutsideClickProps) =>
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (componentRef.current && !componentRef.current.contains(event.target as Node)) {
+        console.log("stahp", event)
+        event.stopPropagation();
+        event.preventDefault();
         onOutsideClick();
       }
     };

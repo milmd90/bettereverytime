@@ -8,11 +8,16 @@ function Header(props: {
   title: string,
   onMenuClick: () => void
 }) {
+  const clickHandler = (event: React.MouseEvent) => {
+    console.log("Header click handler");
+    event.stopPropagation();
+    props.onMenuClick();
+  };  
   return (
     <div id="header">
       <span id='header-left'>
         <FontAwesomeIcon id='menu-button' className='icon' icon={faBars} size="2xl" 
-          onClick={props.onMenuClick}
+          onClick={clickHandler}
         />
         <h1>
           <Link to= '/'>
