@@ -1,31 +1,52 @@
-import React, {useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface OutsideClickProps {
   children: React.ReactNode;
   onOutsideClick: () => void;
+  ignoreClickRefs?: React.RefObject<HTMLElement>[];
+  ignoreClickSelectors?: string[];
 }
 
-const OutsideClickHandler = ({ children, onOutsideClick }: OutsideClickProps) => {
+const OutsideClickHandler = ({
+  children,
+  onOutsideClick,
+  ignoreClickRefs = [],
+  ignoreClickSelectors = [],
+}: OutsideClickProps) => {
   const componentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (componentRef.current && !componentRef.current.contains(event.target as Node)) {
-        console.log("stahp", event)
-        event.stopPropagation();
-        event.preventDefault();
-        onOutsideClick();
-      }
+      const target = event.target as Node;
+
+      const clickedInsideComponent = componentRef.current?.contains(target);
+      if (clickedInsideComponent) return;
+
+      const clickedInsideIgnoredRef = ignoreClickRefs.some(
+        (ref) => ref.current?.contains(target)
+      );
+      if (clickedInsideIgnoredRef) return;
+
+      const clickedInsideIgnoredSelector = ignoreClickSelectors.some(
+        (selector) =>
+          (event.target as Element).closest(selector)
+      );
+      if (clickedInsideIgnoredSelector) return;
+
+      onOutsideClick();
     };
 
     document.addEventListener('mousedown', handleClickOutside);
-
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [componentRef, onOutsideClick]);
+  }, [onOutsideClick, ignoreClickRefs, ignoreClickSelectors]);
 
-  return <div className="outside-click-handler" ref={componentRef}>{children}</div>;
+  return (
+    <div className="outside-click-handler" ref={componentRef}>
+      {children}
+    </div>
+  );
 };
 
 export default OutsideClickHandler;
