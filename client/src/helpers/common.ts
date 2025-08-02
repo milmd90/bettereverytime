@@ -240,6 +240,7 @@ export function createChordVariations(tabArray: IChordTab[], quality: string): I
     filterArray.forEach((filter) => {
       const {newTab, resultKey} = createTab(tab, filter);
       const newNumTones = getNumTones(newTab);
+      // upate here to allow missing tones
       if (numTones === newNumTones && !resultsLog.includes(resultKey)) {
         resultsLog.push(resultKey);
         resultAray.push(newTab);
