@@ -34,10 +34,17 @@ export default function Tabulator() {
     getTabsFromChordTabArray(tabColumns);
   }
 
+  function toggleModal(modalName: string) {
+    setModalOpen(modalOpen === modalName ? '' : modalName);
+  }
+
   return (
     <div id="tabulator-page" className='page center'>
       {modalOpen === 'qualities' && (
-        <QualitiesModal closeModal={() => setModalOpen('')} />
+        <QualitiesModal 
+          closeModal={() => setModalOpen('')} 
+          ignoreClickSelectors={['.quality-icon']}
+        />
       )}
       <h2 className='tabulator-title'>Tabulator</h2>
       <div id='tabulator'>
@@ -47,7 +54,7 @@ export default function Tabulator() {
             showColors={showColors}
             numRows={1}
             numColumns={1}
-            handleClick={(modalName) => setModalOpen(modalName)}
+            handleClick={(modalName) => toggleModal(modalName)}
           />
         </div>
         <div id='tab' className='container container-panel'>
@@ -56,7 +63,7 @@ export default function Tabulator() {
             showColors={showColors}
             numRows={numRows}
             numColumns={numColumns}
-            handleClick={(modalName) => setModalOpen(modalName)}
+            handleClick={(modalName) => toggleModal(modalName)}
           />
         </div>
         <div id='sidebar' className='column'>
