@@ -7,6 +7,21 @@ function Menu(props: {
   open: boolean,
   onClick: () => void,
 }) {
+
+  // Scroll to adjust for fixed header
+  const customScroll = (el) => {
+    const offset = 65; // Adjust this value for desired offset in pixels
+    const bodyRect = document.body.getBoundingClientRect().top;
+    const elementRect = el.getBoundingClientRect().top;
+    const elementPosition = elementRect - bodyRect;
+    const offsetPosition = elementPosition - offset;
+
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: "smooth" // For smooth scrolling
+    });
+  };
+
   return (
     <div id="menu" className={`${props.open ? 'show' : 'hide'}`}>
       <Link to='/' id='menu-home' className='menu-item' onClick={props.onClick}>
@@ -22,16 +37,16 @@ function Menu(props: {
         Guitar Scale Patterns
       </Link>
       <MenuFolder
-        title={'Music Theory'}
-        to='/music-theory'
+        title='Music Theory'
+        to='/music-theory#sound'
         onClick={props.onClick}
       >
         <MenuFolder
-          title={'Pitch & Intervals'}
-          to='/music-theory#chapter-1'
+          title='Pitch & Intervals'
+          to='/music-theory#sound'
           onClick={props.onClick}
         >
-          <HashLink to='/music-theory#sound' className='menu-item' onClick={props.onClick}>
+          <HashLink to='/music-theory#sound' className='menu-item' scroll={customScroll} onClick={props.onClick}>
             Sound
           </HashLink>
           <HashLink to='/music-theory#pitch' className='menu-item' onClick={props.onClick}>
@@ -51,8 +66,8 @@ function Menu(props: {
           </HashLink>
         </MenuFolder>
         <MenuFolder
-          title={'Scales & Key'}
-          to='/music-theory#key'
+          title='Scales & Key'
+          to='/music-theory#chromatic-scale'
           onClick={props.onClick}
         >
           <HashLink to='/music-theory#chromatic-scale' className='menu-item' onClick={props.onClick}>
@@ -75,7 +90,7 @@ function Menu(props: {
           </HashLink>
         </MenuFolder>
         <MenuFolder
-          title={'Chords'}
+          title='Chords'
           to='/music-theory#chords'
           onClick={props.onClick}
         >
