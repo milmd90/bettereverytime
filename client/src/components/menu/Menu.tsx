@@ -27,7 +27,7 @@ function Menu(props: {
         onClick={props.onClick}
       >
         <MenuFolder
-          title={'Chapter 1'}
+          title={'Pitch & Intervals'}
           to='/music-theory#chapter-1'
           onClick={props.onClick}
         >
@@ -49,18 +49,18 @@ function Menu(props: {
           <HashLink to='/music-theory#harmonic-equivalence' className='menu-item category-item' onClick={props.onClick}>
             Harmonic Equivalence
           </HashLink>
+        </MenuFolder>
+        <MenuFolder
+          title={'Scales & Key'}
+          to='/music-theory#key'
+          onClick={props.onClick}
+        >
           <HashLink to='/music-theory#chromatic-scale' className='menu-item category-item' onClick={props.onClick}>
             Chromatic Sale
           </HashLink>
           <HashLink to='/music-theory#major-scale' className='menu-item category-item' onClick={props.onClick}>
             Major Scale
           </HashLink>
-        </MenuFolder>
-        <MenuFolder
-          title={'Chapter 2'}
-          to='/music-theory#key'
-          onClick={props.onClick}
-        >
           <HashLink to='/music-theory#key' className='menu-item category-item' onClick={props.onClick}>
             Key
           </HashLink>
@@ -73,6 +73,12 @@ function Menu(props: {
           <HashLink to='/music-theory#minor-scale' className='menu-item category-item' onClick={props.onClick}>
             Minor Scale
           </HashLink>
+        </MenuFolder>
+        <MenuFolder
+          title={'Chords'}
+          to='/music-theory#chords'
+          onClick={props.onClick}
+        >
           <HashLink to='/music-theory#chords' className='menu-item category-item' onClick={props.onClick}>
             Chords
           </HashLink>
