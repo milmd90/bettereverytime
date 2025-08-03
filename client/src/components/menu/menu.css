@@ -1,45 +1,56 @@
 #menu {
   display: flex;
   flex-direction: column;
-  position: absolute;
-  z-index: 2;
+  position: fixed;
+  top: 60px;
   left: 0;
-  transition: 0.4s;
-  padding: 8px 0;
-  height: 66vh;
-  width: 250px;
+  z-index: 2;
+  height: 75vh;
+  width: 280px;
+  padding: 8px 0px;
   border: 1px solid black;
   border-radius: 0 8px 8px 0;
   background: #999;
   color: white;
   overflow: scroll;
+  transition: 0.4s;
 }
 
 #menu.hide {
   left: -300px;
 }
 
-.menu-group {
+.menu-folder {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.menu-category {
+.menu-folder-name {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-right: 20px;
+}
+
+.menu-folder-content {
+  display: flex;
+  flex-direction: column;
 }
 
 .menu-item {
   font-size: 15pt;
-  padding: 8px 25px;
+  width: 100%;
+  padding: 6px 0px 6px 25px;
 }
 
-.category-item {
-  padding-left: 40px;
+.menu-folder-content .menu-item {
+  padding-left: 45px;
 }
-
+.menu-folder-content .menu-folder-content .menu-item {
+  padding-left: 65px;
+}
+.menu-folder-name:hover,
 .menu-item:hover {
   background: #888;
 }

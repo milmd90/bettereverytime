@@ -1,100 +1,123 @@
 import './menu.css';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { HashLink } from 'react-router-hash-link';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCaretDown, faCaretRight } from '@fortawesome/free-solid-svg-icons';
-
-function MenuDropdown(props: {
-  open: boolean,
-  onClick: () => void,
-  onExpand: () => void,
-}) {
-  const getSubItems = () => {
-    if (!props.open) return null;
-    return <>
-      <HashLink to='/music-theory#sound' className='menu-item category-item' onClick={props.onClick}>
-        Sound
-      </HashLink>
-      <HashLink to='/music-theory#pitch' className='menu-item category-item' onClick={props.onClick}>
-        Pitch
-      </HashLink>
-      <HashLink to='/music-theory#notes' className='menu-item category-item' onClick={props.onClick}>
-        Notes
-      </HashLink>
-      <HashLink to='/music-theory#octaves' className='menu-item category-item' onClick={props.onClick}>
-        Octaves
-      </HashLink>
-      <HashLink to='/music-theory#intervals' className='menu-item category-item' onClick={props.onClick}>
-        Intervals
-      </HashLink>
-      <HashLink to='/music-theory#harmonic-equivalence' className='menu-item category-item' onClick={props.onClick}>
-        Harmonic Equivalence
-      </HashLink>
-      <HashLink to='/music-theory#chromatic-scale' className='menu-item category-item' onClick={props.onClick}>
-        Chromatic Sale
-      </HashLink>
-      <HashLink to='/music-theory#major-scale' className='menu-item category-item' onClick={props.onClick}>
-        Major Scale
-      </HashLink>
-      <HashLink to='/music-theory#key' className='menu-item category-item' onClick={props.onClick}>
-        Key
-      </HashLink>
-      <HashLink to='/music-theory#sheet-music' className='menu-item category-item' onClick={props.onClick}>
-        Sheet Music
-      </HashLink>
-      <HashLink to='/music-theory#circle-of-fifths' className='menu-item category-item' onClick={props.onClick}>
-        Circle of Fifths
-      </HashLink>
-      <HashLink to='/music-theory#minor-scale' className='menu-item category-item' onClick={props.onClick}>
-        Minor Scale
-      </HashLink>
-      <HashLink to='/music-theory#chords' className='menu-item category-item' onClick={props.onClick}>
-        Chords
-      </HashLink>
-    </>
-  }
-
-  return (
-    <div id='music-theory' className='menu-group'>
-      <div className='menu-item menu-category'>
-        <Link to='/music-theory' onClick={props.onClick}>
-          Music Theory
-        </Link>
-        {props.open ?
-          <FontAwesomeIcon id='menu-dropdown' className='icon' icon={faCaretDown} onClick={props.onExpand} /> :
-          <FontAwesomeIcon id='menu-dropdown' className='icon' icon={faCaretRight} onClick={props.onExpand} />}
-      </div>
-      {getSubItems()}
-    </div>
-  );
-}
+import MenuFolder from './MenuFolder';
+import MenuItem from './MenuItem';
 
 function Menu(props: {
   open: boolean,
   onClick: () => void,
 }) {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
     <div id="menu" className={`${props.open ? 'show' : 'hide'}`}>
-      <Link to='/' id='menu-home' className='menu-item' onClick={props.onClick}>
-        Home
-      </Link>
-      <Link to='/about' id='menu-about' className='menu-item' onClick={props.onClick}>
-        About
-      </Link>
-      <Link to='/tabulator' id='menu-tabulator' className='menu-item' onClick={props.onClick}>
-        Tabulator
-      </Link>
-      <Link to='/scales' id='menu-scales' className='menu-item' onClick={props.onClick}>
-        Guitar Scale Patterns
-      </Link>
-      <MenuDropdown
-        open={dropdownOpen}
+      <MenuItem
+        title='Home'
+        to='/'
         onClick={props.onClick}
-        onExpand={() => { setDropdownOpen(!dropdownOpen) }}
       />
+      <MenuItem
+        title='About'
+        to='/menu-about'
+        onClick={props.onClick}
+      />
+      <MenuItem
+        title='Tabulator'
+        to='/tabulator'
+        onClick={props.onClick}
+      />
+      <MenuItem
+        title='Guitar Scale Patterns'
+        to='/scales'
+        onClick={props.onClick}
+      />
+      <MenuFolder
+        title='Music Theory'
+        to='/music-theory#sound'
+        onClick={props.onClick}
+      >
+        <MenuFolder
+          title='Pitch & Intervals'
+          to='/music-theory#sound'
+          onClick={props.onClick}
+        >
+          <MenuItem
+            title='Sound'
+            to='/music-theory#sound'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Pitch'
+            to='/music-theory#pitch'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Notes'
+            to='/music-theory#notes'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Octaves'
+            to='/music-theory#octaves'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Intervals'
+            to='/music-theory#intervals'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Harmonic Equivalence'
+            to='/music-theory#harmonic-equivalence'
+            onClick={props.onClick}
+          />
+        </MenuFolder>
+        <MenuFolder
+          title='Scales & Key'
+          to='/music-theory#chromatic-scale'
+          onClick={props.onClick}
+        >
+          <MenuItem
+            title='Chromatic Scale'
+            to='/music-theory#chromatic-scale'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Major Scale'
+            to='/music-theory#major-scale'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Key'
+            to='/music-theory#key'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Sheet Music'
+            to='/music-theory#sheet-music'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Circle of Fifths'
+            to='/music-theory#circle-of-fifths'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Minor Scale'
+            to='/music-theory#minor-scale'
+            onClick={props.onClick}
+          />
+        </MenuFolder>
+        <MenuFolder
+          title='Chords'
+          to='/music-theory#chords'
+          onClick={props.onClick}
+        >
+          <MenuItem
+            title='Chords'
+            to='/music-theory#chords'
+            onClick={props.onClick}
+          />
+        </MenuFolder>
+      </MenuFolder>
     </div>
   );
 }
