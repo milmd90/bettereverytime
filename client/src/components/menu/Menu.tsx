@@ -1,5 +1,6 @@
 import './menu.css';
 import { Link } from 'react-router-dom';
+import { HashLink } from 'react-router-hash-link';
 import MenuFolder from './MenuFolder';
 
 function Menu(props: {
@@ -22,8 +23,61 @@ function Menu(props: {
       </Link>
       <MenuFolder
         title={'Music Theory'}
+        to='/music-theory'
         onClick={props.onClick}
-      ></MenuFolder>
+      >
+        <MenuFolder
+          title={'Chapter 1'}
+          to='/music-theory#chapter-1'
+          onClick={props.onClick}
+        >
+          <HashLink to='/music-theory#sound' className='menu-item category-item' onClick={props.onClick}>
+            Sound
+          </HashLink>
+          <HashLink to='/music-theory#pitch' className='menu-item category-item' onClick={props.onClick}>
+            Pitch
+          </HashLink>
+          <HashLink to='/music-theory#notes' className='menu-item category-item' onClick={props.onClick}>
+            Notes
+          </HashLink>
+          <HashLink to='/music-theory#octaves' className='menu-item category-item' onClick={props.onClick}>
+            Octaves
+          </HashLink>
+          <HashLink to='/music-theory#intervals' className='menu-item category-item' onClick={props.onClick}>
+            Intervals
+          </HashLink>
+          <HashLink to='/music-theory#harmonic-equivalence' className='menu-item category-item' onClick={props.onClick}>
+            Harmonic Equivalence
+          </HashLink>
+          <HashLink to='/music-theory#chromatic-scale' className='menu-item category-item' onClick={props.onClick}>
+            Chromatic Sale
+          </HashLink>
+          <HashLink to='/music-theory#major-scale' className='menu-item category-item' onClick={props.onClick}>
+            Major Scale
+          </HashLink>
+        </MenuFolder>
+        <MenuFolder
+          title={'Chapter 2'}
+          to='/music-theory#key'
+          onClick={props.onClick}
+        >
+          <HashLink to='/music-theory#key' className='menu-item category-item' onClick={props.onClick}>
+            Key
+          </HashLink>
+          <HashLink to='/music-theory#sheet-music' className='menu-item category-item' onClick={props.onClick}>
+            Sheet Music
+          </HashLink>
+          <HashLink to='/music-theory#circle-of-fifths' className='menu-item category-item' onClick={props.onClick}>
+            Circle of Fifths
+          </HashLink>
+          <HashLink to='/music-theory#minor-scale' className='menu-item category-item' onClick={props.onClick}>
+            Minor Scale
+          </HashLink>
+          <HashLink to='/music-theory#chords' className='menu-item category-item' onClick={props.onClick}>
+            Chords
+          </HashLink>
+        </MenuFolder>
+      </MenuFolder>
     </div>
   );
 }
