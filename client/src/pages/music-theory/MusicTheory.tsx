@@ -76,7 +76,7 @@ function MusicTheory(): React.ReactElement {
             However, the distance between both E and F and B and C are only half-steps.
             Laid out evenly:
           </p>
-          <img className='full' src='/images/music-theory/chromatic.png' alt='chromatic' />
+          <img className='full' src='/images/music-theory/chromatic-scale.png' alt='chromatic' />
           <p>
             The piano is a good way to visualize this pattern.
             All of the natural tones are played with white keys.
@@ -224,7 +224,7 @@ function MusicTheory(): React.ReactElement {
             If you start on the sixth pitch of the major scale and play seven ascending pitches, you will play the intervals for the minor scale.
             Since C is the sixth pitch in Eb major, C minor will have the same pitches as Eb major.
           </p>
-          <img className='full' src='/images/music-theory/minor-major.png' alt='minor-major' />
+          <img className='full' src='/images/music-theory/relative-minor.png' alt='relative-minor' />
         </div>
         <div className='item left'>
           <h4 id='chords'>
@@ -256,7 +256,7 @@ function MusicTheory(): React.ReactElement {
             Since some of the pitches in the key are closer than others, so are the pitches in each chord.
           </p>
           <img className='full' src='/images/music-theory/keyboard.png' alt='keyboard' />
-          <img className='full' src='/images/music-theory/chords.png' alt='chords' />
+          <img className='full' src='/images/music-theory/diatonic-chords.png' alt='chords' />
           <p>
             You can see that with major chords the distance between the first pitch and third pitch is 4 half steps (2 whole steps).
             In minor chords that distance is only 3 half steps.
