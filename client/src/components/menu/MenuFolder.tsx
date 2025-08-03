@@ -1,8 +1,8 @@
 import './menu.css';
 import { useState } from 'react';
-import { HashLink } from 'react-router-hash-link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCaretDown, faCaretRight } from '@fortawesome/free-solid-svg-icons';
+import MenuItem from './MenuItem';
 
 export default function MenuFolder(props: {
   title: string,
@@ -19,13 +19,15 @@ export default function MenuFolder(props: {
 
   return (
     <div className='menu-folder'>
-      <div className='menu-folder-name menu-item'>
-        <HashLink to={props.to} onClick={props.onClick}>
-          {props.title}
-        </HashLink>
+      <div className='menu-folder-name'>
+        <MenuItem
+          title={props.title}
+          to={props.to}
+          onClick={props.onClick}
+        />
         {folderOpen ?
-          <FontAwesomeIcon className='menu-dropdown icon' icon={faCaretDown} onClick={toggleOpen} /> :
-          <FontAwesomeIcon className='menu-dropdown icon' icon={faCaretRight} onClick={toggleOpen} />}
+          <FontAwesomeIcon className='icon' icon={faCaretDown} onClick={toggleOpen} /> :
+          <FontAwesomeIcon className='icon' icon={faCaretRight} onClick={toggleOpen} />}
       </div>
       <div className='folder-contents'>
         {!folderOpen ? null : props.children}
