@@ -19,7 +19,7 @@ export default function MenuFolder(props: {
 
   return (
     <div className='menu-folder'>
-      <div className='menu-item menu-category'>
+      <div className='menu-folder-name menu-item'>
         <HashLink to={props.to} onClick={props.onClick}>
           {props.title}
         </HashLink>
@@ -27,7 +27,9 @@ export default function MenuFolder(props: {
           <FontAwesomeIcon className='menu-dropdown icon' icon={faCaretDown} onClick={toggleOpen} /> :
           <FontAwesomeIcon className='menu-dropdown icon' icon={faCaretRight} onClick={toggleOpen} />}
       </div>
-      {!folderOpen ? null : props.children}
+      <div className='folder-contents'>
+        {!folderOpen ? null : props.children}
+      </div>
     </div>
   );
 }

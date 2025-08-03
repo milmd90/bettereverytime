@@ -20,27 +20,29 @@
   left: -300px;
 }
 
+.menu-item {
+  font-size: 15pt;
+  padding: 6px 20px;
+}
+
+.menu-item:hover {
+  background: #888;
+}
+
 .menu-folder {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.menu-category {
+.menu-folder-name {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.menu-item {
-  font-size: 15pt;
-  padding: 6px 20px;
-}
-
-.category-item {
-  padding-left: 40px;
-}
-
-.menu-item:hover {
-  background: #888;
+.folder-contents {
+  display: flex;
+  flex-direction: column;
+  margin-left: 16px;
 }
