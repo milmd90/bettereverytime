@@ -1,18 +1,19 @@
 #menu {
   display: flex;
   flex-direction: column;
-  position: absolute;
-  z-index: 2;
+  position: fixed;
+  top: 60px;
   left: 0;
-  transition: 0.4s;
-  padding: 8px 0;
+  z-index: 2;
   height: 66vh;
   width: 250px;
+  padding: 8px 0;
   border: 1px solid black;
   border-radius: 0 8px 8px 0;
   background: #999;
   color: white;
   overflow: scroll;
+  transition: 0.4s;
 }
 
 #menu.hide {
