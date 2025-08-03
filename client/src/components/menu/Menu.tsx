@@ -31,7 +31,7 @@ function Menu(props: {
       />
       <MenuFolder
         title='Music Theory'
-        to='/music-theory#sound'
+        to='/music-theory#'
         onClick={props.onClick}
       >
         <MenuFolder
