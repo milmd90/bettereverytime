@@ -16,7 +16,7 @@ function Menu(props: {
       />
       <MenuItem
         title='About'
-        to='/menu-about'
+        to='/about'
         onClick={props.onClick}
       />
       <MenuItem
