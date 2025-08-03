@@ -29,7 +29,7 @@ export default function MenuFolder(props: {
           <FontAwesomeIcon className='icon' icon={faCaretDown} onClick={toggleOpen} /> :
           <FontAwesomeIcon className='icon' icon={faCaretRight} onClick={toggleOpen} />}
       </div>
-      <div className='folder-contents'>
+      <div className='menu-folder-content'>
         {!folderOpen ? null : props.children}
       </div>
     </div>

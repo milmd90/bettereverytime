@@ -30,20 +30,27 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-right: 20px;
 }
 
-.folder-contents {
+.menu-folder-content {
   display: flex;
   flex-direction: column;
-  margin-left: 16px;
 }
 
 .menu-item {
   font-size: 15pt;
   width: 100%;
-  padding: 4px 2px;
+  padding: 6px 0px 6px 25px;
 }
 
+.menu-folder-content .menu-item {
+  padding-left: 45px;
+}
+.menu-folder-content .menu-folder-content .menu-item {
+  padding-left: 65px;
+}
+.menu-folder-name:hover,
 .menu-item:hover {
   background: #888;
 }
