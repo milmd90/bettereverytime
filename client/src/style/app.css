@@ -210,7 +210,12 @@ a {
   display: flex;
 }
 
-@media all and (max-width: 700px) {
+@media all and (max-width: 600px) {
+  #main {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
   .mobile {
     display: flex;
   }
