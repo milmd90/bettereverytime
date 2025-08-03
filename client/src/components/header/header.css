@@ -5,6 +5,8 @@
   padding: 12px 30px;
   color: #ddd;
   background: #080820;
+  position: fixed;
+  width:100%;
 }
 
 #header a,
