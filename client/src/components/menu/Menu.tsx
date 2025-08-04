@@ -45,7 +45,7 @@ function Menu(props: {
             onClick={props.onClick}
           />
           <MenuItem
-            title='Pitch'
+            title='Naming Pitches'
             to='/music-theory#pitch'
             onClick={props.onClick}
           />
@@ -83,6 +83,11 @@ function Menu(props: {
           <MenuItem
             title='Major Scale'
             to='/music-theory#major-scale'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='More Intervals'
+            to='/music-theory#more-intervals'
             onClick={props.onClick}
           />
           <MenuItem
