@@ -166,12 +166,12 @@ function MusicTheory(): React.ReactElement {
           <p>
             There is a perfectly good explaination for why these intervals are named as they are.
             But for now, let's take them at face value. 
-            One thing to note, however, is that when an interval name is made from combining a quality and a degree (ex: "Perfect Fifth")
-            people sometime omit the qualifier when it's clear in context.
+            One thing to note, however, is that when an interval name is made from combining a quality and a degree (ex: "perfect fifth")
+            people sometime omit the qualifier when it's clear in context (ex: "fifth").
             This is because when playing in a key, you are only going to have one of note of each degree.
           </p>
           <p>
-            Every interval has multiple names that can be helpful in different contexts.
+            Every interval has different names that can be helpful in different contexts.
             A half step is the same as a minor second. 
             It is also commonly called a semitone.
             A whole step is the same as a major second.
