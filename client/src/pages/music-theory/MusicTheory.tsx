@@ -73,7 +73,7 @@ function MusicTheory(): React.ReactElement {
           </p>
           <p>
             The next smallest interval is a whole step. 2 half-steps is equal to a whole step.
-            The distance between most natural notes (A, B, C, D, …) is a whole step.
+            The distance between most natural tones (A, B, C, D, …) is a whole step.
             The exceptions, however, are the distances between E and F and B and C.
             Both of these intervals are only half-steps.
             Laid out evenly:
@@ -310,10 +310,34 @@ function MusicTheory(): React.ReactElement {
             These three notes played together make a C major chord.
           </p>
           <p>
-            Since scales follow a pattern of intervals, chords can also be described by the intervals between notes. 
+            Just like how every major scale follows the same pattern of intervals,
+              every major chord uses the same intervals as every other major chord. 
+            {/* Since scales follow a pattern of intervals, chords can also be described by the intervals between notes. */}
             In every major chord, the first and third notes are a major third (4 half steps) apart.
-            In minor chords, the first and third notes are a minor third (3 half steps) apart.
-            The first and fifth notes in both major and minor chords are a perfect fifth (7 half steps) apart.
+            The first and fifth notes of every major chord are a perfect fifth (7 half steps) apart.
+          </p>
+          <p>
+            Let's confirm this by making a major chord using a scale other than C major!
+            If I want to make a D major chord, I just need to find the 1st, 3rd, and 5th notes from the D major scale.
+            Using either the whole-half step pattern or the circle of fifths,
+              we can determine that the D major scale is D, E, F#, G, A, B, C#, D.
+            This means that a D major chord is D, F# and A played together.
+            Again, this major chord uses the intervals major third and perfect fifth.
+          </p>
+          <p>
+            The same way we make major chords using the major scale, we can make minor chords using the minor scale.
+            Let's start by making an A minor chord using the A minor scale.
+            We know that A minor scale, like teh C major scale, is all natural tones,
+              so the scale is A, B, C, D, E, F, G, A.
+            Using the pattern of 1st, 3rd, 5th, we get A, C, and E.
+          </p>
+          <p>
+            Since the intervals to make a minor scale are different from the major scale, 
+              minor chords have different intervals than major chords.
+            In every minor chord, the first and third notes are a minor third (3 half steps) apart.
+            The first and fifth notes of every minor chord are a perfect fifth (7 half steps) apart.
+            Notice that both major and minor chords use the interval of a perfect fifth.
+            It is the distance between the root and the third of the chord that determines whether the chord is major or minor.
           </p>
         </div>
         <div className='item left'>
@@ -321,7 +345,8 @@ function MusicTheory(): React.ReactElement {
             Diatonic Chords
           </h4>
           <p>
-            // What if we didnt start on the first note of the scale?
+            What if we followed the pattern of playing the 1st, 3rd, and 5th, notes of a scale
+            didnt start on the first note of the scale?
           </p>
           <p>
             First, choose a key (ex: C major, Bb major, D# minor, etc).
