@@ -345,11 +345,9 @@ function MusicTheory(): React.ReactElement {
           </h4>
         </div>
         <div className='item left'>
-          <h4 id='chords'>
-            Tambre
+          <h4 id='chord-progressions'>
+            Chord Progressions
           </h4>
-          <p>
-          </p>
         </div>
         <div className='item left'>
           <h4 id='more-to-come'>

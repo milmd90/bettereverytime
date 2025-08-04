@@ -26,6 +26,13 @@ function GuitarLessons(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
+          <h4 id='timbre'>
+            Timbre
+          </h4>
+          <p>
+          </p>
+        </div>
+        <div className='item left'>
           <h4 id='reading-tabs'>
             Reading Tabs
           </h4>

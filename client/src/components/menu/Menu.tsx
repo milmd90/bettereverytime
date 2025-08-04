@@ -126,6 +126,27 @@ function Menu(props: {
             to='/music-theory#chords'
             onClick={props.onClick}
           />
+          <MenuItem
+            title='Diatonic Chords'
+            to='/music-theory#diatonic-chords'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Chord Progressions'
+            to='/music-theory#chord-progressions'
+            onClick={props.onClick}
+          />
+        </MenuFolder>
+        <MenuFolder
+          title='Timbre'
+          to='/music-theory#timbre'
+          onClick={props.onClick}
+        >
+          <MenuItem
+            title='Timbre'
+            to='/music-theory#timbre'
+            onClick={props.onClick}
+          />
         </MenuFolder>
       </MenuFolder>
       <MenuFolder
