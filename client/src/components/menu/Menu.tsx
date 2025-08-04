@@ -91,13 +91,13 @@ function Menu(props: {
             onClick={props.onClick}
           />
           <MenuItem
-            title='Key'
-            to='/music-theory#key'
+            title='Sheet Music'
+            to='/music-theory#sheet-music'
             onClick={props.onClick}
           />
           <MenuItem
-            title='Sheet Music'
-            to='/music-theory#sheet-music'
+            title='Key'
+            to='/music-theory#key'
             onClick={props.onClick}
           />
           <MenuItem
@@ -108,6 +108,11 @@ function Menu(props: {
           <MenuItem
             title='Minor Scale'
             to='/music-theory#minor-scale'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Relative Minor'
+            to='/music-theory#relative-minor'
             onClick={props.onClick}
           />
         </MenuFolder>

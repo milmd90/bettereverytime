@@ -150,21 +150,31 @@ function MusicTheory(): React.ReactElement {
             More Intervals
           </h4>
           <p>
-            Every Western interval 
+            Every Western interval can be written as a multiple of half steps.
+            We have learned that two half steps is (not surprisingly) a whole step.
+            We have also learned that 12 half steps is an octave.
+            However, there are many other common intervals whose names will make more sense now that we've learned the major scale.
+          </p>
+          <p>
+            Below is a diagram of every interval between half step and octave plotted against both the C chromatic and C major scales.
+            Notice, how these interval names seem to relate to the major scale.
+            The intervals between the first and subsequent notes of the major scale are all names either "Major" or "Perfect".
+            All of the other intervals are named either "Minor" or "Tritone".
+          </p>
+          <p>
+            There is a perfectly good explaination for why these intervals are named as they are.
+            But for now, let's take them at face value.
           </p>
           <img className='full' src='/images/music-theory/more-intervals.png' alt='more intervals' />
-        </div>
-        <div className='item left'>
-          <h4 id='key'>
-            Key
-          </h4>
           <p>
-            The concept of key is very closely related to scales.
-            While scales consist of several pitches played in a sequence, keys are the set of all the pitches in a particular scale.
-            Each scale defines a key with the same name.
-            For example, the pitches in the C major scale define the key of C major.
-            While the order of pitches is important when playing a scale, order of pitches does not matter when playing in a key.
-            Since all the white keys are in the C major scale, if you play random white keys, you are in the key of C major.
+            We have seen that some intervals have multiple names.
+            A half step is the same as a minor second. It is also commonly called a semitone.
+            A whole step is the same as a major second.
+            In fact every interval has multiple names that can be helpful in different contexts. 
+            However, for now we have enough information to move forward.
+          </p>
+          <p>
+            Simple 5th, 6th, etc
           </p>
         </div>
         <div className='item left'>
@@ -178,12 +188,25 @@ function MusicTheory(): React.ReactElement {
           <p>
             Notes are written on a staff (or stave if you're British).
             The staff has five lines with spaces in between.
-            Each line and space is used to represent a different pitch.
+            Each line and space is used to represent a natural tone (pitch without an accidental).
             Ledger lines can also be added to show notes above or below the staff.
             Where the notes are placed depends on the "clef" or symbol at the far left of the staff.
             You can write any pitch with any clef, but different clefs are used for different instruments so that most notes lay on the staff.
           </p>
           <img className='full' src='/images/music-theory/sheet-music.png' alt='sheet-music' />
+        </div>
+        <div className='item left'>
+          <h4 id='key'>
+            Key
+          </h4>
+          <p>
+            The concept of key is very closely related to scales.
+            While scales consist of several pitches played in a sequence, keys are the set of all the pitches in a particular scale.
+            Each scale defines a key with the same name.
+            For example, the pitches in the C major scale define the key of C major.
+            While the order of pitches is important when playing a scale, order of pitches does not matter when playing in a key.
+            Since all the white keys are in the C major scale, if you play random white keys, you are in the key of C major.
+          </p>
         </div>
         <div className='item left'>
           <h4 id='circle-of-fifths'>
