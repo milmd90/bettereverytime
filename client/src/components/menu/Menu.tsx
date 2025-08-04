@@ -131,13 +131,13 @@ function Menu(props: {
             to='/music-theory#diatonic-chords'
             onClick={props.onClick}
           />
-          <MenuItem
+          {/* <MenuItem
             title='Chord Progressions'
             to='/music-theory#chord-progressions'
             onClick={props.onClick}
-          />
+          /> */}
         </MenuFolder>
-        <MenuFolder
+        {/* <MenuFolder
           title='Timbre'
           to='/music-theory#timbre'
           onClick={props.onClick}
@@ -147,9 +147,9 @@ function Menu(props: {
             to='/music-theory#timbre'
             onClick={props.onClick}
           />
-        </MenuFolder>
+        </MenuFolder> */}
       </MenuFolder>
-      <MenuFolder
+      {/* <MenuFolder
         title='Guitar Lessons'
         to='/guitar-lessons'
         onClick={props.onClick}
@@ -169,7 +169,7 @@ function Menu(props: {
           to='/guitar-lessons#reading-chords'
           onClick={props.onClick}
         />
-      </MenuFolder>
+      </MenuFolder> */}
     </div>
   );
 }

@@ -168,7 +168,7 @@ function MusicTheory(): React.ReactElement {
             There is a perfectly good explaination for why these intervals are named as they are.
             But for now, let's take them at face value. 
             One thing to note, however, is that when an interval name is made from combining a quality and a degree (ex: "perfect fifth")
-            people sometime omit the qualifier when it's clear in context (ex: "fifth").
+              people sometime omit the qualifier when it's clear in context (ex: "fifth").
             This is because when playing in a key, you are only going to have one of note of each degree.
           </p>
           <p>
@@ -274,11 +274,11 @@ function MusicTheory(): React.ReactElement {
           </p>
           <p>
             This overlap happens because the major and minor scales use the same underlying pattern of intervals, 
-            but start at different points.
+              but start at different points.
             If you start on the sixth pitch of the major scale and play seven ascending pitches, 
-            you will play the intervals for the minor scale.
+              you will play the intervals for the minor scale.
             Similarly, if you start on the third pitch of the minor scale and play seven ascending pitches, 
-            you will play the intervals for the major scale.
+              you will play the intervals for the major scale.
             This relationship is referred to as the relative major or minor of a scale.
           </p>
           <p>
@@ -300,8 +300,28 @@ function MusicTheory(): React.ReactElement {
           </h4>
           <p>
             A chord is any group of pitches played together.
-            However, we think of most chords as following a simple pattern.
+            However, we usually think of chords as following a simple pattern.
             Let's explore that pattern!
+          </p>
+          <p>
+            We often contruct chords using the first, third, and fifth notes in a scale.
+            For example, let's consider the C major scale.
+            The first, third, and fifth notes of this scale are C, E and G, respectively.
+            These three notes played together make a C major chord.
+          </p>
+          <p>
+            Since scales follow a pattern of intervals, chords can also be described by the intervals between notes. 
+            In every major chord, the first and third notes are a major third (4 half steps) apart.
+            In minor chords, the first and third notes are a minor third (3 half steps) apart.
+            The first and fifth notes in both major and minor chords are a perfect fifth (7 half steps) apart.
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='diatonic-chords'>
+            Diatonic Chords
+          </h4>
+          <p>
+            // What if we didnt start on the first note of the scale?
           </p>
           <p>
             First, choose a key (ex: C major, Bb major, D# minor, etc).
@@ -316,14 +336,13 @@ function MusicTheory(): React.ReactElement {
             We can choose any pitch in our key for our first pitch.
             If we start on a D, we would play a D, F, and A, to make a D minor chord.
           </p>
-          <p>
+          {/* <p>
             You might have noticed, I referred to these chords as C major and D minor.
             Chord names have two parts, the root and the quality.
             Root, is just the term for the first pitch we picked to make the chord.
             Quality refers to the intervals between the pitches in the chord.
             Since some of the pitches in the key are closer than others, so are the pitches in each chord.
-          </p>
-          <img className='full' src='/images/music-theory/keyboard.png' alt='keyboard' />
+          </p> */}
           <img className='full' src='/images/music-theory/diatonic-chords.png' alt='chords' />
           <p>
             You can see that with major chords the distance between the first pitch and third pitch is 4 half steps (2 whole steps).
@@ -335,20 +354,24 @@ function MusicTheory(): React.ReactElement {
           <p>
             You can start on any pitch in any key and following this pattern find a chord in that key.
             Since each key has seven pitches, this pattern can make seven chords in any key.
+          </p>
+        </div>
+        {/* <div className='item left'>
+          <h4 id='seventh-chord'>
+            Seventh Chords
+          </h4>
+          <p>
             However, this is not the only pattern people use the make chords.
             Later, we will discuss other patterns that can be used to derive other quality chords that are also commonly used.
           </p>
-        </div>
-        <div className='item left'>
-          <h4 id='diatonic-chords'>
-            Diatonic Chords
-          </h4>
-        </div>
-        <div className='item left'>
+        </div> */}
+        {/* <div className='item left'>
           <h4 id='chord-progressions'>
             Chord Progressions
           </h4>
-        </div>
+          <p>
+          </p>
+        </div> */}
         <div className='item left'>
           <h4 id='more-to-come'>
             More to come...
@@ -360,7 +383,7 @@ function MusicTheory(): React.ReactElement {
             My contact information is on the about page.
           </p>
         </div>
-        <div className='item left'>
+        {/* <div className='item left'>
           <h4 id='guitar-lessons'>
             Continue Learning
           </h4>
@@ -369,7 +392,7 @@ function MusicTheory(): React.ReactElement {
               Click here to learn about playing guitar!
             </Link>
           </p>
-        </div>
+        </div> */}
       </div>
     </div>
   );
