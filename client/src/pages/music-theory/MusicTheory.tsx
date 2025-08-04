@@ -67,29 +67,34 @@ function MusicTheory(): React.ReactElement {
             An interval is the distance between two pitches.
             The smallest interval in Western music is called a half-step.
             Accidentals (sharps and flats) adjust a note's pitch by a half-step by a half-step.
-            Writing a sharp (#) after a pitch specifies a pitch one half-step higher.
-            Writing a flat (b) after a pitch specifies a pitch one half-step lower.
+            Writing a sharp (#) after a note specifies a pitch one half-step higher.
+            Writing a flat (b) after a note specifies a pitch one half-step lower.
           </p>
           <p>
-            The next smallest interval is a whole step. 2 half-steps are equal to a whole step.
+            The next smallest interval is a whole step. 2 half-steps is equal to a whole step.
             The distance between most natural notes (A, B, C, D, …) is a whole step.
-            However, the distance between both E and F and B and C are only half-steps.
+            The exceptions, however, are the distances between E and F and B and C.
+            Both of these intervals are only half-steps.
             Laid out evenly:
           </p>
-          <img className='full' src='/images/music-theory/chromatic-scale.png' alt='chromatic' />
+          <img className='full' src='/images/music-theory/chromatic-scale.png' alt='chromatic scale' />
           <p>
             The piano is a good way to visualize this pattern.
             All of the natural tones are played with white keys.
-            Black keys play pitches with accidentals.
+            Black keys play notes with accidentals.
             Every key on the piano plays a pitch one half-step from the two beside it.
             Since E and F and B and C are only a half-step apart, there is no black key in between those keys on the piano.
             This pattern probably seems odd, but will make sense when we discuss the major scale.
           </p>
           <img className='full' src='/images/music-theory/keyboard.png' alt='keyboard' />
           <p>
-            If you start on any pitch and count the half steps to the next pitch with the same name, you will count 12 half-steps.
-            This means that there are 12 half-steps (6 whole steps) in an octave.
+            If you start on any note and count the half steps to the next note with the same name, you will count 12 half-steps.
+            This means that there are 12 half-steps in an octave.
             Since each named pitch is a half-step away from the next, there are 12 different pitch classes.
+          </p>
+          <p>
+            So far, we've discussed 3 different intervals: half step, whole step, and octave.
+            There are many other interval names, but we will discuss these later.
           </p>
         </div>
         <div className='item left'>
@@ -121,7 +126,7 @@ function MusicTheory(): React.ReactElement {
           <p>
             Since a scale is defined as a series of intervals, we can apply this pattern to any starting pitch.
             Since I started on a C we could refer to this scale as the C chromatic scale.
-            However, since the pitches included in the scale will be the same regardless of starting pitch, it is usually referred to as just the chromatic scale.
+            However, since the pitches included in the scale will be the same regardless of starting pitch, it is often just referred to as the chromatic scale.
             Scales end on the same pitch they started with since the pattern repeats at octaves.
           </p>
         </div>
@@ -138,7 +143,58 @@ function MusicTheory(): React.ReactElement {
             Starting on a C, the intervals of the natural tones are the same as the major scale.
             Therefore, if you start on a C and play all the white keys up to the next C, you have played a C major scale.
           </p>
-          <img className='full' src='/images/music-theory/keyboard-with-intervals.png' alt='keyboard-with-intervals' />
+          <img className='full' src='/images/music-theory/keyboard-with-intervals.png' alt='keyboard with intervals' />
+        </div>
+        <div className='item left'>
+          <h4 id='more-intervals'>
+            More Intervals
+          </h4>
+          <p>
+            Every Western interval can be written as a multiple of half steps.
+            We have learned that two half steps is (not surprisingly) a whole step.
+            We have also learned that 12 half steps is an octave.
+            However, there are many other common intervals whose names will make more sense now that we've learned the major scale.
+          </p>
+          <img className='full' src='/images/music-theory/more-intervals.png' alt='more intervals' />
+          <p>
+            Above is a diagram of every interval between half step and octave plotted against both the C chromatic and C major scales.
+            Notice, how these interval names relate to the major scale?
+            The intervals between the first and subsequent notes of the major scale are all names either "major" or "perfect".
+            All of the other intervals are named either "minor" or "tritone".
+            Additionally, each of the notes in the major scale have intervals named based off of their order in the scale.
+          </p>
+          <p>
+            There is a perfectly good explaination for why these intervals are named as they are.
+            But for now, let's take them at face value. 
+            One thing to note, however, is that when an interval name is made from combining a quality and a degree (ex: "perfect fifth")
+            people sometime omit the qualifier when it's clear in context (ex: "fifth").
+            This is because when playing in a key, you are only going to have one of note of each degree.
+          </p>
+          <p>
+            Every interval has different names that can be helpful in different contexts.
+            A half step is the same as a minor second. 
+            It is also commonly called a semitone.
+            A whole step is the same as a major second.
+            However, for now we have enough information to move forward.
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='sheet-music'>
+            Sheet Music
+          </h4>
+          <p>
+            Before we get too far into things, it's helpful to discuss how music is written.
+            Traditionally, music is written down as "sheet music".
+          </p>
+          <p>
+            Notes are written on a staff (or stave if you're British).
+            The staff has five lines with spaces in between.
+            Each line and space is used to represent a natural tone (pitch without an accidental).
+            Ledger lines can also be added to show notes above or below the staff.
+            Where the notes are placed depends on the "clef" or symbol at the far left of the staff.
+            You can write any pitch with any clef, but different clefs are used for different instruments so that most notes lay on the staff.
+          </p>
+          <img className='full' src='/images/music-theory/sheet-music.png' alt='sheet-music' />
         </div>
         <div className='item left'>
           <h4 id='key'>
@@ -152,24 +208,6 @@ function MusicTheory(): React.ReactElement {
             While the order of pitches is important when playing a scale, order of pitches does not matter when playing in a key.
             Since all the white keys are in the C major scale, if you play random white keys, you are in the key of C major.
           </p>
-        </div>
-        <div className='item left'>
-          <h4 id='sheet-music'>
-            Sheet Music
-          </h4>
-          <p>
-            Before we get too far into things, it's helpful to discuss how music is written.
-            Traditionally, music is written down as "sheet music".
-          </p>
-          <p>
-            Notes are written on a staff.
-            The staff has five lines with spaces in between.
-            Each line and space is used to represent a different pitch.
-            Ledger lines can also be added to show notes above or below the staff.
-            Where the notes are placed depends on the "clef" or symbol at the far left of the staff.
-            You can write any pitch with any clef, but different clefs are used for different instruments so that most notes lay on the staff.
-          </p>
-          <img className='full' src='/images/music-theory/sheet-music.png' alt='sheet-music' />
         </div>
         <div className='item left'>
           <h4 id='circle-of-fifths'>
@@ -214,16 +252,45 @@ function MusicTheory(): React.ReactElement {
           </h4>
           <p>
             So far, I have only mentioned one scale: the major scale.
-            There are, however, other scales that follow different patterns of intervals between pitches.
-            The minor scale, for instance, follows the pattern W H W W H W W.
-            That means the C minor scale would be C D Eb F G Ab Bb.
+            There are, however, other scales that follow different patterns of intervals.
+            The minor scale, for instance, follows the sequence W H W W H W W.
+            Just like the major scale, I can start on any pitch a derive the minor scale of the same name by following this pattern of intervals.
+            That means that the C minor scale would be C D Eb F G Ab Bb.
+            At first this pattern might seem copletely different from the major scale.
+            However, we will discuss next how these two scales are, in fact, related.
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='relative-minor'>
+            Relative Minor
+          </h4>
+          <p>
+            Instead of starting on a C, what if we played a minor scale starting on an A?
+            This would give us the A minor scale: A B C D E F G A.
+            Notice how there are no sharps or flats?
+            Both C major and A minor use all and only the natural tones.
+            In other words, both scales use the same notes, just in a different order.
+          </p>
+          <p>
+            This overlap happens because the major and minor scales use the same underlying pattern of intervals, 
+            but start at different points.
+            If you start on the sixth pitch of the major scale and play seven ascending pitches, 
+            you will play the intervals for the minor scale.
+            Similarly, if you start on the third pitch of the minor scale and play seven ascending pitches, 
+            you will play the intervals for the major scale.
+            This relationship is referred to as the relative major or minor of a scale.
+          </p>
+          <p>
+            As we've discovered, the relative minor of C major is A minor.
+            However, every major scale has a relative minor and vice versa.
+            Additionally, since a key is just a scale without order, each key also has its own relative major or minor.
+          </p>
+          {/* <p>
             The key of C minor includes all the pitches in this scale and is represented by flats on the B, E, and A ledger lines.
             If you look at the circle of fifths, this group of flats matches those in Eb major.
             This is because the pitches in C minor are the same as those in Eb major.
-            This overlap happens because the major and minor scales are similar.
-            If you start on the sixth pitch of the major scale and play seven ascending pitches, you will play the intervals for the minor scale.
-            Since C is the sixth pitch in Eb major, C minor will have the same pitches as Eb major.
-          </p>
+            For example, since C is the sixth note in Eb major, C minor and Eb major both use the same notes.
+          </p> */}
           <img className='full' src='/images/music-theory/relative-minor.png' alt='relative-minor' />
         </div>
         <div className='item left'>
