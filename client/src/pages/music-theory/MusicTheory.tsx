@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './music-theory.css';
 
 function MusicTheory(): React.ReactElement {
@@ -339,6 +340,18 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
+          <h4 id='diatonic-chords'>
+            Diatonic Chords
+          </h4>
+        </div>
+        <div className='item left'>
+          <h4 id='chords'>
+            Tambre
+          </h4>
+          <p>
+          </p>
+        </div>
+        <div className='item left'>
           <h4 id='more-to-come'>
             More to come...
           </h4>
@@ -347,6 +360,16 @@ function MusicTheory(): React.ReactElement {
             If you got this far, please reach out to me and let me know your thoughts.
             I will continue adding more sections and would be happy to hear what you found useful or confusing.
             My contact information is on the about page.
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='guitar-lessons'>
+            Continue Learning
+          </h4>
+          <p>
+            <Link className="center" to={`/guitar-lessons`}>
+              Click here to learn about playing guitar!
+            </Link>
           </p>
         </div>
       </div>

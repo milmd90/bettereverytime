@@ -128,6 +128,27 @@ function Menu(props: {
           />
         </MenuFolder>
       </MenuFolder>
+      <MenuFolder
+        title='Guitar Lessons'
+        to='/guitar-lessons'
+        onClick={props.onClick}
+      >
+        <MenuItem
+          title='Introduction'
+          to='/guitar-lessons#intro'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Reading Tabs'
+          to='/guitar-lessons#reading-tabs'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Reading Chords'
+          to='/guitar-lessons#reading-chords'
+          onClick={props.onClick}
+        />
+      </MenuFolder>
     </div>
   );
 }

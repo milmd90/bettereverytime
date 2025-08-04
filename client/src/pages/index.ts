@@ -2,6 +2,7 @@ import About from './about/About.tsx';
 import Blog from './Blog.tsx';
 import Checkout from './Checkout.tsx';
 import Error from './Error.tsx';
+import GuitarLessons from './guitar-lessons/GuitarLessons.tsx';
 import Home from './home/Home.tsx';
 import Login from './login/Login.tsx';
 import MusicTheory from './music-theory/MusicTheory.tsx';
@@ -17,6 +18,7 @@ export {
   Blog,
   Checkout,
   Error,
+  GuitarLessons,
   Home,
   Login,
   MusicTheory,
