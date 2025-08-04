@@ -155,26 +155,27 @@ function MusicTheory(): React.ReactElement {
             We have also learned that 12 half steps is an octave.
             However, there are many other common intervals whose names will make more sense now that we've learned the major scale.
           </p>
+          <img className='full' src='/images/music-theory/more-intervals.png' alt='more intervals' />
           <p>
-            Below is a diagram of every interval between half step and octave plotted against both the C chromatic and C major scales.
-            Notice, how these interval names seem to relate to the major scale.
-            The intervals between the first and subsequent notes of the major scale are all names either "Major" or "Perfect".
-            All of the other intervals are named either "Minor" or "Tritone".
+            Above is a diagram of every interval between half step and octave plotted against both the C chromatic and C major scales.
+            Notice, how these interval names relate to the major scale?
+            The intervals between the first and subsequent notes of the major scale are all names either "major" or "perfect".
+            All of the other intervals are named either "minor" or "tritone".
+            Additionally, each of the notes in the major scale have intervals named based off of their order in the scale.
           </p>
           <p>
             There is a perfectly good explaination for why these intervals are named as they are.
-            But for now, let's take them at face value.
+            But for now, let's take them at face value. 
+            One thing to note, however, is that when an interval name is made from combining a quality and a degree (ex: "Perfect Fifth")
+            people sometime omit the qualifier when it's clear in context.
+            This is because when playing in a key, you are only going to have one of note of each degree.
           </p>
-          <img className='full' src='/images/music-theory/more-intervals.png' alt='more intervals' />
           <p>
-            We have seen that some intervals have multiple names.
-            A half step is the same as a minor second. It is also commonly called a semitone.
+            Every interval has multiple names that can be helpful in different contexts.
+            A half step is the same as a minor second. 
+            It is also commonly called a semitone.
             A whole step is the same as a major second.
-            In fact every interval has multiple names that can be helpful in different contexts. 
             However, for now we have enough information to move forward.
-          </p>
-          <p>
-            Simple 5th, 6th, etc
           </p>
         </div>
         <div className='item left'>
