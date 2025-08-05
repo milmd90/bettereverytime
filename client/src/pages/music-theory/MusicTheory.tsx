@@ -337,17 +337,17 @@ function MusicTheory(): React.ReactElement {
           </p>
           <p>
             We often contruct chords using the first, third, and fifth notes in a scale.
-            For example, let's consider the C major scale.
+            For example, let's make a chord using the C major scale.
             The first, third, and fifth notes of this scale are C, E and G, respectively.
-            These three notes played together make a C major chord.
+            These three notes played together are called a C major chord.
             {/* Any three notes played together is called a triad. */}
           </p>
           {/* <p>
-            You might have noticed, I referred to these chords as C major and D minor.
+            Chords share a name with .
+            It might be confusing at times whether someone is referring to to a scale or chord.
             Chord names have two parts, the root and the quality.
             Root, is just the term for the first pitch we picked to make the chord.
             Quality refers to the intervals between the pitches in the chord.
-            Since some of the pitches in the key are closer than others, so are the pitches in each chord.
           </p> */}
           <p>
             Just like how every major scale follows the same pattern of intervals,
@@ -364,6 +364,11 @@ function MusicTheory(): React.ReactElement {
             This means that a D major chord is D, F# and A played together.
             Again, this major chord uses the intervals major third and perfect fifth.
           </p>
+        </div>
+        <div className='item left'>
+          <h4 id='minor-chords'>
+            Minor Chords
+          </h4>
           <p>
             The same way we make major chords using the major scale, we can make minor chords using the minor scale.
             Let's start by making an A minor chord using the A minor scale.
