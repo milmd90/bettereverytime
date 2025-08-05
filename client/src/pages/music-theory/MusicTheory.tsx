@@ -308,6 +308,7 @@ function MusicTheory(): React.ReactElement {
             For example, let's consider the C major scale.
             The first, third, and fifth notes of this scale are C, E and G, respectively.
             These three notes played together make a C major chord.
+            {/* Any three notes played together is called a triad. */}
           </p>
           <p>
             Just like how every major scale follows the same pattern of intervals,
@@ -356,7 +357,7 @@ function MusicTheory(): React.ReactElement {
               of my chord, all of the notes come from the same scale, so they are all in the same key.
             Since there are 7 notes in in every major scale, 
               we now have a way to make 7 different chords that are all in the same key.
-            The term for chords that only use notes of the same key is "diatonic".
+            The term for chords that only use notes from the same key is "diatonic".
           </p>
           <p>
             Below is a diagram showing 7 diatonic chords for the key of C major.
@@ -368,7 +369,7 @@ function MusicTheory(): React.ReactElement {
             Quality refers to the intervals between the pitches in the chord.
             Since some of the pitches in the key are closer than others, so are the pitches in each chord.
           </p> */}
-          <img className='full' src='/images/music-theory/diatonic-chords.png' alt='chords' />
+          <img className='full' src='/images/music-theory/diatonic-triads.png' alt='diatonic triads' />
           <p>
             We see above that the diatonic chords in the key of C major include 
               C major, D minor, E minor, F major, G major, A minor, and B diminished.
@@ -379,26 +380,53 @@ function MusicTheory(): React.ReactElement {
           </p>
           <p>
             Remember, each major key shares the same notes with it's relative minor.
-            Therefore, the diatonic chords or a major key are the same diatonic chords in the relative minor.
+            Therefore, the diatonic chords of a major key are the same diatonic chords in the relative minor.
           </p>
         </div>
-        {/* <div className='item left'>
+        <div className='item left'>
+          <h4 id='seventh-chords'>
+            Seventh Chords
+          </h4>
+          <p>
+            Not all chords are made of only three notes. 
+            If instead we take the 1st, 3rd, 5th, and 7th notes of a scale, we have a "seventh chord".
+            Just as we can make 7 three note diatonic chords in any key, we can also make 7 more chords using four notes.
+          </p>
+          <p>
+            Below is another diagram showing 7 diatonic 7th chords in the key of C major.
+          </p>
+          <img className='full' src='/images/music-theory/diatonic-sevenths.png' alt='diatonic seventh chords' />
+          <p>
+            As you can see above, we have four different types of diatonic seventh chords.
+            Where do we get the names for these chords?
+            First let's remind ourselves how we defined major and minor chords.
+            A major chord uses the same intervals as the 1st, 3rd, and 5th notes of the major scale.
+            Similarly, a minor chord uses the same intervals as the 1st, 3rd, and 5th notes of the minor scale.
+            If we extend this logic, we can say that a major seventh chord uses the same intervals as the 1st, 3rd, 5th, and 7th notes of the major scale.
+            This chord has the same intervals as a major chord with the addition of a major seventh.
+            Can you guess how we define a minor seventh? You guessed it!
+            We use the intervals from the 1st, 3rd, 5th, and 7th notes of the minor scale to define the minor seventh chord.
+            A minor seventh has the same intervals of a minor chord with the addition of a minor seventh. 
+          </p>
+          <p>
+            Let
+            Dominant 7th
+          </p>
+          <p>
+            
+          </p>
+
+        </div>
+        <div className='item left'>
           <h4 id='roman-numerals'>
             Roman Numeral System
           </h4>
           <p>
-            
+            One key aspect of diatonic chords is that follow the same pattern regardless of what key you choose.
+            This 
           </p>
-        </div> */}
-        {/* <div className='item left'>
-          <h4 id='seventh-chord'>
-            Seventh Chords
-          </h4>
-          <p>
-            However, this is not the only pattern people use the make chords.
-            Later, we will discuss other patterns that can be used to derive other quality chords that are also commonly used.
-          </p>
-        </div> */}
+          <img className='full' src='/images/music-theory/diatonic-agnostic.png' alt='diatonic agnostic of key' />
+        </div>
         {/* <div className='item left'>
           <h4 id='chord-progressions'>
             Chord Progressions
