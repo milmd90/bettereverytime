@@ -101,6 +101,16 @@ function Menu(props: {
             onClick={props.onClick}
           />
           <MenuItem
+            title='Why C major?'
+            to='/music-theory#why-c-major'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Exploring of Keys'
+            to='/music-theory#exploring-other-keys'
+            onClick={props.onClick}
+          />
+          <MenuItem
             title='Circle of Fifths'
             to='/music-theory#circle-of-fifths'
             onClick={props.onClick}
@@ -131,6 +141,16 @@ function Menu(props: {
             to='/music-theory#diatonic-chords'
             onClick={props.onClick}
           />
+          <MenuItem
+            title='Seventh Chords'
+            to='/music-theory#seventh-chords'
+            onClick={props.onClick}
+          />
+          {/* <MenuItem
+            title='Roman Numeral System'
+            to='/music-theory#roman-numerals'
+            onClick={props.onClick}
+          /> */}
           {/* <MenuItem
             title='Chord Progressions'
             to='/music-theory#chord-progressions'

@@ -169,14 +169,14 @@ function MusicTheory(): React.ReactElement {
             But for now, let's take them at face value. 
             One thing to note, however, is that when an interval name is made from combining a quality and a degree (ex: "perfect fifth")
               people sometime omit the qualifier when it's clear in context (ex: "fifth").
-            This is because when playing in a key, you are only going to have one of note of each degree.
+            This is because when playing in a key, you are only going to have one note of each degree.
           </p>
           <p>
             Every interval has different names that can be helpful in different contexts.
-            A half step is the same as a minor second. 
-            It is also commonly called a semitone.
+            You aready know a few synonyms!
+            A half step is the same as a minor second and is also commonly called a semitone.
             A whole step is the same as a major second.
-            However, for now we have enough information to move forward.
+            There are even more, but for now we have enough information to move forward.
           </p>
         </div>
         <div className='item left'>
@@ -184,68 +184,100 @@ function MusicTheory(): React.ReactElement {
             Sheet Music
           </h4>
           <p>
-            Before we get too far into things, it's helpful to discuss how music is written.
+            Before we get too far ahead of ourselves, it's helpful to discuss how music is written.
             Traditionally, music is written down as "sheet music".
-          </p>
-          <p>
             Notes are written on a staff (or stave if you're British).
             The staff has five lines with spaces in between.
             Each line and space is used to represent a natural tone (pitch without an accidental).
-            Ledger lines can also be added to show notes above or below the staff.
+          </p>
+          <p> 
+            The composer writes notes on the staff to tell the musician what to play.
             Where the notes are placed depends on the "clef" or symbol at the far left of the staff.
-            You can write any pitch with any clef, but different clefs are used for different instruments so that most notes lay on the staff.
+            Ledger lines can also be added to show notes above or below the staff.
+            You can write any pitch with any clef, but different clefs are used for different 
+              instruments so that most notes lay on the staff.
           </p>
           <img className='full' src='/images/music-theory/sheet-music.png' alt='sheet-music' />
+          <p>
+            While reading sheet music is still a useful skill, there are many other ways people read and write music.
+            For instance, guitar players often prefer to read "tabs" which more resemble the fretboard of a guitar.
+            For now, I will only explain musical notation as it is helpful to the lesson. 
+          </p>
         </div>
         <div className='item left'>
           <h4 id='key'>
             Key
           </h4>
           <p>
-            The concept of key is very closely related to scales.
-            While scales consist of several pitches played in a sequence, keys are the set of all the pitches in a particular scale.
+            The concepts of keys and scales are very closely related.
             Each scale defines a key with the same name.
+            While scales are several pitches played in a sequence, keys are the set of all the pitches in a particular scale.
             For example, the pitches in the C major scale define the key of C major.
-            While the order of pitches is important when playing a scale, order of pitches does not matter when playing in a key.
+            While the order of pitches is important when playing a scale, a key does not have any order.
             Since all the white keys are in the C major scale, if you play random white keys, you are in the key of C major.
           </p>
         </div>
         <div className='item left'>
-          <h4 id='circle-of-fifths'>
-            Circle of Fifths
+          <h4 id='why-c-major'>
+            Why C major?
           </h4>
-          <div className="row">
-            <div className="column">
+          <p>
+            The key used most often when discussing music theory, is C major.
+            This is not because C major is different from other keys musically.
+            It is only because the only key without accidentals, which makes it easier to discuss.
+            However, C is just one of the 12 different pitches in the chromatic scale.
+          </p>
+          <p>
+            Since there are 12 options for the first pitch, there are 12 different major scales.
+            Likewise, there are 12 different major keys,
+              each with a unique combination of 7 of the 12 chromatic pitches.
+            Another way to say that, is at starting on a pitch other than C and playing the 
+              major scale will include pitches with accidentals.
+          </p>
+          <p>
+            While I might favor using C major when explaining concepts,
+              I encourage you to challenge yourself to think about these concepts again in another key!
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='exploring-other-keys'>
+            Exploring other Keys
+          </h4>
+          <div className='row'>
+            <div className='column'>
               <p>
-                C is the key used most often when discussing music theory.
-                This is because C major has no sharps or flats.
-                However, C is just one of the 12 different pitches in the chromatic scale.
-                Since there are 12 options for the first pitch, there are 12 different major scales.
-                Likewise, there are 12 different major keys.
-                Each one of these keys is a unique combination of 7 of the 12 chromatic pitches.
+                Let's step out of our comfort zone and explore another key!
+                If we wanted to play in the key of D major, we could find those pitches by 
+                  starting on a D and playing a major scale.
+                Following the series of intervals W W H W W W H (where W is a whole step and H is half step),
+                  we get the notes D E F# G A B and C#.
               </p>
-              <img className='circle-of-fifths-diagram mobile' src='/images/music-theory/circle-of-fifths.png' alt='circle-of-fifths' />
               <p>
-                Unlike the key of C, every other key has at least one sharp or flat.
-                Another way to say that, is at starting on a pitch other than C and playing the major scale will include pitches with accidentals.
-                When reading sheet music, musicians look at the staff for accidentals to determine what key the music is in.
+                When reading sheet music, musicians look at the staff for accidentals 
+                  to determine what key the music is in.
+                Since F and C are sharp in the D major scale, we write those accidentals at the beginning of the staff.
+                This means whenever we see an F or C on the staff, play it sharp, unless otherwise indicated.
               </p>
             </div>
-            <img className='circle-of-fifths-diagram desktop' src='/images/music-theory/circle-of-fifths.png' alt='circle-of-fifths' />
+            {/* <img className='full' src='/images/music-theory/d-major.png' alt='d major' /> */}
           </div>
-          <p>
-            If we wanted to play in the key of D major, we could find these pitches by starting on a D and playing a major scale.
-            This would give us D E F# G A B C#.
-            Since F and C are sharp in the D major scale, we write those accidentals at the beginning of the staff.
-            This means whenever we see an F or C on the staff, play it sharp, unless otherwise indicated.
-          </p>
-          <p>
-            One way people visualize this is called the circle of fifths.
-            The circle of fifths shows all 12 possible keys arranged by the interval of a "perfect fifth", the distance between the first and fifth notes of the major scale.
-            At first, this might seem like an odd choice.
-            However, if you look at the accidentals in each key, you can see that adjacent keys share most of the same pitches.
-            Since G major has only one sharp, C and G share 6 of 7 pitches.
-          </p>
+        </div>
+        <div className='item left'>
+            <h4 id='circle-of-fifths'>
+              Circle of Fifths
+            </h4>
+          {/* <div className='row'>  
+            <div className='column'> */}
+              <p>
+                One way people visualize the 12 major keys is called the circle of fifths.
+                The circle of fifths shows all keys arranged by the interval of a "perfect fifth", the distance between the first and fifth notes of the major scale.
+                At first, this might seem like an odd choice.
+                However, if you look at the accidentals in each key, you can see that adjacent keys share most of the same pitches.
+                Since G major has only one sharp, C and G share 6 of 7 pitches.
+              </p>
+            {/* </div> */}
+            <img className="circle-of-fifths-diagram" src="/images/music-theory/circle-of-fifths.png" alt="circle-of-fifths"></img>
+          {/* </div> */}
         </div>
         <div className='item left'>
           <h4 id='minor-scale'>
