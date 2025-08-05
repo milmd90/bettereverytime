@@ -346,20 +346,20 @@ function MusicTheory(): React.ReactElement {
           </h4>
           <p>
             What if we followed the pattern of playing the 1st, 3rd, and 5th, notes of a scale
-            didnt start on the first note of the scale?
+              but didn't start on the first note of the scale?
+            For example, let's use notes in the C major scale but start on a note other than C, for instance E.
+            That scale would be E, F, G, A, B, C, D, E and the chord would be E, G, B.
+            I can determine based off of the intervals between the notes that this chord is an E minor. 
           </p>
           <p>
-            First, choose a key (ex: C major, Bb major, D# minor, etc).
-            Then, choose one pitch that is in that key.
-            Starting with that pitch and counting upward, find the first, third, and fifth pitches in the key.
-            Playing these three pitches together will result in a chord that is in key!
+            The important thing to notice here, is that regardless of what note I use as the first note or "root"
+              of my chord, all of the notes come from the same scale, so they are all in the same key.
+            Since there are 7 notes in in every major scale, 
+              we now have a way to make 7 different chords that are all in the same key.
+            The term for chords that only use notes of the same key is "diatonic".
           </p>
           <p>
-            For instance, in the key of C major, if we start on a C, we would play C, E, and G.
-            These three pitches make a C major chord.
-            However, just because we are in the key of C, we don't have to choose C for the starting pitch.
-            We can choose any pitch in our key for our first pitch.
-            If we start on a D, we would play a D, F, and A, to make a D minor chord.
+            Below is a diagram showing 7 diatonic chords for the key of C major.
           </p>
           {/* <p>
             You might have noticed, I referred to these chords as C major and D minor.
@@ -370,17 +370,26 @@ function MusicTheory(): React.ReactElement {
           </p> */}
           <img className='full' src='/images/music-theory/diatonic-chords.png' alt='chords' />
           <p>
-            You can see that with major chords the distance between the first pitch and third pitch is 4 half steps (2 whole steps).
-            In minor chords that distance is only 3 half steps.
-            In both major and minor chords, the distance from the first to the fifth is 7 half steps.
-            The odd chord out above is the B diminished.
-            Every diminished chord has 3 half steps between both the first and third and the third and fifth.
+            We see above that the diatonic chords in the key of C major include 
+              C major, D minor, E minor, F major, G major, A minor, and B diminished.
+            We are familiar with major and minor chords, but this our the first diminished chord.
+            Just like minor chords, the interval between the 1st and 3rd is a minor third,
+              however, unlike major and minor, the interval between the 1st and 5th is a tritone.
+            The tritone gets it's name because it's the same as three whole tones.
           </p>
           <p>
-            You can start on any pitch in any key and following this pattern find a chord in that key.
-            Since each key has seven pitches, this pattern can make seven chords in any key.
+            Remember, each major key shares the same notes with it's relative minor.
+            Therefore, the diatonic chords or a major key are the same diatonic chords in the relative minor.
           </p>
         </div>
+        {/* <div className='item left'>
+          <h4 id='roman-numerals'>
+            Roman Numeral System
+          </h4>
+          <p>
+            
+          </p>
+        </div> */}
         {/* <div className='item left'>
           <h4 id='seventh-chord'>
             Seventh Chords
