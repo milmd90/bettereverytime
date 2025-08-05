@@ -410,7 +410,7 @@ function MusicTheory(): React.ReactElement {
           <p>
             The diminished chord gets it's name because it shares intervals with the diminished scale.
             Unlike the minor and major scale, the diminished scale has 8 unique notes.
-            The intervals alternate between whole and half steps.
+            It is defined by a pattern of alternating whole and half steps: W H W H W H W H.
           </p>
           <p>
             Just like minor chords, the interval between the 1st and 3rd is a minor third.
