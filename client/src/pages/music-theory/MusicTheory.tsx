@@ -342,6 +342,13 @@ function MusicTheory(): React.ReactElement {
             These three notes played together make a C major chord.
             {/* Any three notes played together is called a triad. */}
           </p>
+          {/* <p>
+            You might have noticed, I referred to these chords as C major and D minor.
+            Chord names have two parts, the root and the quality.
+            Root, is just the term for the first pitch we picked to make the chord.
+            Quality refers to the intervals between the pitches in the chord.
+            Since some of the pitches in the key are closer than others, so are the pitches in each chord.
+          </p> */}
           <p>
             Just like how every major scale follows the same pattern of intervals,
               every major chord uses the same intervals as every other major chord. 
@@ -394,13 +401,6 @@ function MusicTheory(): React.ReactElement {
           <p>
             Below is a diagram showing 7 diatonic chords for the key of C major.
           </p>
-          {/* <p>
-            You might have noticed, I referred to these chords as C major and D minor.
-            Chord names have two parts, the root and the quality.
-            Root, is just the term for the first pitch we picked to make the chord.
-            Quality refers to the intervals between the pitches in the chord.
-            Since some of the pitches in the key are closer than others, so are the pitches in each chord.
-          </p> */}
           <img className='full' src='/images/music-theory/diatonic-triads.png' alt='diatonic triads' />
           <p>
             We see above that the diatonic chords in the key of C major include 
