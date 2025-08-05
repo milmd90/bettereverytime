@@ -374,8 +374,15 @@ function MusicTheory(): React.ReactElement {
             We see above that the diatonic chords in the key of C major include 
               C major, D minor, E minor, F major, G major, A minor, and B diminished.
             We are familiar with major and minor chords, but this our the first diminished chord.
-            Just like minor chords, the interval between the 1st and 3rd is a minor third,
-              however, unlike major and minor, the interval between the 1st and 5th is a tritone.
+          </p>
+          <p>
+            The diminished chord gets it's name because it shares intervals with the diminished scale.
+            Unlike the minor and major scale, the diminished scale has 8 unique notes.
+            The intervals alternate between whole and half steps.
+          </p>
+          <p>
+            Just like minor chords, the interval between the 1st and 3rd is a minor third.
+            However, unlike major and minor, the interval between the 1st and 5th is a tritone.
             The tritone gets it's name because it's the same as three whole tones.
           </p>
           <p>
@@ -402,22 +409,36 @@ function MusicTheory(): React.ReactElement {
             First let's remind ourselves how we defined major and minor chords.
             A major chord uses the same intervals as the 1st, 3rd, and 5th notes of the major scale.
             Similarly, a minor chord uses the same intervals as the 1st, 3rd, and 5th notes of the minor scale.
-            If we extend this logic, we can say that a major seventh chord uses the same intervals as the 1st, 3rd, 5th, and 7th notes of the major scale.
+            If we extend this logic, we can say that a major seventh chord uses the intervals as the 
+              1st, 3rd, 5th, and 7th notes of the major scale.
             This chord has the same intervals as a major chord with the addition of a major seventh.
             Can you guess how we define a minor seventh? You guessed it!
             We use the intervals from the 1st, 3rd, 5th, and 7th notes of the minor scale to define the minor seventh chord.
             A minor seventh has the same intervals of a minor chord with the addition of a minor seventh. 
           </p>
           <p>
-            Let
-            Dominant 7th
+            The dominant seventh chord gets its name from the fact that the fifth note of the major scale can be 
+              referred to as the "dominant".
+            By starting on the dominant note of the major scale, we get a seventh chord that is very similar to a 
+              major seventh chord.
+            Both have the intervals of a majar third and a perfect fifth.
+            The difference is that the dominant seventh has a minor seventh interval insttead of a major seventh.
           </p>
           <p>
-            
+            The final diatonic seventh chord to discuss is the half diminished seventh.
+            Before we define this chord, let's revisit the diminished scale.
+            You might remember that a diminished scale has intervals that alternate between whole and half steps.
+            For instance, the C diminished scale is C, D, Eb, F, Gb, Ab, A, and B.
+            Taking the 1st, 3rd, 5th, and 7th notes from this scale would give us a C diminished seventh chord.
+            A diminished seventh chord has intervals of a minor 3rd, tritone, and a major sixth 
+              (in this context referred to as a diminished seventh).
+            This diminished seventh is very similar to the chord we get by starting our pattern on the seventh 
+              note of a major scale, the only difference that our chord has a minor seventh instead of 
+              a diminished seventh.
+            For this reason, we call it a half diminished.
           </p>
-
         </div>
-        <div className='item left'>
+        {/* <div className='item left'>
           <h4 id='roman-numerals'>
             Roman Numeral System
           </h4>
@@ -426,7 +447,7 @@ function MusicTheory(): React.ReactElement {
             This 
           </p>
           <img className='full' src='/images/music-theory/diatonic-agnostic.png' alt='diatonic agnostic of key' />
-        </div>
+        </div> */}
         {/* <div className='item left'>
           <h4 id='chord-progressions'>
             Chord Progressions
