@@ -121,21 +121,21 @@ export default function Fretboard(props: {
       .forEach((tone) => {
         const toneRect = tone.getBoundingClientRect();
         const tonePos = toneRect.left; //(toneRect.left + toneRect.width / 2);
+        // console.log(tonePos)
         if (!leftTonePos || leftTonePos > tonePos) leftTonePos = tonePos;
         if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
       });
     const toneCenter = leftTonePos + rightTonePos / 2;
 
     // Set left offset
-    // setOffset(offset + center - toneCenter);
     // setOffset(toneCenter);
-    const offset = -40;
-    console.log({
-      frameLeft,
-      toneCenter,
-      offset
-    })
-    setOffset(offset);
+    const offset = toneCenter - frameLeft;
+    // console.log({
+    //   frameLeft,
+    //   toneCenter,
+    //   offset
+    // })
+    setOffset(-offset);
   }, [props.root, props.pattern, props.scale, props.id])
 
   const scaleClasses = `${props.scale}`.toLowerCase();
