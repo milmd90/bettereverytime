@@ -1,9 +1,6 @@
 import './scales.css';
 import { ChangeEvent, useState } from 'react';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
-import Fretboard from '../../components/fretboard/';
-import { scales } from './scaleArrays';
-import { getShapeName, getTransposeValue, transposeScale } from '../../helpers/scales';
 import Scale from './Scale';
 
 export default function Scales() {
@@ -14,13 +11,13 @@ export default function Scales() {
   const startFret = 1;
   const endFret = 18;
 
-  // const CAGED = ['C', 'A', 'G', 'E', 'D'];
+  const CAGED = ['C', 'A', 'A/G', 'G', 'E', 'D'];
 
   function onRootChange(v: ChangeEvent<HTMLSelectElement>) {
     setRoot(v.target.value);
   }
 
-  function onPatternChange(v: ChangeEvent<HTMLSelectElement>) {
+  function onDropdownChange(v: ChangeEvent<HTMLSelectElement>) {
     const patternValue = v.target.value;
     setDropdownValue(patternValue);
 
@@ -38,9 +35,6 @@ export default function Scales() {
     }
     setPattern(pattern);
   }
-
-  const data = scales;
-  const keyScalePattern = `${root} ${scale} ${pattern}`;
 
   return (
     <div id='scales-page' className="page center">
@@ -82,7 +76,7 @@ export default function Scales() {
               <option value='G'>G</option>
               <option value='G#'>G#</option>
             </select> &nbsp; 
-            <select className='pattern' onChange={onPatternChange} value={dropdownValue}>
+            <select className='pattern' onChange={onDropdownChange} value={dropdownValue}>
               <option value='major'>Major Scale</option>
               <option value='major-penta'>Major Pentatonic Scale</option>
               <option value='major-7'>Major 7th Arpeggio</option>
@@ -94,91 +88,21 @@ export default function Scales() {
             </select>
           </p>
         </div>
-        <div className='item left'>
-          <Scale 
-            root={root} 
-            scale={scale} 
-            pattern={pattern} 
-            shape={'C'} 
-            startFret={startFret} 
-            endFret={endFret}
-          />
-        </div>
-        <div className='item left'>
-          <h4>
-            {keyScalePattern}: {getShapeName("A", scale)} Shape (5, 2)
-          </h4>
-          <Fretboard
-            id='a-shape'
-            start={startFret}
-            end={endFret}
-            frets={transposeScale(data['A Shape'].frets, getTransposeValue(root, scale))}
-            fingers={data['A Shape'].fingers}
-            root={root}
-            scale={scale}
-            pattern={pattern}
-          />
-        </div>
-        <div className='item left'>
-          <h4>
-            {keyScalePattern}: {getShapeName("A/G", scale)} Shape (5, 1)
-          </h4>
-          <Fretboard
-            id='a-g-shape'
-            start={startFret}
-            end={endFret}
-            frets={transposeScale(data['A/G Shape'].frets, getTransposeValue(root, scale))}
-            fingers={data['A/G Shape'].fingers}
-            root={root}
-            scale={scale}
-            pattern={pattern}
-          />
-        </div>
-        <div className='item left'>
-          <h4>
-            {keyScalePattern}: {getShapeName('G', scale)} Shape (6, 4)
-          </h4>
-          <Fretboard
-            id='g-shape'
-            start={startFret}
-            end={endFret}
-            frets={transposeScale(data['G Shape'].frets, getTransposeValue(root, scale))}
-            fingers={data['G Shape'].fingers}
-            root={root}
-            scale={scale}
-            pattern={pattern}
-          />
-        </div>
-        <div className='item left'>
-          <h4>
-            {keyScalePattern}: {getShapeName('E', scale)} Shape (6, 2)
-          </h4>
-          <Fretboard
-            id='e-shape'
-            start={startFret}
-            end={endFret}
-            frets={transposeScale(data['E Shape'].frets, getTransposeValue(root, scale))}
-            fingers={data['E Shape'].fingers}
-            root={root}
-            scale={scale}
-            pattern={pattern}
-          />
-        </div>
-        <div className='item left'>
-          <h4>
-            {keyScalePattern}: {getShapeName('D', scale)} Shape (6, 1)
-          </h4>
-          <Fretboard
-            id='d-shape'
-            start={startFret}
-            end={endFret}
-            frets={transposeScale(data['D Shape'].frets, getTransposeValue(root, scale))}
-            fingers={data['D Shape'].fingers}
-            root={root}
-            scale={scale}
-            pattern={pattern}
-          />
-        </div>
+        {CAGED.map(shape => {
+          return (
+            <div className='item left'>
+              <Scale 
+                key={shape}
+                root={root} 
+                scale={scale} 
+                pattern={pattern} 
+                shape={shape} 
+                startFret={startFret} 
+                endFret={endFret}
+              />
+            </div>
+          )
+        })}
         <div className='item left'>
           <ColorKey showColors={true} />
         </div>

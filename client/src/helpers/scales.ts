@@ -35,7 +35,7 @@ export function getTransposeValue(key: string, scale: string): number {
 
 export function getShapeName(shape: string, scale: string): string {
   if (scale === "Major") {
-    return shape;
+    return `${shape} ${scale} Shape`;
   }
 
   let minorShape = '';
@@ -54,5 +54,5 @@ export function getShapeName(shape: string, scale: string): string {
   } else {
     throw Error('Unsupported shape calculation');
   }
-  return minorShape; 
+  return `${minorShape} ${scale} Shape`; 
 }

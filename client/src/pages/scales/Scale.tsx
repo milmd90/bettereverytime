@@ -21,14 +21,14 @@ export default function Scale(props: {
 
   const rootScalePattern = `${root} ${scale} ${pattern}`;
   const shapeLabel = `${shape} Shape`;
-  
+
   return (
     <div className='item left'>
       <h4>
         {rootScalePattern}: {getShapeName(shape, scale)}
       </h4>
       <Fretboard
-        id={shapeLabel.toLowerCase().split(' ').join('-')}
+        id={shapeLabel.toLowerCase().replace('/', ' ').split(' ').join('-')}
         start={startFret}
         end={endFret}
         frets={transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))}
