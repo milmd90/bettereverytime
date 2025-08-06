@@ -194,8 +194,7 @@ function MusicTheory(): React.ReactElement {
             The composer writes notes on the staff to tell the musician what to play.
             Where the notes are placed depends on the "clef" or symbol at the far left of the staff.
             Ledger lines can also be added to show notes above or below the staff.
-            You can write any pitch with any clef, but different clefs are used for different 
-              instruments so that most notes lay on the staff.
+            You can write any pitch with any clef, but most intruments have a preferred clef so that most notes lay on the staff.
           </p>
           <img className='full' src='/images/music-theory/sheet-music.png' alt='sheet-music' />
           <p>
@@ -372,7 +371,7 @@ function MusicTheory(): React.ReactElement {
           <p>
             The same way we make major chords using the major scale, we can make minor chords using the minor scale.
             Let's start by making an A minor chord using the A minor scale.
-            We know that A minor scale, like teh C major scale, is all natural tones,
+            We know that A minor scale, like the C major scale, is all natural tones,
               so the scale is A, B, C, D, E, F, G, A.
             Using the pattern of 1st, 3rd, 5th, we get A, C, and E.
           </p>
