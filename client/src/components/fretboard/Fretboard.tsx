@@ -106,32 +106,30 @@ export default function Fretboard(props: {
 
   // Adjusts the fretboard position so the notes are visible in mobile
   useEffect(() => {
-    // Fretboard center
+    // Find fretboard center
     const frame = document.getElementById(props.id);
-    const allTones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
-    if (!frame || allTones.length === 0) return;
-
+    if (!frame) return;
     const frameRect = frame.getBoundingClientRect();
     const center = (frameRect.left + frameRect.right) / 2;
-    const tones = [];
+
+    // Find center position of visible tones
+    const allTones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
+    let leftTonePos;
+    let rightTonePos;
     Array
       .from(allTones)
       .filter(tone => tone.checkVisibility())
       .forEach((elem) => {
         const elemRect = elem.getBoundingClientRect();
-        tones.push(elemRect.left + elemRect.width / 2);
+        const tonePos = elemRect.left + elemRect.width / 2;
+        if (!leftTonePos || leftTonePos > tonePos) leftTonePos = tonePos;
+        if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
       });
+    const toneCenter = (leftTonePos + rightTonePos) / 2;
+    if (!toneCenter) return;
 
-    function calculateAverage(arr) {
-      let sum = 0;
-      for (let i = 0; i < arr.length; i++) {
-        sum += arr[i];
-      }
-      return sum / arr.length;
-    }
-    const toneCenter = calculateAverage(tones);
-    if (!center || !toneCenter) return;
-
+    // This calculation is magic
+    // Document later
     setOffset(offset + center - toneCenter);
   }, [props.root, props.scale, props.pattern, props.id])
 
