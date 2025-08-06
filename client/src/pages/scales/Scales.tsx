@@ -3,8 +3,7 @@ import { ChangeEvent, useState } from 'react';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Fretboard from '../../components/fretboard/';
 import { scales } from './scaleArrays';
-import { transposeScale } from '../../helpers/scales';
-import { pitchDifference } from '../../helpers/pitchTones';
+import { getShapeName, getTransposeValue, transposeScale } from '../../helpers/scales';
 
 export default function Scales() {
   const [key, setKey] = useState('D');
@@ -37,13 +36,13 @@ export default function Scales() {
     setPattern(pattern);
   }
 
-  function getTransposeValue(): number {
-    const value = pitchDifference('D', key);
-    return scale.includes('Minor') ? value + 3 : value;
-  }
+  // function getTransposeValue(): number {
+  //   const value = pitchDifference('D', key);
+  //   return scale.includes('Minor') ? value + 3 : value;
+  // }
 
   const data = scales;
-  const keyScalePattern = `${key} ${scale} ${pattern}`
+  const keyScalePattern = `${key} ${scale} ${pattern}`;
 
   return (
     <div id='scales-page' className="page center">
@@ -99,13 +98,13 @@ export default function Scales() {
         </div>
         <div className='item left'>
           <h4>
-            {keyScalePattern} : C Shape (5, 4)
+            {keyScalePattern}: {getShapeName("C", scale)} Shape (5, 4)
           </h4>
           <Fretboard
             id='c-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['C Shape'].frets, getTransposeValue())}
+            frets={transposeScale(data['C Shape'].frets, getTransposeValue(key, scale))}
             fingers={data['C Shape'].fingers}
             root={key}
             scale={scale}
@@ -114,13 +113,13 @@ export default function Scales() {
         </div>
         <div className='item left'>
           <h4>
-            {keyScalePattern}: A Shape (5, 2)
+            {keyScalePattern}: {getShapeName("A", scale)} Shape (5, 2)
           </h4>
           <Fretboard
             id='a-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['A Shape'].frets, getTransposeValue())}
+            frets={transposeScale(data['A Shape'].frets, getTransposeValue(key, scale))}
             fingers={data['A Shape'].fingers}
             root={key}
             scale={scale}
@@ -129,13 +128,13 @@ export default function Scales() {
         </div>
         <div className='item left'>
           <h4>
-            {keyScalePattern}: A/G Shape (5, 1)
+            {keyScalePattern}: {getShapeName("A/G", scale)} Shape (5, 1)
           </h4>
           <Fretboard
             id='a-g-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['A/G Shape'].frets, getTransposeValue())}
+            frets={transposeScale(data['A/G Shape'].frets, getTransposeValue(key, scale))}
             fingers={data['A/G Shape'].fingers}
             root={key}
             scale={scale}
@@ -144,13 +143,13 @@ export default function Scales() {
         </div>
         <div className='item left'>
           <h4>
-            {keyScalePattern}: G Shape (6, 4)
+            {keyScalePattern}: {getShapeName('G', scale)} Shape (6, 4)
           </h4>
           <Fretboard
             id='g-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['G Shape'].frets, getTransposeValue())}
+            frets={transposeScale(data['G Shape'].frets, getTransposeValue(key, scale))}
             fingers={data['G Shape'].fingers}
             root={key}
             scale={scale}
@@ -159,13 +158,13 @@ export default function Scales() {
         </div>
         <div className='item left'>
           <h4>
-            {keyScalePattern}: E Shape (6, 2)
+            {keyScalePattern}: {getShapeName('E', scale)} Shape (6, 2)
           </h4>
           <Fretboard
             id='e-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['E Shape'].frets, getTransposeValue())}
+            frets={transposeScale(data['E Shape'].frets, getTransposeValue(key, scale))}
             fingers={data['E Shape'].fingers}
             root={key}
             scale={scale}
@@ -174,13 +173,13 @@ export default function Scales() {
         </div>
         <div className='item left'>
           <h4>
-            {keyScalePattern}: D Shape (6, 1)
+            {keyScalePattern}: {getShapeName('D', scale)} Shape (6, 1)
           </h4>
           <Fretboard
             id='d-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['D Shape'].frets, getTransposeValue())}
+            frets={transposeScale(data['D Shape'].frets, getTransposeValue(key, scale))}
             fingers={data['D Shape'].fingers}
             root={key}
             scale={scale}
