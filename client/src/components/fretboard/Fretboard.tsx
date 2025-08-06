@@ -108,35 +108,32 @@ export default function Fretboard(props: {
   useEffect(() => {
     // Fretboard center
     const frame = document.getElementById(props.id);
-    const frameRect = frame.getBoundingClientRect();
-    const frameLeft = frameRect.left;
-
-    // Calulate center of visible notes
-    let leftTonePos;
-    let rightTonePos;
     const allTones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
+    if (!frame || allTones.length === 0) return;
+
+    const frameRect = frame.getBoundingClientRect();
+    const center = (frameRect.left + frameRect.right) / 2;
+    const tones = [];
     Array
       .from(allTones)
       .filter(tone => tone.checkVisibility())
-      .forEach((tone) => {
-        const toneRect = tone.getBoundingClientRect();
-        const tonePos = toneRect.left; //(toneRect.left + toneRect.width / 2);
-        // console.log(tonePos)
-        if (!leftTonePos || leftTonePos > tonePos) leftTonePos = tonePos;
-        if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
+      .forEach((elem) => {
+        const elemRect = elem.getBoundingClientRect();
+        tones.push(elemRect.left + elemRect.width / 2);
       });
-    const toneCenter = leftTonePos + rightTonePos / 2;
 
-    // Set left offset
-    // setOffset(toneCenter);
-    const offset = toneCenter - frameLeft;
-    // console.log({
-    //   frameLeft,
-    //   toneCenter,
-    //   offset
-    // })
-    setOffset(-offset);
-  }, [props.root, props.pattern, props.scale, props.id])
+    function calculateAverage(arr) {
+      let sum = 0;
+      for (let i = 0; i < arr.length; i++) {
+        sum += arr[i];
+      }
+      return sum / arr.length;
+    }
+    const toneCenter = calculateAverage(tones);
+    if (!center || !toneCenter) return;
+
+    setOffset(offset + center - toneCenter);
+  }, [props.root, props.scale, props.pattern, props.id])
 
   const scaleClasses = `${props.scale}`.toLowerCase();
   const patternClasses = `${props.pattern}`.toLowerCase();
