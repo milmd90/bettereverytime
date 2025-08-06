@@ -137,6 +137,11 @@ function Menu(props: {
             onClick={props.onClick}
           />
           <MenuItem
+            title='Minor Chords'
+            to='/music-theory#minor-chords'
+            onClick={props.onClick}
+          />
+          <MenuItem
             title='Diatonic Chords'
             to='/music-theory#diatonic-chords'
             onClick={props.onClick}
