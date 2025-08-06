@@ -6,10 +6,9 @@ import { scales } from './scaleArrays';
 import { transposeScale } from '../../helpers/scales';
 import { pitchDifference } from '../../helpers/pitchTones';
 
-
-
 export default function Scales() {
   const [key, setKey] = useState('D');
+  const [patternValue, setPatternValue] = useState('Major');
   const [scale, setScale] = useState('Major');
   const [pattern, setPattern] = useState('Scale');
   const startFret = 1;
@@ -19,17 +18,28 @@ export default function Scales() {
     setKey(v.target.value);
   }
 
-  function onScaleChange(v: ChangeEvent<HTMLSelectElement>) {
-    setScale(v.target.value);
-  }
-
   function onPatternChange(v: ChangeEvent<HTMLSelectElement>) {
-    setPattern(v.target.value);
+    const patternValue = v.target.value;
+    setPatternValue(patternValue);
+
+    setScale(patternValue.includes('major') ? 'Major' : 'Minor');
+
+    let pattern = '';
+    if (patternValue.includes('penta')) {
+      pattern = 'Pentatonic Scale';
+    } else if (patternValue.includes('arp')) {
+      pattern = 'Arpeggio';
+    } else if (patternValue.includes('7')) {
+      pattern = 'Seventh Arpeggio';
+    } else {
+      pattern = 'Scale';
+    }
+    setPattern(pattern);
   }
 
   function getTransposeValue(): number {
     const value = pitchDifference('D', key);
-    return scale === 'Minor' ? value + 3 : value;
+    return scale.includes('Minor') ? value + 3 : value;
   }
 
   const data = scales;
@@ -75,13 +85,15 @@ export default function Scales() {
               <option value='G'>G</option>
               <option value='G#'>G#</option>
             </select> &nbsp; 
-            <select className='scale' onChange={onScaleChange} value={scale}>
-              <option>Major</option>
-              <option>Minor</option>
-            </select> &nbsp; 
-            <select className='pattern' onChange={onPatternChange} value={pattern}>
-              <option>Scale</option>
-              <option>Arpeggio</option>
+            <select className='pattern' onChange={onPatternChange} value={patternValue}>
+              <option value='major'>Major Scale</option>
+              <option value='major-penta'>Major Pentatonic Scale</option>
+              <option value='major-7'>Major 7th Arpeggio</option>
+              <option value='major-arp'>Major Arpeggio</option>
+              <option value='minor'>Minor Scale</option>
+              <option value='minor-penta'>Minor Pentatonic</option>
+              <option value='minor-7'>Minor 7th Arpeggio</option>
+              <option value='minor-arp'>Minor Arpeggio</option>
             </select>
           </p>
         </div>

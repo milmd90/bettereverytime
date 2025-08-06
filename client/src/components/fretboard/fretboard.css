@@ -187,13 +187,27 @@
   border-radius: 50%;
 }
 
+/* minor penta hide */
+.fretboard.minor.pentatonic .tone-2,
+.fretboard.minor.pentatonic .tone-8,
+/* major penta hide */
+.fretboard.major.pentatonic .tone-5,
+.fretboard.major.pentatonic .tone-11 {
+  display: none;
+}
+
 .fretboard.arpeggio .tone-1,
 .fretboard.arpeggio .tone-2,
 .fretboard.arpeggio .tone-5,
-.fretboard.arpeggio .tone-6,
+.fretboard.arpeggio .tone-6, 
 .fretboard.arpeggio .tone-8,
 .fretboard.arpeggio .tone-9,
 .fretboard.arpeggio .tone-10,
 .fretboard.arpeggio .tone-11 {
   display: none;
+}
+
+.fretboard.seventh .tone-10,
+.fretboard.seventh .tone-11 {
+  display: flex;
 }

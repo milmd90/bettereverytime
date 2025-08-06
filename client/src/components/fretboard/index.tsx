@@ -122,8 +122,10 @@ export default function Fretboard(props: {
     setOffset(offset + center - toneCenter);
   }, [props.root])
 
-  // const scalePatternClass = `${props.scale}-${props.pattern}`.toLowerCase();
-  const scalePatternClass = `${props.pattern}`.toLowerCase();
+  // const scaleClass = `${props.scale.split(' ').join('-')}`.toLowerCase();
+  const scaleClass = `${props.scale}`.toLowerCase();
+  const patternClass = `${props.pattern}`.toLowerCase();
+  const scalePatternClass = `${scaleClass} ${patternClass}`;
 
   return (
     <div id={`${props.id}`} className={`fretboard ${scalePatternClass}`}>
