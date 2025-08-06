@@ -104,23 +104,39 @@ export default function Fretboard(props: {
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
   const [offset, setOffset] = useState(0);
 
+  // Adjusts the fretboard position so the notes are visible in mobile
   useEffect(() => {
+    // Fretboard center
     const frame = document.getElementById(props.id);
-    const tones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
-    if (!frame || tones.length === 0) return;
-
     const frameRect = frame.getBoundingClientRect();
-    const center = (frameRect.left + frameRect.right) / 2;
-    let toneSum: number = 0;
-    tones.forEach((elem) => {
-      const elemRect = elem.getBoundingClientRect();
-      toneSum += (elemRect.left + elemRect.width / 2);
-    })
-    const toneCenter = toneSum / tones.length;
-    if (!center || !toneCenter) return;
+    const frameLeft = frameRect.left;
 
-    setOffset(offset + center - toneCenter);
-  }, [props.root])
+    // Calulate center of visible notes
+    let leftTonePos;
+    let rightTonePos;
+    const allTones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
+    Array
+      .from(allTones)
+      .filter(tone => tone.checkVisibility())
+      .forEach((tone) => {
+        const toneRect = tone.getBoundingClientRect();
+        const tonePos = toneRect.left; //(toneRect.left + toneRect.width / 2);
+        if (!leftTonePos || leftTonePos > tonePos) leftTonePos = tonePos;
+        if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
+      });
+    const toneCenter = leftTonePos + rightTonePos / 2;
+
+    // Set left offset
+    // setOffset(offset + center - toneCenter);
+    // setOffset(toneCenter);
+    const offset = -40;
+    console.log({
+      frameLeft,
+      toneCenter,
+      offset
+    })
+    setOffset(offset);
+  }, [props.root, props.pattern, props.scale, props.id])
 
   const scaleClasses = `${props.scale}`.toLowerCase();
   const patternClasses = `${props.pattern}`.toLowerCase();

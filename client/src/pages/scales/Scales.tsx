@@ -90,7 +90,7 @@ export default function Scales() {
         </div>
         {CAGED.map(shape => {
           return (
-            <div key={shape} className='item left'>
+            <div key={shape} className='item center'>
               <Scale
                 root={root} 
                 scale={scale} 

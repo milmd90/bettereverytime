@@ -1,4 +1,4 @@
-import Fretboard from "../../components/fretboard"
+import Fretboard from "../../components/fretboard/Fretboard"
 import { getShapeName, getTransposeValue, transposeScale } from "../../helpers/scales";
 import { scales } from './scaleArrays';
 
@@ -21,14 +21,16 @@ export default function Scale(props: {
 
   const rootScalePattern = `${root} ${scale} ${pattern}`;
   const shapeLabel = `${shape} Shape`;
+  const adjustedShapeName = getShapeName(shape, scale);
+  const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-')
 
   return (
     <div className='item left'>
       <h4>
-        {rootScalePattern}: {getShapeName(shape, scale)}
+        {rootScalePattern}: {adjustedShapeName}
       </h4>
       <Fretboard
-        id={shapeLabel.toLowerCase().replace('/', ' ').split(' ').join('-')}
+        id={fretboardId}
         start={startFret}
         end={endFret}
         frets={transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))}
