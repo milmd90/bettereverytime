@@ -469,10 +469,13 @@ function MusicTheory(): React.ReactElement {
             Taking the 1st, 3rd, 5th, and 7th notes from this scale would give us a C diminished seventh chord.
             A diminished seventh chord has intervals of a minor 3rd, tritone, and a major sixth 
               (in this context referred to as a diminished seventh).
-            This diminished seventh is very similar to the chord we get by starting our pattern on the seventh 
-              note of a major scale, the only difference that our chord has a minor seventh instead of 
+          </p>
+          <p>
+            The diminished seventh chord is very similar to the chord we get by starting our pattern on the 
+              seventh note of a major scale, the only difference that our chord has a minor seventh instead of 
               a diminished seventh.
-            For this reason, we call it a half diminished.
+            Since this is almost a diminished seventh, we call it a half diminished seventh chord.
+            That doesn't quite roll off the tounge, so people also call it a half diminished or minor 7 flat 5.
           </p>
         </div>
         {/* <div className='item left'>
