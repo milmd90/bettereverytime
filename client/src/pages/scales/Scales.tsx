@@ -4,22 +4,25 @@ import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Fretboard from '../../components/fretboard/';
 import { scales } from './scaleArrays';
 import { getShapeName, getTransposeValue, transposeScale } from '../../helpers/scales';
+import Scale from './Scale';
 
 export default function Scales() {
-  const [key, setKey] = useState('D');
-  const [patternValue, setPatternValue] = useState('Major');
+  const [root, setRoot] = useState('D');
+  const [dropdownValue, setDropdownValue] = useState('major');
   const [scale, setScale] = useState('Major');
   const [pattern, setPattern] = useState('Scale');
   const startFret = 1;
   const endFret = 18;
 
-  function onKeyChange(v: ChangeEvent<HTMLSelectElement>) {
-    setKey(v.target.value);
+  // const CAGED = ['C', 'A', 'G', 'E', 'D'];
+
+  function onRootChange(v: ChangeEvent<HTMLSelectElement>) {
+    setRoot(v.target.value);
   }
 
   function onPatternChange(v: ChangeEvent<HTMLSelectElement>) {
     const patternValue = v.target.value;
-    setPatternValue(patternValue);
+    setDropdownValue(patternValue);
 
     setScale(patternValue.includes('major') ? 'Major' : 'Minor');
 
@@ -36,13 +39,8 @@ export default function Scales() {
     setPattern(pattern);
   }
 
-  // function getTransposeValue(): number {
-  //   const value = pitchDifference('D', key);
-  //   return scale.includes('Minor') ? value + 3 : value;
-  // }
-
   const data = scales;
-  const keyScalePattern = `${key} ${scale} ${pattern}`;
+  const keyScalePattern = `${root} ${scale} ${pattern}`;
 
   return (
     <div id='scales-page' className="page center">
@@ -65,7 +63,7 @@ export default function Scales() {
         <div className='item left'>
           <h4>Use the dropdowns to choose your key and scale/arpeggio</h4>
           <p>
-            <select className='key' onChange={onKeyChange} value={key}>
+            <select className='root' onChange={onRootChange} value={root}>
               <option value='Ab'>A♭</option>
               <option value='A'>A</option>
               <option value='A#'>A#</option>
@@ -84,7 +82,7 @@ export default function Scales() {
               <option value='G'>G</option>
               <option value='G#'>G#</option>
             </select> &nbsp; 
-            <select className='pattern' onChange={onPatternChange} value={patternValue}>
+            <select className='pattern' onChange={onPatternChange} value={dropdownValue}>
               <option value='major'>Major Scale</option>
               <option value='major-penta'>Major Pentatonic Scale</option>
               <option value='major-7'>Major 7th Arpeggio</option>
@@ -97,18 +95,13 @@ export default function Scales() {
           </p>
         </div>
         <div className='item left'>
-          <h4>
-            {keyScalePattern}: {getShapeName("C", scale)} Shape (5, 4)
-          </h4>
-          <Fretboard
-            id='c-shape'
-            start={startFret}
-            end={endFret}
-            frets={transposeScale(data['C Shape'].frets, getTransposeValue(key, scale))}
-            fingers={data['C Shape'].fingers}
-            root={key}
-            scale={scale}
-            pattern={pattern}
+          <Scale 
+            root={root} 
+            scale={scale} 
+            pattern={pattern} 
+            shape={'C'} 
+            startFret={startFret} 
+            endFret={endFret}
           />
         </div>
         <div className='item left'>
@@ -119,9 +112,9 @@ export default function Scales() {
             id='a-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['A Shape'].frets, getTransposeValue(key, scale))}
+            frets={transposeScale(data['A Shape'].frets, getTransposeValue(root, scale))}
             fingers={data['A Shape'].fingers}
-            root={key}
+            root={root}
             scale={scale}
             pattern={pattern}
           />
@@ -134,9 +127,9 @@ export default function Scales() {
             id='a-g-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['A/G Shape'].frets, getTransposeValue(key, scale))}
+            frets={transposeScale(data['A/G Shape'].frets, getTransposeValue(root, scale))}
             fingers={data['A/G Shape'].fingers}
-            root={key}
+            root={root}
             scale={scale}
             pattern={pattern}
           />
@@ -149,9 +142,9 @@ export default function Scales() {
             id='g-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['G Shape'].frets, getTransposeValue(key, scale))}
+            frets={transposeScale(data['G Shape'].frets, getTransposeValue(root, scale))}
             fingers={data['G Shape'].fingers}
-            root={key}
+            root={root}
             scale={scale}
             pattern={pattern}
           />
@@ -164,9 +157,9 @@ export default function Scales() {
             id='e-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['E Shape'].frets, getTransposeValue(key, scale))}
+            frets={transposeScale(data['E Shape'].frets, getTransposeValue(root, scale))}
             fingers={data['E Shape'].fingers}
-            root={key}
+            root={root}
             scale={scale}
             pattern={pattern}
           />
@@ -179,9 +172,9 @@ export default function Scales() {
             id='d-shape'
             start={startFret}
             end={endFret}
-            frets={transposeScale(data['D Shape'].frets, getTransposeValue(key, scale))}
+            frets={transposeScale(data['D Shape'].frets, getTransposeValue(root, scale))}
             fingers={data['D Shape'].fingers}
-            root={key}
+            root={root}
             scale={scale}
             pattern={pattern}
           />
@@ -190,7 +183,7 @@ export default function Scales() {
           <ColorKey showColors={true} />
         </div>
         <div className='item left'>
-          <h4 id='scale-names'>
+          {/* <h4 id='scale-names'>
             Pattern Names
           </h4>
           <p>
@@ -198,12 +191,14 @@ export default function Scales() {
             The first is by the open chord shape contained in the pattern.
             This is the most common way to refer to these patterns and is the basis for the CAGED system.
             The second way is simply by the lowest root string and the finger used to play it.
-          </p><p>
+          </p>
+          <p>
             For example, let's consider the pattern labelled C Shape (5, 4).
             Notice how playing a major arpeggio using this pattern resembles an open C?
             Alternatively, we can also refer to the pattern as (5, 4), because we play the bottom root on the 
             A string (5) using our pinky (4) finger.
-          </p><p>
+          </p>
+          <p>
             When practicing in a minor key, note that the shape name is based on the relative major scale.
             This means, unlike the major arpeggios, the minor arpeggios do not look like the open chord shapes.
           </p>
@@ -211,7 +206,7 @@ export default function Scales() {
             If any of the above is confusing, don't worry!
             The names of the patterns are not important for playing.
             The important thing to understand how to use these patterns to play in any key, anywhere on the fretboard.
-          </p>
+          </p> */}
         </div>
         <div className='item left'>
           <h4 id='scale-practice'>
