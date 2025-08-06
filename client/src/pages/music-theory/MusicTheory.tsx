@@ -152,7 +152,7 @@ function MusicTheory(): React.ReactElement {
           </h4>
           <p>
             Every Western interval can be written as a multiple of half steps.
-            We have learned that two half steps is (not surprisingly) a whole step.
+            We have learned that 2 half steps is (not surprisingly) a whole step.
             We have also learned that 12 half steps is an octave.
             However, there are many other common intervals whose names will make more sense now that we've learned the major scale.
           </p>
@@ -187,7 +187,7 @@ function MusicTheory(): React.ReactElement {
             Before we get too far ahead of ourselves, it's helpful to discuss how music is written.
             Traditionally, music is written down as "sheet music".
             Notes are written on a staff (or stave if you're British).
-            The staff has five lines with spaces in between.
+            The staff has 5 lines with spaces in between.
             Each line and space is used to represent a natural tone (pitch without an accidental).
           </p>
           <p> 
@@ -338,8 +338,8 @@ function MusicTheory(): React.ReactElement {
             We often contruct chords using the first, third, and fifth notes in a scale.
             For example, let's make a chord using the C major scale.
             The first, third, and fifth notes of this scale are C, E and G, respectively.
-            These three notes played together are called a C major chord.
-            {/* Any three notes played together is called a triad. */}
+            These 3 notes played together are called a C major chord.
+            {/* Any 3 notes played together is called a triad. */}
           </p>
           {/* <p>
             Chords share a name with .
@@ -419,7 +419,7 @@ function MusicTheory(): React.ReactElement {
           <p>
             Just like minor chords, the interval between the 1st and 3rd is a minor third.
             However, unlike major and minor, the interval between the 1st and 5th is a tritone.
-            The tritone gets it's name because it's the same as three whole tones.
+            The tritone gets it's name because it's the same as 3 whole tones.
           </p>
           <p>
             Remember, each major key shares the same notes with it's relative minor.
@@ -431,16 +431,16 @@ function MusicTheory(): React.ReactElement {
             Seventh Chords
           </h4>
           <p>
-            Not all chords are made of only three notes. 
+            Not all chords are made of only 3 notes. 
             If instead we take the 1st, 3rd, 5th, and 7th notes of a scale, we have a "seventh chord".
-            Just as we can make 7 three note diatonic chords in any key, we can also make 7 more chords using four notes.
+            Just as we can make 7 different 3 note diatonic chords in any key, we can also make 7 more chords using 4 notes.
           </p>
           <p>
             Below is another diagram showing 7 diatonic 7th chords in the key of C major.
           </p>
           <img className='full' src='/images/music-theory/diatonic-sevenths.png' alt='diatonic seventh chords' />
           <p>
-            As you can see above, we have four different types of diatonic seventh chords.
+            As you can see above, we have 4 different types of diatonic seventh chords.
             Where do we get the names for these chords?
             First let's remind ourselves how we defined major and minor chords.
             A major chord uses the same intervals as the 1st, 3rd, and 5th notes of the major scale.
