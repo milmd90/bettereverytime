@@ -101,6 +101,16 @@ function Menu(props: {
             onClick={props.onClick}
           />
           <MenuItem
+            title='Why C major?'
+            to='/music-theory#why-c-major'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Exploring of Keys'
+            to='/music-theory#exploring-other-keys'
+            onClick={props.onClick}
+          />
+          <MenuItem
             title='Circle of Fifths'
             to='/music-theory#circle-of-fifths'
             onClick={props.onClick}
@@ -126,8 +136,60 @@ function Menu(props: {
             to='/music-theory#chords'
             onClick={props.onClick}
           />
+          <MenuItem
+            title='Diatonic Chords'
+            to='/music-theory#diatonic-chords'
+            onClick={props.onClick}
+          />
+          <MenuItem
+            title='Seventh Chords'
+            to='/music-theory#seventh-chords'
+            onClick={props.onClick}
+          />
+          {/* <MenuItem
+            title='Roman Numeral System'
+            to='/music-theory#roman-numerals'
+            onClick={props.onClick}
+          /> */}
+          {/* <MenuItem
+            title='Chord Progressions'
+            to='/music-theory#chord-progressions'
+            onClick={props.onClick}
+          /> */}
         </MenuFolder>
+        {/* <MenuFolder
+          title='Timbre'
+          to='/music-theory#timbre'
+          onClick={props.onClick}
+        >
+          <MenuItem
+            title='Timbre'
+            to='/music-theory#timbre'
+            onClick={props.onClick}
+          />
+        </MenuFolder> */}
       </MenuFolder>
+      {/* <MenuFolder
+        title='Guitar Lessons'
+        to='/guitar-lessons'
+        onClick={props.onClick}
+      >
+        <MenuItem
+          title='Introduction'
+          to='/guitar-lessons#intro'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Reading Tabs'
+          to='/guitar-lessons#reading-tabs'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Reading Chords'
+          to='/guitar-lessons#reading-chords'
+          onClick={props.onClick}
+        />
+      </MenuFolder> */}
     </div>
   );
 }

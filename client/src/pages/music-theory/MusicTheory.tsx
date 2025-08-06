@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './music-theory.css';
 
 function MusicTheory(): React.ReactElement {
@@ -72,7 +73,7 @@ function MusicTheory(): React.ReactElement {
           </p>
           <p>
             The next smallest interval is a whole step. 2 half-steps is equal to a whole step.
-            The distance between most natural notes (A, B, C, D, …) is a whole step.
+            The distance between most natural tones (A, B, C, D, …) is a whole step.
             The exceptions, however, are the distances between E and F and B and C.
             Both of these intervals are only half-steps.
             Laid out evenly:
@@ -167,15 +168,15 @@ function MusicTheory(): React.ReactElement {
             There is a perfectly good explaination for why these intervals are named as they are.
             But for now, let's take them at face value. 
             One thing to note, however, is that when an interval name is made from combining a quality and a degree (ex: "perfect fifth")
-            people sometime omit the qualifier when it's clear in context (ex: "fifth").
-            This is because when playing in a key, you are only going to have one of note of each degree.
+              people sometime omit the qualifier when it's clear in context (ex: "fifth").
+            This is because when playing in a key, you are only going to have one note of each degree.
           </p>
           <p>
             Every interval has different names that can be helpful in different contexts.
-            A half step is the same as a minor second. 
-            It is also commonly called a semitone.
+            You aready know a few synonyms!
+            A half step is the same as a minor second and is also commonly called a semitone.
             A whole step is the same as a major second.
-            However, for now we have enough information to move forward.
+            There are even more, but for now we have enough information to move forward.
           </p>
         </div>
         <div className='item left'>
@@ -183,68 +184,99 @@ function MusicTheory(): React.ReactElement {
             Sheet Music
           </h4>
           <p>
-            Before we get too far into things, it's helpful to discuss how music is written.
+            Before we get too far ahead of ourselves, it's helpful to discuss how music is written.
             Traditionally, music is written down as "sheet music".
-          </p>
-          <p>
             Notes are written on a staff (or stave if you're British).
             The staff has five lines with spaces in between.
             Each line and space is used to represent a natural tone (pitch without an accidental).
-            Ledger lines can also be added to show notes above or below the staff.
+          </p>
+          <p> 
+            The composer writes notes on the staff to tell the musician what to play.
             Where the notes are placed depends on the "clef" or symbol at the far left of the staff.
-            You can write any pitch with any clef, but different clefs are used for different instruments so that most notes lay on the staff.
+            Ledger lines can also be added to show notes above or below the staff.
+            You can write any pitch with any clef, but most intruments have a preferred clef so that most notes lay on the staff.
           </p>
           <img className='full' src='/images/music-theory/sheet-music.png' alt='sheet-music' />
+          <p>
+            While reading sheet music is still a useful skill, there are many other ways people read and write music.
+            For instance, guitar players often prefer to read "tabs" which more resemble the fretboard of a guitar.
+            For now, I will only explain musical notation as it is helpful to the lesson. 
+          </p>
         </div>
         <div className='item left'>
           <h4 id='key'>
             Key
           </h4>
           <p>
-            The concept of key is very closely related to scales.
-            While scales consist of several pitches played in a sequence, keys are the set of all the pitches in a particular scale.
+            The concepts of keys and scales are very closely related.
             Each scale defines a key with the same name.
+            While scales are several pitches played in a sequence, keys are the set of all the pitches in a particular scale.
             For example, the pitches in the C major scale define the key of C major.
-            While the order of pitches is important when playing a scale, order of pitches does not matter when playing in a key.
+            While the order of pitches is important when playing a scale, a key does not have any order.
             Since all the white keys are in the C major scale, if you play random white keys, you are in the key of C major.
           </p>
         </div>
         <div className='item left'>
-          <h4 id='circle-of-fifths'>
-            Circle of Fifths
+          <h4 id='why-c-major'>
+            Why C major?
           </h4>
-          <div className="row">
-            <div className="column">
+          <p>
+            The key used most often when discussing music theory, is C major.
+            This is not because C major is different from other keys musically.
+            It is only because the only key without accidentals, which makes it easier to discuss.
+            However, C is just one of the 12 different pitches in the chromatic scale.
+          </p>
+          <p>
+            Since there are 12 options for the first pitch, there are 12 different major scales.
+            Likewise, there are 12 different major keys,
+              each with a unique combination of 7 of the 12 chromatic pitches.
+            Another way to say that, is at starting on a pitch other than C and playing the 
+              major scale will include pitches with accidentals.
+          </p>
+          <p>
+            While I might favor using C major when explaining concepts,
+              I encourage you to challenge yourself to think about these concepts again in another key!
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='exploring-other-keys'>
+            Exploring other Keys
+          </h4>
+          <div className='row'>
+            <div className='column'>
               <p>
-                C is the key used most often when discussing music theory.
-                This is because C major has no sharps or flats.
-                However, C is just one of the 12 different pitches in the chromatic scale.
-                Since there are 12 options for the first pitch, there are 12 different major scales.
-                Likewise, there are 12 different major keys.
-                Each one of these keys is a unique combination of 7 of the 12 chromatic pitches.
+                Let's step out of our comfort zone and explore another key!
+                If we wanted to play in the key of D major, we could find those pitches by 
+                  starting on a D and playing a major scale.
+                Following the series of intervals W W H W W W H (where W is a whole step and H is half step),
+                  we get the notes D E F# G A B and C#.
               </p>
-              <img className='circle-of-fifths-diagram mobile' src='/images/music-theory/circle-of-fifths.png' alt='circle-of-fifths' />
               <p>
-                Unlike the key of C, every other key has at least one sharp or flat.
-                Another way to say that, is at starting on a pitch other than C and playing the major scale will include pitches with accidentals.
-                When reading sheet music, musicians look at the staff for accidentals to determine what key the music is in.
+                When reading sheet music, musicians look at the staff for accidentals 
+                  to determine what key the music is in.
+                Since F and C are sharp in the D major scale, we write those accidentals at the beginning of the staff.
+                This means whenever we see an F or C on the staff, play it sharp, unless otherwise indicated.
               </p>
             </div>
-            <img className='circle-of-fifths-diagram desktop' src='/images/music-theory/circle-of-fifths.png' alt='circle-of-fifths' />
+            {/* <img className='full' src='/images/music-theory/d-major.png' alt='d major' /> */}
           </div>
-          <p>
-            If we wanted to play in the key of D major, we could find these pitches by starting on a D and playing a major scale.
-            This would give us D E F# G A B C#.
-            Since F and C are sharp in the D major scale, we write those accidentals at the beginning of the staff.
-            This means whenever we see an F or C on the staff, play it sharp, unless otherwise indicated.
-          </p>
-          <p>
-            One way people visualize this is called the circle of fifths.
-            The circle of fifths shows all 12 possible keys arranged by the interval of a "perfect fifth", the distance between the first and fifth notes of the major scale.
-            At first, this might seem like an odd choice.
-            However, if you look at the accidentals in each key, you can see that adjacent keys share most of the same pitches.
-            Since G major has only one sharp, C and G share 6 of 7 pitches.
-          </p>
+        </div>
+        <div className='item left'>
+            <h4 id='circle-of-fifths'>
+              Circle of Fifths
+            </h4>
+          {/* <div className='row'>  
+            <div className='column'> */}
+              <p>
+                One way people visualize the 12 major keys is called the circle of fifths.
+                The circle of fifths shows all keys arranged by the interval of a "perfect fifth", the distance between the first and fifth notes of the major scale.
+                At first, this might seem like an odd choice.
+                However, if you look at the accidentals in each key, you can see that adjacent keys share most of the same pitches.
+                Since G major has only one sharp, C and G share 6 of 7 pitches.
+              </p>
+            {/* </div> */}
+            <img className="circle-of-fifths-diagram" src="/images/music-theory/circle-of-fifths.png" alt="circle-of-fifths"></img>
+          {/* </div> */}
         </div>
         <div className='item left'>
           <h4 id='minor-scale'>
@@ -273,11 +305,11 @@ function MusicTheory(): React.ReactElement {
           </p>
           <p>
             This overlap happens because the major and minor scales use the same underlying pattern of intervals, 
-            but start at different points.
+              but start at different points.
             If you start on the sixth pitch of the major scale and play seven ascending pitches, 
-            you will play the intervals for the minor scale.
+              you will play the intervals for the minor scale.
             Similarly, if you start on the third pitch of the minor scale and play seven ascending pitches, 
-            you will play the intervals for the major scale.
+              you will play the intervals for the major scale.
             This relationship is referred to as the relative major or minor of a scale.
           </p>
           <p>
@@ -299,45 +331,166 @@ function MusicTheory(): React.ReactElement {
           </h4>
           <p>
             A chord is any group of pitches played together.
-            However, we think of most chords as following a simple pattern.
+            However, we usually think of chords as following a simple pattern.
             Let's explore that pattern!
           </p>
           <p>
-            First, choose a key (ex: C major, Bb major, D# minor, etc).
-            Then, choose one pitch that is in that key.
-            Starting with that pitch and counting upward, find the first, third, and fifth pitches in the key.
-            Playing these three pitches together will result in a chord that is in key!
+            We often contruct chords using the first, third, and fifth notes in a scale.
+            For example, let's make a chord using the C major scale.
+            The first, third, and fifth notes of this scale are C, E and G, respectively.
+            These three notes played together are called a C major chord.
+            {/* Any three notes played together is called a triad. */}
           </p>
-          <p>
-            For instance, in the key of C major, if we start on a C, we would play C, E, and G.
-            These three pitches make a C major chord.
-            However, just because we are in the key of C, we don't have to choose C for the starting pitch.
-            We can choose any pitch in our key for our first pitch.
-            If we start on a D, we would play a D, F, and A, to make a D minor chord.
-          </p>
-          <p>
-            You might have noticed, I referred to these chords as C major and D minor.
+          {/* <p>
+            Chords share a name with .
+            It might be confusing at times whether someone is referring to to a scale or chord.
             Chord names have two parts, the root and the quality.
             Root, is just the term for the first pitch we picked to make the chord.
             Quality refers to the intervals between the pitches in the chord.
-            Since some of the pitches in the key are closer than others, so are the pitches in each chord.
-          </p>
-          <img className='full' src='/images/music-theory/keyboard.png' alt='keyboard' />
-          <img className='full' src='/images/music-theory/diatonic-chords.png' alt='chords' />
+          </p> */}
           <p>
-            You can see that with major chords the distance between the first pitch and third pitch is 4 half steps (2 whole steps).
-            In minor chords that distance is only 3 half steps.
-            In both major and minor chords, the distance from the first to the fifth is 7 half steps.
-            The odd chord out above is the B diminished.
-            Every diminished chord has 3 half steps between both the first and third and the third and fifth.
+            Just like how every major scale follows the same pattern of intervals,
+              every major chord uses the same intervals as every other major chord. 
+            {/* Since scales follow a pattern of intervals, chords can also be described by the intervals between notes. */}
+            In every major chord, the first and third notes are a major third (4 half steps) apart.
+            The first and fifth notes of every major chord are a perfect fifth (7 half steps) apart.
           </p>
           <p>
-            You can start on any pitch in any key and following this pattern find a chord in that key.
-            Since each key has seven pitches, this pattern can make seven chords in any key.
-            However, this is not the only pattern people use the make chords.
-            Later, we will discuss other patterns that can be used to derive other quality chords that are also commonly used.
+            Let's confirm this by making a major chord using a scale other than C major!
+            If I want to make a D major chord, I just need to find the 1st, 3rd, and 5th notes from the D major scale.
+            Using either the whole-half step pattern or the circle of fifths,
+              we can determine that the D major scale is D, E, F#, G, A, B, C#, D.
+            This means that a D major chord is D, F# and A played together.
+            Again, this major chord uses the intervals major third and perfect fifth.
           </p>
         </div>
+        <div className='item left'>
+          <h4 id='minor-chords'>
+            Minor Chords
+          </h4>
+          <p>
+            The same way we make major chords using the major scale, we can make minor chords using the minor scale.
+            Let's start by making an A minor chord using the A minor scale.
+            We know that A minor scale, like the C major scale, is all natural tones,
+              so the scale is A, B, C, D, E, F, G, A.
+            Using the pattern of 1st, 3rd, 5th, we get A, C, and E.
+          </p>
+          <p>
+            Since the intervals to make a minor scale are different from the major scale, 
+              minor chords have different intervals than major chords.
+            In every minor chord, the first and third notes are a minor third (3 half steps) apart.
+            The first and fifth notes of every minor chord are a perfect fifth (7 half steps) apart.
+            Notice that both major and minor chords use the interval of a perfect fifth.
+            It is the distance between the root and the third of the chord that determines whether the chord is major or minor.
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='diatonic-chords'>
+            Diatonic Chords
+          </h4>
+          <p>
+            What if we followed the pattern of playing the 1st, 3rd, and 5th, notes of a scale
+              but didn't start on the first note of the scale?
+            For example, let's use notes in the C major scale but start on a note other than C, for instance E.
+            That scale would be E, F, G, A, B, C, D, E and the chord would be E, G, B.
+            I can determine based off of the intervals between the notes that this chord is an E minor. 
+          </p>
+          <p>
+            The important thing to notice here, is that regardless of what note I use as the first note or "root"
+              of my chord, all of the notes come from the same scale, so they are all in the same key.
+            Since there are 7 notes in in every major scale, 
+              we now have a way to make 7 different chords that are all in the same key.
+            The term for chords that only use notes from the same key is "diatonic".
+          </p>
+          <p>
+            Below is a diagram showing 7 diatonic chords for the key of C major.
+          </p>
+          <img className='full' src='/images/music-theory/diatonic-triads.png' alt='diatonic triads' />
+          <p>
+            We see above that the diatonic chords in the key of C major include 
+              C major, D minor, E minor, F major, G major, A minor, and B diminished.
+            We are familiar with major and minor chords, but this our the first diminished chord.
+          </p>
+          <p>
+            The diminished chord gets it's name because it shares intervals with the diminished scale.
+            Unlike the minor and major scale, the diminished scale has 8 unique notes.
+            It is defined by a pattern of alternating whole and half steps: W H W H W H W H.
+          </p>
+          <p>
+            Just like minor chords, the interval between the 1st and 3rd is a minor third.
+            However, unlike major and minor, the interval between the 1st and 5th is a tritone.
+            The tritone gets it's name because it's the same as three whole tones.
+          </p>
+          <p>
+            Remember, each major key shares the same notes with it's relative minor.
+            Therefore, the diatonic chords of a major key are the same diatonic chords in the relative minor.
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='seventh-chords'>
+            Seventh Chords
+          </h4>
+          <p>
+            Not all chords are made of only three notes. 
+            If instead we take the 1st, 3rd, 5th, and 7th notes of a scale, we have a "seventh chord".
+            Just as we can make 7 three note diatonic chords in any key, we can also make 7 more chords using four notes.
+          </p>
+          <p>
+            Below is another diagram showing 7 diatonic 7th chords in the key of C major.
+          </p>
+          <img className='full' src='/images/music-theory/diatonic-sevenths.png' alt='diatonic seventh chords' />
+          <p>
+            As you can see above, we have four different types of diatonic seventh chords.
+            Where do we get the names for these chords?
+            First let's remind ourselves how we defined major and minor chords.
+            A major chord uses the same intervals as the 1st, 3rd, and 5th notes of the major scale.
+            Similarly, a minor chord uses the same intervals as the 1st, 3rd, and 5th notes of the minor scale.
+            If we extend this logic, we can say that a major seventh chord uses the intervals as the 
+              1st, 3rd, 5th, and 7th notes of the major scale.
+            This chord has the same intervals as a major chord with the addition of a major seventh.
+            Can you guess how we define a minor seventh? You guessed it!
+            We use the intervals from the 1st, 3rd, 5th, and 7th notes of the minor scale to define the minor seventh chord.
+            A minor seventh has the same intervals of a minor chord with the addition of a minor seventh. 
+          </p>
+          <p>
+            The dominant seventh chord gets its name from the fact that the fifth note of the major scale can be 
+              referred to as the "dominant".
+            By starting on the dominant note of the major scale, we get a seventh chord that is very similar to a 
+              major seventh chord.
+            Both have the intervals of a majar third and a perfect fifth.
+            The difference is that the dominant seventh has a minor seventh interval insttead of a major seventh.
+          </p>
+          <p>
+            The final diatonic seventh chord to discuss is the half diminished seventh.
+            Before we define this chord, let's revisit the diminished scale.
+            You might remember that a diminished scale has intervals that alternate between whole and half steps.
+            For instance, the C diminished scale is C, D, Eb, F, Gb, Ab, A, and B.
+            Taking the 1st, 3rd, 5th, and 7th notes from this scale would give us a C diminished seventh chord.
+            A diminished seventh chord has intervals of a minor 3rd, tritone, and a major sixth 
+              (in this context referred to as a diminished seventh).
+            This diminished seventh is very similar to the chord we get by starting our pattern on the seventh 
+              note of a major scale, the only difference that our chord has a minor seventh instead of 
+              a diminished seventh.
+            For this reason, we call it a half diminished.
+          </p>
+        </div>
+        {/* <div className='item left'>
+          <h4 id='roman-numerals'>
+            Roman Numeral System
+          </h4>
+          <p>
+            One key aspect of diatonic chords is that follow the same pattern regardless of what key you choose.
+            This 
+          </p>
+          <img className='full' src='/images/music-theory/diatonic-agnostic.png' alt='diatonic agnostic of key' />
+        </div> */}
+        {/* <div className='item left'>
+          <h4 id='chord-progressions'>
+            Chord Progressions
+          </h4>
+          <p>
+          </p>
+        </div> */}
         <div className='item left'>
           <h4 id='more-to-come'>
             More to come...
@@ -349,6 +502,16 @@ function MusicTheory(): React.ReactElement {
             My contact information is on the about page.
           </p>
         </div>
+        {/* <div className='item left'>
+          <h4 id='guitar-lessons'>
+            Continue Learning
+          </h4>
+          <p>
+            <Link className="center" to={`/guitar-lessons`}>
+              Click here to learn about playing guitar!
+            </Link>
+          </p>
+        </div> */}
       </div>
     </div>
   );
