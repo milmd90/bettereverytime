@@ -44,7 +44,7 @@ export function getShapeName(shape: string, scale: string): string {
   } else if (shape === "A") {
     minorShape = "G";
   } else if (shape === "A/G") {
-    minorShape = "E";
+    minorShape = "E/G";
   } else if (shape === "G") {
     minorShape = "E";
   } else if (shape === "E") {
