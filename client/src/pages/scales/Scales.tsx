@@ -45,17 +45,17 @@ export default function Scales() {
             Overview
           </h4>
           <p>
-            Below are 6 common patterns for playing major and minor scales and arpeggios.
+            Below are 6 common patterns for playing scales and arpeggios.
             Each colored circle shows the string and fret location of a note in the pattern.
             The color of the circle represents the scale degree of that note (key at the bottom).
             The number on the circle shows the finger used to play that note in the pattern
-            (1: Index, 2: Middle, 3: Ring, 4: Pinky, 0: Open).
-            Note: The values for which finger to use are based on the scales 
-            and are sometimes awkward for the arpeggios. 
+              (1: Index, 2: Middle, 3: Ring, 4: Pinky, 0: Open).
+            Note: The values for which finger to use are based on the major and minor scales 
+              and are sometimes awkward for the other patterns. 
           </p>
         </div>
         <div className='item left'>
-          <h4>Use the dropdowns to choose your key and scale/arpeggio</h4>
+          <h4>Use the dropdowns to choose your key and pattern</h4>
           <p>
             <select className='root' onChange={onRootChange} value={root}>
               <option value='Ab'>A♭</option>
@@ -108,8 +108,8 @@ export default function Scales() {
         <div className='item left'>
           {/* <h4 id='scale-names'>
             Pattern Names
-          </h4>
-          <p>
+          </h4> */}
+          {/* <p>
             There are two ways to refer to each of these patterns.
             The first is by the open chord shape contained in the pattern.
             This is the most common way to refer to these patterns and is the basis for the CAGED system.
@@ -120,12 +120,8 @@ export default function Scales() {
             Notice how playing a major arpeggio using this pattern resembles an open C?
             Alternatively, we can also refer to the pattern as (5, 4), because we play the bottom root on the 
             A string (5) using our pinky (4) finger.
-          </p>
-          <p>
-            When practicing in a minor key, note that the shape name is based on the relative major scale.
-            This means, unlike the major arpeggios, the minor arpeggios do not look like the open chord shapes.
-          </p>
-          <p>
+          </p> */}
+          {/* <p>
             If any of the above is confusing, don't worry!
             The names of the patterns are not important for playing.
             The important thing to understand how to use these patterns to play in any key, anywhere on the fretboard.
