@@ -446,6 +446,8 @@ function MusicTheory(): React.ReactElement {
             First let's remind ourselves how we defined major and minor chords.
             A major chord uses the same intervals as the 1st, 3rd, and 5th notes of the major scale.
             Similarly, a minor chord uses the same intervals as the 1st, 3rd, and 5th notes of the minor scale.
+          </p>
+          <p>
             If we extend this logic, we can say that a major seventh chord uses the intervals as the 
               1st, 3rd, 5th, and 7th notes of the major scale.
             This chord has the same intervals as a major chord with the addition of a major seventh.
