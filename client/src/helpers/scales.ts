@@ -1,4 +1,5 @@
 import { IScale, tabStrings } from "./common";
+import { pitchDifference } from '../helpers/pitchTones';
 
 export function transposeScale(scale: IScale, offset: number): IScale {
   const minFret = getMinScaleFretValue(scale);
@@ -25,4 +26,33 @@ export function getMinScaleFretValue(scale: IScale): number {
     fretValues.push(...scale[tabString]);
   }
   return Math.min(...fretValues);
+}
+
+export function getTransposeValue(key: string, scale: string): number {
+  const value = pitchDifference('D', key);
+  return scale.includes('Minor') ? value + 3 : value;
+}
+
+export function getShapeName(shape: string, scale: string): string {
+  if (scale === "Major") {
+    return `${shape} ${scale} Shape`;
+  }
+
+  let minorShape = '';
+  if (shape === "C") {
+    minorShape = "A";
+  } else if (shape === "A") {
+    minorShape = "G";
+  } else if (shape === "A/G") {
+    minorShape = "E/G";
+  } else if (shape === "G") {
+    minorShape = "E";
+  } else if (shape === "E") {
+    minorShape = "D";
+  } else if (shape === "D") {
+    minorShape = "C";
+  } else {
+    throw Error('Unsupported shape calculation');
+  }
+  return `${minorShape} ${scale} Shape`; 
 }

@@ -104,29 +104,41 @@ export default function Fretboard(props: {
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
   const [offset, setOffset] = useState(0);
 
+  // Adjusts the fretboard position so the notes are visible in mobile
   useEffect(() => {
+    // Find fretboard center
     const frame = document.getElementById(props.id);
-    const tones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
-    if (!frame || tones.length === 0) return;
-
+    if (!frame) return;
     const frameRect = frame.getBoundingClientRect();
     const center = (frameRect.left + frameRect.right) / 2;
-    let toneSum: number = 0;
-    tones.forEach((elem) => {
-      const elemRect = elem.getBoundingClientRect();
-      toneSum += (elemRect.left + elemRect.width / 2);
-    })
-    const toneCenter = toneSum / tones.length;
-    if (!center || !toneCenter) return;
 
+    // Find center position of visible tones
+    const allTones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
+    let leftTonePos;
+    let rightTonePos;
+    Array
+      .from(allTones)
+      .filter(tone => tone.checkVisibility())
+      .forEach((elem) => {
+        const elemRect = elem.getBoundingClientRect();
+        const tonePos = elemRect.left + elemRect.width / 2;
+        if (!leftTonePos || leftTonePos > tonePos) leftTonePos = tonePos;
+        if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
+      });
+    const toneCenter = (leftTonePos + rightTonePos) / 2;
+    if (!toneCenter) return;
+
+    // This calculation is magic
+    // Document later
     setOffset(offset + center - toneCenter);
-  }, [props.root])
+  }, [props.root, props.scale, props.pattern, props.id])
 
-  // const scalePatternClass = `${props.scale}-${props.pattern}`.toLowerCase();
-  const scalePatternClass = `${props.pattern}`.toLowerCase();
+  const scaleClasses = `${props.scale}`.toLowerCase();
+  const patternClasses = `${props.pattern}`.toLowerCase();
+  const scalePatternClasses = `${scaleClasses} ${patternClasses}`;
 
   return (
-    <div id={`${props.id}`} className={`fretboard ${scalePatternClass}`}>
+    <div id={`${props.id}`} className={`fretboard ${scalePatternClasses}`}>
       <div style={{ left: offset }}>
         <div className="fretboard-content">
           <Frets
@@ -136,7 +148,7 @@ export default function Fretboard(props: {
             fretDoubleMarkers={[12]}
           />
           <div className="fretboard-strings">
-            {tabStrings.map((tabString, _i) =>
+            {tabStrings.map((tabString) =>
               <FretboardString
                 key={tabString}
                 start={props.start}
