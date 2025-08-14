@@ -45,7 +45,7 @@ function Menu(props: {
             onClick={props.onClick}
           />
           <MenuItem
-            title='Naming Pitches'
+            title='Pitch'
             to='/music-theory#pitch'
             onClick={props.onClick}
           />

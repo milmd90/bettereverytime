@@ -661,16 +661,6 @@
   },
   {
     "shape": "D",
-    "quality": "major",
-    "first": 2,
-    "second": 3,
-    "third": 2,
-    "fourth": 0,
-    "fifth": 0,
-    "sixth": -2
-  },
-  {
-    "shape": "D",
     "quality": "major 7th",
     "first": 2,
     "second": 2,
