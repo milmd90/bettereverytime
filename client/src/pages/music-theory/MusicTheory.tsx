@@ -1,11 +1,14 @@
+import './music-theory.css';
 // import { Link } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
-import './music-theory.css';
 import { customScroll } from '../../helpers/page';
 
 function MusicTheory(): React.ReactElement {
   const getSectionHeader = (title: string) => {
-    const id = title.toLowerCase().replace(/\s+/g, '-');
+    const id = title.toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[.!?\\]/g, '');
+
     return (
       // Use HashLink to allow smooth scrolling to the section
       <HashLink to={`/music-theory#${id}`} scroll={customScroll} >
