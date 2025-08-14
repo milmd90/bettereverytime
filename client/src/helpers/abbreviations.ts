@@ -81,10 +81,12 @@ const abbreviations = {
 /* JSON ORDER */
 // "major", 
 // "major 7th", "major 9th", 
-// "dominant 7th", "dominant 9th", "7 alts"
+// "dominant 7th", "dominant 9th", 
+// "major 7 alts"
 // "major 6th", "major 6/9", 
 // "minor", 
 // "minor 7th", "minor 9th", 
+// "minor 7 alts"
 // "minor 6th", "minor 6/9",
 // "half diminished", "diminished"
 
