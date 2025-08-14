@@ -2,7 +2,7 @@
   display: flex;
 }
 
-@media all and (max-width: 600px) {
+@media all and (max-width: 730px) {
   .fretboard {
     width: 300px;
     overflow-x: hidden;
