@@ -250,6 +250,46 @@
   },
   {
     "shape": "C",
+    "quality": "minor 6th",
+    "first": -1,
+    "second": 1,
+    "third": 2,
+    "fourth": 1,
+    "fifth": 3,
+    "sixth": -1
+  },
+  {
+    "shape": "C",
+    "quality": "minor 6th",
+    "first": -1,
+    "second": 1,
+    "third": 0,
+    "fourth": 1,
+    "fifth": 0,
+    "sixth": -1
+  },
+  {
+    "shape": "C",
+    "quality": "minor 6/9",
+    "first": -1,
+    "second": 3,
+    "third": 2,
+    "fourth": 1,
+    "fifth": 3,
+    "sixth": -1
+  },
+  {
+    "shape": "C",
+    "quality": "minor 6/9",
+    "first": 3,
+    "second": 3,
+    "third": 2,
+    "fourth": 1,
+    "fifth": 3,
+    "sixth": 3
+  },
+  {
+    "shape": "C",
     "quality": "half diminished",
     "first": 2,
     "second": 1,
@@ -407,6 +447,46 @@
     "fourth": 2,
     "fifth": 2,
     "sixth": 0
+  },
+  {
+    "shape": "A",
+    "quality": "minor 6th",
+    "first": 2,
+    "second": 1,
+    "third": 2,
+    "fourth": 2,
+    "fifth": 0,
+    "sixth": 0
+  },
+  {
+    "shape": "A",
+    "quality": "minor 6/9",
+    "first": 2,
+    "second": 1,
+    "third": 4,
+    "fourth": 2,
+    "fifth": 0,
+    "sixth": 0
+  },
+  {
+    "shape": "A",
+    "quality": "minor 6/9",
+    "first": 2,
+    "second": 1,
+    "third": 2,
+    "fourth": 2,
+    "fifth": 2,
+    "sixth": 0
+  },
+  {
+    "shape": "A",
+    "quality": "minor 6/9",
+    "first": 2,
+    "second": 1,
+    "third": 2,
+    "fourth": 2,
+    "fifth": 2,
+    "sixth": 2
   },
   {
     "shape": "A",
@@ -580,6 +660,46 @@
   },
   {
     "shape": "G",
+    "quality": "minor 6th",
+    "first": 0,
+    "second": -1,
+    "third": 0,
+    "fourth": 0,
+    "fifth": 1,
+    "sixth": 3
+  },
+  {
+    "shape": "G",
+    "quality": "minor 6th",
+    "first": 0,
+    "second": -1,
+    "third": 0,
+    "fourth": 0,
+    "fifth": 1,
+    "sixth": 0
+  },
+  {
+    "shape": "G",
+    "quality": "minor 6/9",
+    "first": 0,
+    "second": -1,
+    "third": 2,
+    "fourth": 0,
+    "fifth": 1,
+    "sixth": 3
+  },
+  {
+    "shape": "G",
+    "quality": "minor 6/9",
+    "first": 0,
+    "second": -1,
+    "third": 2,
+    "fourth": 0,
+    "fifth": 1,
+    "sixth": 0
+  },
+  {
+    "shape": "G",
     "quality": "half diminished",
     "first": 1,
     "second": -1,
@@ -730,6 +850,26 @@
   },  
   {
     "shape": "E",
+    "quality": "minor 6th",
+    "first": 0,
+    "second": 2,
+    "third": 0,
+    "fourth": 2,
+    "fifth": 2,
+    "sixth": 0
+  },
+  {
+    "shape": "E",
+    "quality": "minor 6/9",
+    "first": 2,
+    "second": 2,
+    "third": 0,
+    "fourth": 2,
+    "fifth": 2,
+    "sixth": 0
+  },
+  {
+    "shape": "E",
     "quality": "half diminished",
     "first": 0,
     "second": -1,
@@ -873,6 +1013,26 @@
     "quality": "minor 9th",
     "first": 1,
     "second": 1,
+    "third": 2,
+    "fourth": 2,
+    "fifth": 0,
+    "sixth": -2
+  },
+  {
+    "shape": "D",
+    "quality": "minor 6th",
+    "first": 1,
+    "second": 0,
+    "third": 2,
+    "fourth": 0,
+    "fifth": 0,
+    "sixth": -2
+  },
+  {
+    "shape": "D",
+    "quality": "minor 6/9",
+    "first": 1,
+    "second": 0,
     "third": 2,
     "fourth": 2,
     "fifth": 0,
