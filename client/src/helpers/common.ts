@@ -13,7 +13,7 @@ export interface IStringData {
 
 export interface IChordData {
   "shape": string,
-  "type": string,
+  "quality": string,
   "option": number,
   "first": number,
   "second": number,
@@ -111,7 +111,7 @@ export function convertChordsToTabs(chords: IChordData[], root: string): IChordT
   const expandedChords: IChordData[] = [];
   chords.forEach(chord => {
     expandedChords.push(chord);
-    if (chord.type === 'diminished') {
+    if (chord.quality === 'diminished') {
       [3, 6, 9].forEach(offset => {
         expandedChords.push(pitchDownInSemitones(chord, offset));
       });
@@ -156,7 +156,7 @@ export function updateChordsWithPosition(tabArray: IChordTab[], position: string
   })
 }
 
-export function createChordVariations(tabArray: IChordTab[], type: string): IChordTab[] {
+export function createChordVariations(tabArray: IChordTab[], quality: string): IChordTab[] {
   const resultsLog: string[] = [];
   const resultAray: IChordTab[] = [];
 
@@ -187,7 +187,7 @@ export function createChordVariations(tabArray: IChordTab[], type: string): ICho
       const tone = tab[tabString].tone;
       if (tone !== null && !tones.includes(tone)) {
         if (tone !== 7) {
-          if (type === 'diminished') {
+          if (quality === 'diminished') {
             if (tones.length < 3) {
               tones.push(tone); 
             }

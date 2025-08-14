@@ -19,6 +19,7 @@ import {
   Home,
   Login,
   MusicTheory,
+  GuitarLessons,
   Profile,
   // Return,
   Scales,
@@ -60,10 +61,13 @@ function App() {
         <div id="app">
           <Header
             title='Better Every Time'
-            onMenuClick={() => { !menuOpen && setMenuOpen(true) }}
+            onMenuClick={() => { setMenuOpen(!menuOpen) }}
           />
           <div id='main'>
-            <OutsideClickHandler onOutsideClick={() => setMenuOpen(false)}>
+            <OutsideClickHandler 
+              onOutsideClick={() => setMenuOpen(false)}
+              ignoreClickSelectors={['#menu-button']}
+            >
               <Menu
                 open={menuOpen}
                 onClick={() => setMenuOpen(false)}
@@ -90,6 +94,10 @@ function App() {
                 <Route
                   path="/music-theory"
                   element={<MusicTheory />}
+                />
+                <Route
+                  path="/guitar-lessons"
+                  element={<GuitarLessons />}
                 />
                 <Route
                   path="/profile"

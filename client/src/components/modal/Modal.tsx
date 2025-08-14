@@ -6,6 +6,7 @@ interface ModalProps {
   messages?: string[];
   children?: React.ReactNode;
   closeModal: () => void;
+  ignoreClickSelectors?: string[];
 }
 
 export default function Modal(props: ModalProps) {
@@ -14,9 +15,12 @@ export default function Modal(props: ModalProps) {
   
   return (
     <div id="modal">
-      <OutsideClickHandler onOutsideClick={props.closeModal}>
+      <OutsideClickHandler 
+        onOutsideClick={props.closeModal}
+        ignoreClickSelectors={props.ignoreClickSelectors}
+      >
         <div id="modal-content">
-          <h2>{title}</h2>
+          <h3>{title}</h3>
           {messages.map((message, i) => {
             return <p key={i}>{message}</p>
           })}

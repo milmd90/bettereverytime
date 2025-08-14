@@ -1,9 +1,9 @@
 import { gql } from '@apollo/client';
 
 export const QUERY_CHORDS = gql`
-  query chords($type: String!, $shape: String) {
-    chords(type: $type, shape: $shape) {
-      type
+  query chords($quality: String!, $shape: String) {
+    chords(quality: $quality, shape: $shape) {
+      quality
       shape
       first
       second

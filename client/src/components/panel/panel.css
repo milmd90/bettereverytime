@@ -19,13 +19,18 @@
 
 @media screen and (max-width: 1200px) {
   .panel {
-    width: 40%;
+    width: 45%;
   }
 }
-@media screen and (max-width: 850px) {
+@media screen and (max-width: 800px) {
   .panel {
     width: 100%;
   }
+}
+
+.panel-header {
+  display: flex;
+  justify-content: center;
 }
 
 .panel-content {

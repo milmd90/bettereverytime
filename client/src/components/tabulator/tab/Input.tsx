@@ -10,7 +10,7 @@ function Input(props: {
   const { data, onChange } = props;
   const {
     root,
-    type,
+    quality,
     shape,
     position,
     option,
@@ -22,7 +22,7 @@ function Input(props: {
     root = root.charAt(0).toUpperCase() + root.slice(1)
     onChange({
       root: root,
-      type,
+      quality,
       shape,
       position,
       option,
@@ -32,7 +32,7 @@ function Input(props: {
   const onChangeQuality = (e: any) => {
     onChange({
       root,
-      type: e.target.value,
+      quality: e.target.value,
       shape,
       position,
       option,
@@ -43,7 +43,7 @@ function Input(props: {
     const shape: string = e.target.value as string;
     onChange({
       root,
-      type,
+      quality,
       shape: shape.toUpperCase(),
       position,
       option,
@@ -53,7 +53,7 @@ function Input(props: {
   const onChangePosition = (e: any) => {
     onChange({
       root,
-      type,
+      quality,
       shape,
       position: e.target.value,
       option,
@@ -63,7 +63,7 @@ function Input(props: {
   const onChangeOption = (_e: any) => {
     onChange({
       root,
-      type,
+      quality,
       shape,
       position,
       option: option + 1,
@@ -73,7 +73,7 @@ function Input(props: {
   const onChangeVoicing = (_e: any) => {
     onChange({
       root,
-      type,
+      quality,
       shape,
       position,
       option,
@@ -90,7 +90,7 @@ function Input(props: {
         onChange={onChangeRoot}
       />
       <input
-        value={type}
+        value={quality}
         onChange={onChangeQuality}
       />
       <input

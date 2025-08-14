@@ -8,6 +8,10 @@ function Header(props: {
   title: string,
   onMenuClick: () => void
 }) {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
   return (
     <div id="header">
       <span id='header-left'>
@@ -15,7 +19,7 @@ function Header(props: {
           onClick={props.onMenuClick}
         />
         <h1>
-          <Link to= '/'>
+          <Link to= '/' onClick={scrollToTop}>
             {props.title}
           </Link>
         </h1>
