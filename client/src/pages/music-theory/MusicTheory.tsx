@@ -11,11 +11,11 @@ function MusicTheory(): React.ReactElement {
 
     return (
       // Use HashLink to allow smooth scrolling to the section
-      <HashLink to={`/music-theory#${id}`} scroll={customScroll} >
-        <h4 id={id}>
+      <h4 id={id}>
+        <HashLink to={`/music-theory#${id}`} scroll={customScroll} >
           {title}
-        </h4>
-      </HashLink>
+        </HashLink>
+      </h4>
     );
   }
 
