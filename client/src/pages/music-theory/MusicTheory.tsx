@@ -116,7 +116,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Chromitic Scale')} 
+          {getSectionHeader('Chromatic Scale')} 
           <p>
             Simply put, a scale is a pattern of pitches.
             We define scales as the series of intervals it takes to get from one pitch to the next.
