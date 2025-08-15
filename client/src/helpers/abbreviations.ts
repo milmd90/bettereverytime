@@ -1,5 +1,6 @@
 const abbreviations = {
   // Major Abbreviations
+  "M": "major",
   "ma": "major",
   "maj": "major",
   // Minor Abbreviations
@@ -81,10 +82,12 @@ const abbreviations = {
 /* JSON ORDER */
 // "major", 
 // "major 7th", "major 9th", 
-// "dominant 7th", "dominant 9th", "7 alts"
+// "dominant 7th", "dominant 9th", 
+// "major 7 alts"
 // "major 6th", "major 6/9", 
 // "minor", 
 // "minor 7th", "minor 9th", 
+// "minor 7 alts"
 // "minor 6th", "minor 6/9",
 // "half diminished", "diminished"
 
@@ -114,7 +117,7 @@ export function getAbbrevFromQuality(quality: string): string[] {
 
 export function getQualityFromAbbrev(abbrev: string): string {
   if (abbrev === "") return "major";
-  const lowerCaseAbbrev = abbrev === 'M7' ? abbrev : abbrev.toLocaleLowerCase();
+  const lowerCaseAbbrev = ['M', 'M7', 'M9'].includes(abbrev) ? abbrev : abbrev.toLocaleLowerCase();
   // @ts-ignore
   const dictAbbrev: string = abbreviations[lowerCaseAbbrev];
   return dictAbbrev || lowerCaseAbbrev;
