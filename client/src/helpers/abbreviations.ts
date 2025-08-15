@@ -1,5 +1,6 @@
 const abbreviations = {
   // Major Abbreviations
+  "M": "major",
   "ma": "major",
   "maj": "major",
   // Minor Abbreviations
@@ -116,7 +117,7 @@ export function getAbbrevFromQuality(quality: string): string[] {
 
 export function getQualityFromAbbrev(abbrev: string): string {
   if (abbrev === "") return "major";
-  const lowerCaseAbbrev = abbrev === 'M7' ? abbrev : abbrev.toLocaleLowerCase();
+  const lowerCaseAbbrev = ['M', 'M7', 'M9'].includes(abbrev) ? abbrev : abbrev.toLocaleLowerCase();
   // @ts-ignore
   const dictAbbrev: string = abbreviations[lowerCaseAbbrev];
   return dictAbbrev || lowerCaseAbbrev;

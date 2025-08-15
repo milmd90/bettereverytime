@@ -223,7 +223,7 @@ function MusicTheory(): React.ReactElement {
             Since there are 12 options for the first pitch, there are 12 different major scales.
             Likewise, there are 12 different major keys,
               each with a unique combination of 7 of the 12 chromatic pitches.
-            Another way to say that, is at starting on a pitch other than C and playing the 
+            Another way to say that is that starting on a pitch other than C and playing the 
               major scale will include pitches with accidentals.
           </p>
           <p>
