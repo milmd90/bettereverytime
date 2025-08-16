@@ -18,20 +18,18 @@ export default function Scale(props: {
 
   const [offset, setOffset] = useState(0);
 
-  const rootScalePattern = `${root} ${quality} ${pattern}`;
-  const shapeLabel = `${shape} Shape`;
+  const rootQualityPattern = `${root} ${quality} ${pattern}`;
   const adjustedShapeName = getShapeName(shape, quality);
 
+  const qualityClasses = `${quality}`.toLowerCase();
+  const patternClasses = `${pattern}`.toLowerCase();
+  const qualityPatternClasses = `${qualityClasses} ${patternClasses}`;
+  const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-');
+
+  const shapeLabel = `${shape} Shape`;
   const scale = scales[shapeLabel];
   const frets = transposeScale(scale.frets, getTransposeValue(root, shape))
   const fingers = scale.fingers;
-
-  const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-')
-
-  const scaleClasses = `${quality}`.toLowerCase();
-  const patternClasses = `${pattern}`.toLowerCase();
-  const scalePatternClasses = `${scaleClasses} ${patternClasses}`;
-
 
   // Adjusts the fretboard position so the notes are visible in mobile
   useEffect(() => {
@@ -66,17 +64,17 @@ export default function Scale(props: {
   return (
     <div className='item left'>
       <h4>
-        {rootScalePattern}: {adjustedShapeName}
+        {rootQualityPattern}: {adjustedShapeName}
       </h4>
-      <div id={`${fretboardId}`} className={`${scalePatternClasses}`}>
-        <div style={{ left: offset }}>
+      <div id={`${fretboardId}`} className={`${qualityPatternClasses}`}>
+        <div className='scale-offset' style={{ left: offset }}>
           <Fretboard
             frets={frets}
             fingers={fingers}
             root={root}
           />
-          </div>
         </div>
+      </div>
     </div>
   )
 }

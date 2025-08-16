@@ -3,17 +3,6 @@
   flex-direction: column;
 }
 
-@media all and (max-width: 730px) {
-  .fretboard {
-    width: 300px;
-    overflow-x: hidden;
-  }
-
-  .fretboard>div {
-    position: relative;
-  }
-}
-
 .fretboard-content {
   display: flex;
   flex-direction: column;
