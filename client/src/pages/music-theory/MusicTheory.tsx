@@ -465,7 +465,7 @@ function MusicTheory(): React.ReactElement {
             One key aspect of diatonic chords is that follow the same pattern regardless of what key you choose.
             This 
           </p>
-          <img className='full' src='/images/music-theory/diatonic-agnostic.png' alt='diatonic agnostic of key' />
+          <img className='full' src='/images/music-theory/roman-numeral.png' alt='diatonic agnostic of key' />
         </div> */}
         {/* <div className='item left'>
           <h4 id='chord-progressions'>
