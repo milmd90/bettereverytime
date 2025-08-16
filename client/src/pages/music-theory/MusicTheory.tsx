@@ -85,7 +85,7 @@ function MusicTheory(): React.ReactElement {
             Both of these intervals are only half-steps.
             Laid out evenly:
           </p>
-          <img className='full' src='/images/music-theory/chromatic-scale.png' alt='chromatic scale' />
+          <img className='full' src='/images/music-theory/half-steps.png' alt='chromatic scale' />
           <p>
             The piano is a good way to visualize this pattern.
             All of the natural tones are played with white keys.
@@ -124,9 +124,7 @@ function MusicTheory(): React.ReactElement {
             In the chromatic scale, every interval is a half-step.
             Since every pitch in Western music is a half-step away, the chromatic scale includes every pitch.
           </p>
-          <p>
-            Chromatic Scale: C, C#, D, D#, E, F, F#, G, G#, A, A#, B, C
-          </p>
+          <img className='full' src='/images/music-theory/chromatic-scale.png' alt='chromatic scale' />
           <p>
             Since a scale is defined as a series of intervals, we can apply this pattern to any starting pitch.
             Since I started on a C we could refer to this scale as the C chromatic scale.
