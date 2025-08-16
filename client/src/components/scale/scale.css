@@ -1,0 +1,17 @@
+.scale,
+.arpeggio {
+  display: flex;
+  flex-direction: column;
+}
+
+@media all and (max-width: 730px) {
+  .scale,
+  .arpeggio {
+    flex-direction: row;
+    width: 300px;
+    overflow-x: hidden;
+  }
+  .scale-offset {
+    position: relative;
+  }
+}
