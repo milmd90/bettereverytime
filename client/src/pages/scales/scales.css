@@ -1,21 +1,3 @@
 select {
   font-size: x-large;
 }
-
-.scale,
-.arpeggio{
-  display: flex;
-  flex-direction: column;
-}
-
-@media all and (max-width: 730px) {
-  .scale,
-  .arpeggio {
-    width: 300px;
-    overflow-x: hidden;
-  }
-
-  .scale-offset {
-    position: relative;
-  }
-}

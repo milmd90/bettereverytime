@@ -1,7 +1,7 @@
 import './scales.css';
 import { ChangeEvent, useState } from 'react';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
-import Scale from './Scale';
+import Scale from '../../components/scale/Scale';
 
 export default function Scales() {
   const [root, setRoot] = useState('D');
