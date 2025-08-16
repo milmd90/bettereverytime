@@ -3,16 +3,6 @@
   flex-direction: column;
 }
 
-@media all and (max-width: 730px) {
-  .fretboard {
-    flex-direction: row;
-  }
-
-  .scale-offset {
-    position: relative;
-  }
-}
-
 .fretboard-content {
   display: flex;
   flex-direction: column;
