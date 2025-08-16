@@ -1,6 +1,12 @@
-#music-theory img.full {
+#music-theory img {
   width: 100%;
-  padding-bottom: 12px;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+#music-theory .row img {
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 /* mobile first */
