@@ -16,10 +16,10 @@ function range(min: number, max: number) {
 function FretboardString(props: {
   start: number,
   end: number,
-  string: TabString,
   frets: number[],
   fingers: number[]
-  root: string
+  root: string,
+  string: TabString,
 }) {
   const frets = range(props.start, props.end).map((i) => {
     const stringPitch = getStringPitch(props.string);
@@ -92,85 +92,46 @@ function Frets(props: {
 export default function Fretboard(props: {
   frets: IScale
   fingers?: IScale
+  root: string
 }) {
   const {
+    frets,
     fingers,
-    root,
-    scale,
-    pattern,
-    shape,
+    root
   } = props;
+  
   const startFret = 1;
   const endFret = 18;
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
-  const [offset, setOffset] = useState(0);
-
-  const adjustedShapeName = getShapeName(shape, scale);
-  const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-')
-
-  // Adjusts the fretboard position so the notes are visible in mobile
-  useEffect(() => {
-    // Find fretboard center
-    const frame = document.getElementById(fretboardId);
-    if (!frame) return;
-    const frameRect = frame.getBoundingClientRect();
-    const center = (frameRect.left + frameRect.right) / 2;
-
-    // Find center position of visible tones
-    const allTones = document.querySelectorAll(`#${fretboardId} .fretboard-strings .finger-value`);
-    let leftTonePos;
-    let rightTonePos;
-    Array
-      .from(allTones)
-      .filter(tone => tone.checkVisibility())
-      .forEach((elem) => {
-        const elemRect = elem.getBoundingClientRect();
-        const tonePos = elemRect.left + elemRect.width / 2;
-        if (!leftTonePos || leftTonePos > tonePos) leftTonePos = tonePos;
-        if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
-      });
-    const toneCenter = (leftTonePos + rightTonePos) / 2;
-    if (!toneCenter) return;
-
-    // This calculation is magic
-    // Document later
-    setOffset(offset + center - toneCenter);
-  }, [root, scale, pattern])
-
-  const scaleClasses = `${props.scale}`.toLowerCase();
-  const patternClasses = `${props.pattern}`.toLowerCase();
-  const scalePatternClasses = `${scaleClasses} ${patternClasses}`;
 
   return (
-    <div id={`${fretboardId}`} className={`fretboard ${scalePatternClasses}`}>
-      <div style={{ left: offset }}>
-        <div className="fretboard-content">
-          <Frets
-            start={startFret}
-            end={endFret}
-            fretMarkers={fretMarkers}
-            fretDoubleMarkers={[12]}
-          />
-          <div className="fretboard-strings">
-            {tabStrings.map((tabString) =>
-              <FretboardString
-                key={tabString}
-                start={startFret}
-                end={endFret}
-                string={tabString}
-                frets={props.frets[tabString]}
-                fingers={fingers ? fingers[tabString] : []}
-                root={props.root}
-              />
-            )}
-          </div>
-        </div>
-        <FretboardNumbers
+    <div className={`fretboard`}>
+      <div className="fretboard-content">
+        <Frets
           start={startFret}
           end={endFret}
-          frets={fretMarkers}
+          fretMarkers={fretMarkers}
+          fretDoubleMarkers={[12]}
         />
-      </div >
+        <div className="fretboard-strings">
+          {tabStrings.map((tabString) =>
+            <FretboardString
+              key={tabString}
+              start={startFret}
+              end={endFret}
+              root={root}
+              string={tabString}
+              frets={frets[tabString]}
+              fingers={fingers ? fingers[tabString] : []}
+            />
+          )}
+        </div>
+      </div>
+      <FretboardNumbers
+        start={startFret}
+        end={endFret}
+        frets={fretMarkers}
+      />
     </div >
   );
 }
