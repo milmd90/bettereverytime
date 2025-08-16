@@ -3,7 +3,7 @@
   flex-direction: column;
 }
 
-:root {
+.pattern {
   --fret-scale: 60;
 }
 
