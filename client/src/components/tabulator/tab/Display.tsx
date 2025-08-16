@@ -99,7 +99,7 @@ function Display(props: {
       diagram.style.top = e.pageY + -200 + 'px';
     });
   }
-    // @ts-ignore
+  // @ts-ignore
   document.addEventListener('mousemove', setDetailPosition);
 
   return (
