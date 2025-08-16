@@ -1,7 +1,6 @@
 import './chord-diagram.css';
 import { getFretsFromTab } from '../../helpers/chords';
 import { IChordTab } from '../../helpers/common';
-import { getTransposeValue, transposeScale } from '../../helpers/scales';
 import Fretboard from '../fretboard/Fretboard';
 
 
@@ -18,6 +17,8 @@ function ChordDiagram(props: {
       <Fretboard
         frets={frets}
         root={props.root}
+        startFret={1}
+        endFret={5}
       />
     </div>
   )

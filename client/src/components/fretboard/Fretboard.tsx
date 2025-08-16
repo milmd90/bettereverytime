@@ -1,8 +1,6 @@
 import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
 import { tabStrings, IScale, TabString, getStringPitch } from "../../helpers/common";
-import { useEffect, useState } from "react";
-import { getShapeName } from '../../helpers/scales';
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -92,16 +90,18 @@ function Frets(props: {
 export default function Fretboard(props: {
   frets: IScale
   fingers?: IScale
-  root: string
+  root: string,
+  startFret?: number,
+  endFret?: number
 }) {
   const {
     frets,
     fingers,
-    root
+    root,
+    startFret = 1,
+    endFret= 18
   } = props;
   
-  const startFret = 1;
-  const endFret = 18;
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
 
   return (
