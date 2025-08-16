@@ -4,27 +4,24 @@ import { scales } from './scaleArrays';
 
 export default function Scale(props: {
   root: string,
-  scale: string,
-  pattern: string,
   shape: string,
-  startFret: number,
-  endFret: number
+  quality: string,
+  pattern: string,
 }) {
   const {
     root,
-    scale,
-    pattern,
     shape,
-    startFret,
-    endFret
+    quality,
+    pattern
   } = props;
 
-  const rootScalePattern = `${root} ${scale} ${pattern}`;
+  const rootScalePattern = `${root} ${quality} ${pattern}`;
   const shapeLabel = `${shape} Shape`;
-  const adjustedShapeName = getShapeName(shape, scale);
+  const adjustedShapeName = getShapeName(shape, quality);
 
-  const frets = transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))
-  const fingers = scales[shapeLabel].fingers;
+  const scale = scales[shapeLabel];
+  const frets = transposeScale(scale.frets, getTransposeValue(root, scale))
+  const fingers = scale.fingers;
 
   return (
     <div className='item left'>
@@ -32,8 +29,6 @@ export default function Scale(props: {
         {rootScalePattern}: {adjustedShapeName}
       </h4>
       <Fretboard
-        start={startFret}
-        end={endFret}
         frets={frets}
         fingers={fingers}
         root={root}

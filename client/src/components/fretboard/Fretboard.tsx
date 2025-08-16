@@ -90,8 +90,6 @@ function Frets(props: {
 }
 
 export default function Fretboard(props: {
-  start: number,
-  end: number,
   frets: IScale
   fingers?: IScale
   root: string
@@ -106,6 +104,8 @@ export default function Fretboard(props: {
     pattern,
     shape,
   } = props;
+  const startFret = 1;
+  const endFret = 18;
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
   const [offset, setOffset] = useState(0);
 
@@ -139,7 +139,7 @@ export default function Fretboard(props: {
     // This calculation is magic
     // Document later
     setOffset(offset + center - toneCenter);
-  }, [props.root, props.scale, props.pattern, props.id])
+  }, [root, scale, pattern])
 
   const scaleClasses = `${props.scale}`.toLowerCase();
   const patternClasses = `${props.pattern}`.toLowerCase();
@@ -150,8 +150,8 @@ export default function Fretboard(props: {
       <div style={{ left: offset }}>
         <div className="fretboard-content">
           <Frets
-            start={props.start}
-            end={props.end}
+            start={startFret}
+            end={endFret}
             fretMarkers={fretMarkers}
             fretDoubleMarkers={[12]}
           />
@@ -159,8 +159,8 @@ export default function Fretboard(props: {
             {tabStrings.map((tabString) =>
               <FretboardString
                 key={tabString}
-                start={props.start}
-                end={props.end}
+                start={startFret}
+                end={endFret}
                 string={tabString}
                 frets={props.frets[tabString]}
                 fingers={fingers ? fingers[tabString] : []}
@@ -170,8 +170,8 @@ export default function Fretboard(props: {
           </div>
         </div>
         <FretboardNumbers
-          start={props.start}
-          end={props.end}
+          start={startFret}
+          end={endFret}
           frets={fretMarkers}
         />
       </div >

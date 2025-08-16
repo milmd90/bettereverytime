@@ -1,6 +1,5 @@
-import {
-  IChordTab
-} from '../../helpers/common';
+import { getFretsFromTab } from '../../helpers/chords';
+import { IChordTab } from '../../helpers/common';
 import { getTransposeValue, transposeScale } from '../../helpers/scales';
 import Fretboard from '../fretboard/Fretboard';
 
@@ -12,21 +11,18 @@ function ChordDiagram(props: {
   scale: string
   pattern: string
 }) {
-  const { tab, hide } = props;
 
-
+  // const frets = transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))
+  const frets = getFretsFromTab(props.tab);
 
   return (
-    <div className={`chord-diagram ${hide ? 'hide' : ''}`}>
-      {/* <Fretboard
-        start={startFret}
-        end={endFret}
-        frets={transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))}
-        fingers={scales[shapeLabel].fingers}
-        root={root}
-        scale={scale}
-        pattern={pattern}
-      /> */}
+    <div className={`chord-diagram ${props.hide ? 'hide' : ''}`}>
+      <Fretboard
+        frets={frets}
+        root={props.root}
+        scale={props.scale}
+        pattern={props.pattern}
+      />
     </div>
   )
 }

@@ -8,7 +8,7 @@ export type TabValue = number | null;
 
 export interface IStringData {
   "fret": TabValue,
-  "tone": TabValue
+  "tone"?: TabValue
 }
 
 export interface IChordData {
