@@ -1,0 +1,16 @@
+.chord-diagram {
+  display: flex;
+  background-color: white;
+  position: absolute;
+  z-index: 1;
+  padding: 20px;
+  transform: rotate(90deg) scale(.7);
+}
+
+.chord-diagram.hide {
+  display: none;
+}
+
+.chord-diagram .fret-value {
+  transform: rotate(-90deg);
+}

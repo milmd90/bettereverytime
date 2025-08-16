@@ -29,7 +29,7 @@ export default function Scale(props: {
 
   const shapeLabel = `${shape} Shape`;
   const scale = scales[shapeLabel];
-  const frets = transposeScale(scale.frets, getTransposeValue(root, shape))
+  const frets = transposeScale(scale.frets, getTransposeValue(root, quality))
   const fingers = scale.fingers;
 
   // Adjusts the fretboard position so the notes are visible in mobile
@@ -59,7 +59,7 @@ export default function Scale(props: {
     // This calculation is magic
     // Document later
     setOffset(offset + center - toneCenter);
-  }, [root, scale, pattern])
+  }, [root, quality, pattern])
   
 
   return (
