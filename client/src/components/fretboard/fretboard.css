@@ -1,6 +1,5 @@
 .fretboard {
   display: flex;
-  flex-direction: column;
 }
 
 .fretboard-content {
