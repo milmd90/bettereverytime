@@ -99,10 +99,12 @@ function Display(props: {
       detail.style.top = e.pageY + 20 + 'px';
     });
   }
-  document.addEventListener('mousemove', setDetailPosition);
 
   return (
-    <div className="display">
+    <div 
+      className="display"
+      onMouseMove={setDetailPosition}
+    >
       <div
         className="tab-row"
         onMouseOver={(e) => {
