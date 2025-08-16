@@ -123,8 +123,6 @@ function Display(props: {
         tab={renderTab}
         hide={!showDetail}
         root={root}
-        scale={quality}
-        pattern={shape}
       />
     </div>
   );

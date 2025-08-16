@@ -23,7 +23,7 @@ export default function Scale(props: {
   const adjustedShapeName = getShapeName(shape, quality);
 
   const scale = scales[shapeLabel];
-  const frets = transposeScale(scale.frets, getTransposeValue(root, scale))
+  const frets = transposeScale(scale.frets, getTransposeValue(root, shape))
   const fingers = scale.fingers;
 
   const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-')
