@@ -93,13 +93,14 @@ function Display(props: {
   props.onChange(renderTab);
 
   const setDetailPosition = (e: MouseEvent): void => {
-    const details = Array.from(document.getElementsByClassName('tab-detail') as HTMLCollectionOf<HTMLElement>)
-    details.forEach((detail) => {
-      detail.style.left = e.pageX + 20 + 'px';
-      detail.style.top = e.pageY + 20 + 'px';
+    const diagrams = Array.from(document.getElementsByClassName('chord-diagram') as HTMLCollectionOf<HTMLElement>)
+    diagrams.forEach((diagram) => {
+      diagram.style.left = e.pageX + -150 + 'px';
+      diagram.style.top = e.pageY + -250 + 'px';
     });
   }
-  // document.addEventListener('mousemove', setDetailPosition);
+    // @ts-ignore
+  document.addEventListener('mousemove', setDetailPosition);
 
   return (
     <div className="display">
