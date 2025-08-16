@@ -153,7 +153,7 @@ function MusicTheory(): React.ReactElement {
             We have also learned that 12 half steps is an octave.
             However, there are many other common intervals whose names will make more sense now that we've learned the major scale.
           </p>
-          <img  src='/images/music-theory/more-intervals.png' alt='more intervals' />
+          <img  src='/images/music-theory/intervals.png' alt='more intervals' />
           <p>
             Above is a diagram of every interval between half step and octave plotted against both the C chromatic and C major scales.
             Notice, how these interval names relate to the major scale?
