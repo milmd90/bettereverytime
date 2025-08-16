@@ -22,7 +22,9 @@ export default function Scale(props: {
   const rootScalePattern = `${root} ${scale} ${pattern}`;
   const shapeLabel = `${shape} Shape`;
   const adjustedShapeName = getShapeName(shape, scale);
-  const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-')
+
+  const frets = transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))
+  const fingers = scales[shapeLabel].fingers;
 
   return (
     <div className='item left'>
@@ -30,11 +32,10 @@ export default function Scale(props: {
         {rootScalePattern}: {adjustedShapeName}
       </h4>
       <Fretboard
-        id={fretboardId}
         start={startFret}
         end={endFret}
-        frets={transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))}
-        fingers={scales[shapeLabel].fingers}
+        frets={frets}
+        fingers={fingers}
         root={root}
         scale={scale}
         pattern={pattern}

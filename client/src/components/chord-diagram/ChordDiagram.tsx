@@ -8,6 +8,9 @@ import Fretboard from '../fretboard/Fretboard';
 function ChordDiagram(props: {
   tab: IChordTab;
   hide?: boolean
+  root: string
+  scale: string
+  pattern: string
 }) {
   const { tab, hide } = props;
 
@@ -15,8 +18,7 @@ function ChordDiagram(props: {
 
   return (
     <div className={`chord-diagram ${hide ? 'hide' : ''}`}>
-      <Fretboard
-        id={fretboardId}
+      {/* <Fretboard
         start={startFret}
         end={endFret}
         frets={transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))}
@@ -24,7 +26,7 @@ function ChordDiagram(props: {
         root={root}
         scale={scale}
         pattern={pattern}
-      />
+      /> */}
     </div>
   )
 }

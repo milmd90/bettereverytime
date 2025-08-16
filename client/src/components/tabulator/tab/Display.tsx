@@ -122,6 +122,9 @@ function Display(props: {
       <ChordDiagram
         tab={renderTab}
         hide={!showDetail}
+        root={root}
+        scale={quality}
+        pattern={shape}
       />
     </div>
   );

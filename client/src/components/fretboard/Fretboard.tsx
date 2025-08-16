@@ -2,6 +2,7 @@ import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
 import { tabStrings, IScale, TabString, getStringPitch } from "../../helpers/common";
 import { useEffect, useState } from "react";
+import { getShapeName } from '../../helpers/scales';
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -89,7 +90,6 @@ function Frets(props: {
 }
 
 export default function Fretboard(props: {
-  id: string,
   start: number,
   end: number,
   frets: IScale
@@ -97,23 +97,31 @@ export default function Fretboard(props: {
   root: string
   scale: string
   pattern: string
+  shape?: string
 }) {
   const {
-    fingers
+    fingers,
+    root,
+    scale,
+    pattern,
+    shape,
   } = props;
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
   const [offset, setOffset] = useState(0);
 
+  const adjustedShapeName = getShapeName(shape, scale);
+  const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-')
+
   // Adjusts the fretboard position so the notes are visible in mobile
   useEffect(() => {
     // Find fretboard center
-    const frame = document.getElementById(props.id);
+    const frame = document.getElementById(fretboardId);
     if (!frame) return;
     const frameRect = frame.getBoundingClientRect();
     const center = (frameRect.left + frameRect.right) / 2;
 
     // Find center position of visible tones
-    const allTones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
+    const allTones = document.querySelectorAll(`#${fretboardId} .fretboard-strings .finger-value`);
     let leftTonePos;
     let rightTonePos;
     Array
@@ -138,7 +146,7 @@ export default function Fretboard(props: {
   const scalePatternClasses = `${scaleClasses} ${patternClasses}`;
 
   return (
-    <div id={`${props.id}`} className={`fretboard ${scalePatternClasses}`}>
+    <div id={`${fretboardId}`} className={`fretboard ${scalePatternClasses}`}>
       <div style={{ left: offset }}>
         <div className="fretboard-content">
           <Frets
