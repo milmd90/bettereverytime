@@ -17,6 +17,7 @@ import {
 import {
   convertPitchToTone
 } from '../../../helpers/pitchTones';
+import { IChordParams } from './Chord';
 import ChordDiagram from '../../chord-diagram/ChordDiagram';
 
 
