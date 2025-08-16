@@ -92,10 +92,6 @@ function Frets(props: {
 export default function Fretboard(props: {
   frets: IScale
   fingers?: IScale
-  root: string
-  scale: string
-  pattern: string
-  shape?: string
 }) {
   const {
     fingers,

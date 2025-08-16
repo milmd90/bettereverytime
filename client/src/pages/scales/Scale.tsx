@@ -4,19 +4,20 @@ import { scales } from './scaleArrays';
 
 export default function Scale(props: {
   root: string,
-  shape: string,
   quality: string,
   pattern: string,
+  shape: string,
 }) {
   const {
     root,
-    shape,
     quality,
-    pattern
+    pattern,
+    shape,
   } = props;
 
   const rootScalePattern = `${root} ${quality} ${pattern}`;
   const shapeLabel = `${shape} Shape`;
+  console.log('shapeLabel', shapeLabel);
   const adjustedShapeName = getShapeName(shape, quality);
 
   const scale = scales[shapeLabel];
