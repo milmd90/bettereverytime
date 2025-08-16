@@ -99,11 +99,12 @@ function Display(props: {
       diagram.style.top = e.pageY + -200 + 'px';
     });
   }
-  // @ts-ignore
-  document.addEventListener('mousemove', setDetailPosition);
 
   return (
-    <div className="display">
+    <div 
+      className="display"
+      onMouseMove={setDetailPosition}
+    >
       <div
         className="tab-row"
         onMouseOver={(e) => {
