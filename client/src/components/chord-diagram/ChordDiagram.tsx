@@ -1,3 +1,4 @@
+import './chord-diagram.css';
 import { getFretsFromTab } from '../../helpers/chords';
 import { IChordTab } from '../../helpers/common';
 import { getTransposeValue, transposeScale } from '../../helpers/scales';
@@ -10,7 +11,6 @@ function ChordDiagram(props: {
   root: string
 }) {
 
-  // const frets = transposeScale(scales[shapeLabel].frets, getTransposeValue(root, scale))
   const frets = getFretsFromTab(props.tab);
 
   return (
