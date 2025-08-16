@@ -17,8 +17,7 @@ import {
 import {
   convertPitchToTone
 } from '../../../helpers/pitchTones';
-import { IChordParams } from './Chord';
-import TabDetail from './TabDetail';
+import ChordDiagram from '../../chord-diagram/ChordDiagram';
 
 
 function Cell(props: {
@@ -119,7 +118,7 @@ function Display(props: {
           />
         )}
       </div>
-      <TabDetail
+      <ChordDiagram
         tab={renderTab}
         hide={!showDetail}
       />
