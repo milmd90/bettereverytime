@@ -1,18 +1,25 @@
 .chord-diagram {
   display: flex;
+  flex-direction: column;
   background-color: white;
   position: absolute;
   z-index: 1;
-  padding: 20px 20px 0 20px ;
-  transform: rotate(90deg) scale(.7);
+  padding: 16px 0 0 0;
 }
 
 .chord-diagram.hide {
   display: none;
 }
 
-.chord-diagram {
-  --fret-scale: 40;
+.chord-diagram-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0px;
+}
+
+.chord-diagram .fretboard {
+  transform: rotate(90deg) scale(.7);
 }
 
 .chord-diagram .fret-0,

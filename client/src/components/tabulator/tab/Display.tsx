@@ -96,7 +96,7 @@ function Display(props: {
     const diagrams = Array.from(document.getElementsByClassName('chord-diagram') as HTMLCollectionOf<HTMLElement>)
     diagrams.forEach((diagram) => {
       diagram.style.left = e.pageX + -115 + 'px';
-      diagram.style.top = e.pageY + 0 + 'px';
+      diagram.style.top = e.pageY + 20 + 'px';
     });
   }
 
@@ -125,6 +125,7 @@ function Display(props: {
         tab={renderTab}
         hide={!showDetail}
         root={root}
+        quality={quality}
       />
     </div>
   );

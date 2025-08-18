@@ -7,7 +7,8 @@ import Fretboard from '../fretboard/Fretboard';
 function ChordDiagram(props: {
   tab: IChordTab;
   hide?: boolean;
-  root: string
+  root?: string,
+  quality?: string,
 }) {
 
   const frets = getFretsFromTab(props.tab);
@@ -15,12 +16,17 @@ function ChordDiagram(props: {
 
   return (
     <div className={`chord-diagram ${props.hide ? 'hide' : ''}`}>
-      <Fretboard
-        frets={frets}
-        root={props.root}
-        startFret={min}
-        endFret={max}
-      />
+      <div className="chord-diagram-content">
+        <h3 className="chord-diagram-header">
+          {props.root} {props.quality}
+        </h3>
+        <Fretboard
+          frets={frets}
+          root={props.root}
+          startFret={min}
+          endFret={max}
+        />
+      </div>
     </div>
   )
 }

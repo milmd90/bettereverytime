@@ -25,12 +25,14 @@
   border-style: solid;
   border-color: black;
   border-width: 3px 0px 3px 3px;
+  padding: 3px 0;
 }
 
 .frets {
   display: flex;
   position: absolute;
   height: 100%;
+  top: -.4px;
 }
 
 .fret {
