@@ -1,6 +1,6 @@
 import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
-import { tabStrings, IScale, TabString, getStringPitch } from "../../helpers/common";
+import { tabStrings, IScale, TabString, getStringPitch, IFingers } from "../../helpers/common";
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -15,7 +15,7 @@ function FretboardString(props: {
   start: number,
   end: number,
   frets: number[],
-  fingers: number[]
+  fingers: number[],
   root: string,
   string: TabString,
 }) {
@@ -113,7 +113,7 @@ export function OpenFrets(props: {
 
 export default function Fretboard(props: {
   frets: IScale
-  fingers?: IScale
+  fingers?: IFingers
   root: string,
   startFret?: number,
   endFret?: number

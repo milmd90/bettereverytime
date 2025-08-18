@@ -40,12 +40,12 @@ export interface IChord {
   "sixth": TabValue,
 }
 export interface IFingers {
-  "first": TabValue,
-  "second": TabValue,
-  "third": TabValue,
-  "fourth": TabValue,
-  "fifth": TabValue,
-  "sixth": TabValue
+  "first": number[],
+  "second": number[],
+  "third": number[],
+  "fourth": number[],
+  "fifth": number[],
+  "sixth": number[]
 }
 export type TabString = keyof IChordTab;
 export const tabStrings: TabString[] = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];

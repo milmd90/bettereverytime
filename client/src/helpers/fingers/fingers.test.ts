@@ -1,9 +1,14 @@
-import { getChordFinger, getEmptyFingers } from "./fingers";
+import { getChordFingers, getScaleFingers, getEmptyFingers } from "./fingers";
 
 
-describe('return empty', () => {
+describe('Chord', () => {
   test('return empty fingers for no chord', () => {
-    expect(getChordFinger(null)).toEqual(getEmptyFingers());
+    expect(getChordFingers(null)).toEqual(getEmptyFingers());
   });
 });
 
+describe('Scale', () => {
+  test('return empty fingers for no scale', () => {
+    expect(getScaleFingers(null)).toEqual(getEmptyFingers());
+  });
+});

@@ -1,10 +1,10 @@
-import { IScale } from "../../helpers/common";
+import { IFingers, IScale } from "../../helpers/common";
 import Fretboard from './Fretboard';
 
 
 export default function LabelledFretboard(props: {
   frets: IScale
-  fingers?: IScale
+  fingers?: IFingers
   root: string,
   quality: string,
   startFret?: number,
