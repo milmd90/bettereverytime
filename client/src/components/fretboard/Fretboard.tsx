@@ -1,7 +1,6 @@
 import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
 import { tabStrings, IScale, TabString, getStringPitch } from "../../helpers/common";
-import { useEffect, useState } from "react";
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -15,10 +14,10 @@ function range(min: number, max: number) {
 function FretboardString(props: {
   start: number,
   end: number,
-  string: TabString,
   frets: number[],
   fingers: number[]
-  root: string
+  root: string,
+  string: TabString,
 }) {
   const frets = range(props.start, props.end).map((i) => {
     const stringPitch = getStringPitch(props.string);
@@ -88,62 +87,60 @@ function Frets(props: {
   );
 }
 
-export default function Fretboard(props: {
-  id: string,
-  start: number,
-  end: number,
-  frets: IScale
-  fingers?: IScale
-  root: string
-  scale: string
-  pattern: string
+export function OpenFrets(props: {
+  scale: IScale
+  root: string,
+  showFingers?: boolean
 }) {
-  const {
-    fingers
-  } = props;
-  const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
-  const [offset, setOffset] = useState(0);
-
-  // Adjusts the fretboard position so the notes are visible in mobile
-  useEffect(() => {
-    // Find fretboard center
-    const frame = document.getElementById(props.id);
-    if (!frame) return;
-    const frameRect = frame.getBoundingClientRect();
-    const center = (frameRect.left + frameRect.right) / 2;
-
-    // Find center position of visible tones
-    const allTones = document.querySelectorAll(`#${props.id} .fretboard-strings .finger-value`);
-    let leftTonePos;
-    let rightTonePos;
-    Array
-      .from(allTones)
-      .filter(tone => tone.checkVisibility())
-      .forEach((elem) => {
-        const elemRect = elem.getBoundingClientRect();
-        const tonePos = elemRect.left + elemRect.width / 2;
-        if (!leftTonePos || leftTonePos > tonePos) leftTonePos = tonePos;
-        if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
-      });
-    const toneCenter = (leftTonePos + rightTonePos) / 2;
-    if (!toneCenter) return;
-
-    // This calculation is magic
-    // Document later
-    setOffset(offset + center - toneCenter);
-  }, [props.root, props.scale, props.pattern, props.id])
-
-  const scaleClasses = `${props.scale}`.toLowerCase();
-  const patternClasses = `${props.pattern}`.toLowerCase();
-  const scalePatternClasses = `${scaleClasses} ${patternClasses}`;
 
   return (
-    <div id={`${props.id}`} className={`fretboard ${scalePatternClasses}`}>
-      <div style={{ left: offset }}>
-        <div className="fretboard-content">
+    <div className="open-frets">
+      {tabStrings.map((tabString) => {
+        const frets = props.scale[tabString];
+        const hasOpenString = frets.includes(0);
+        const stringPitch = getStringPitch(tabString);
+        const tone = getTone(props.root, 0, stringPitch);
+
+        return <span key={tabString} className={`fret-box fret-0`}>
+          {hasOpenString && <div className={`finger-value tone-${tone}`}>
+            {props.showFingers ? '0' : ''}
+          </div>}
+        </span>
+      })}
+    </div>
+  );
+}
+
+export default function Fretboard(props: {
+  frets: IScale
+  fingers?: IScale
+  root: string,
+  startFret?: number,
+  endFret?: number
+}) {
+  const {
+    frets,
+    fingers,
+    root,
+    startFret = 0,
+    endFret= 17
+  } = props;
+  
+  const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
+  const startFretAdjusted = startFret < 1 ? 1 : startFret;
+
+  return (
+    <div className={`fretboard`}>
+      <div className="fretboard-content">
+        {startFret < 1 && <OpenFrets
+          scale={frets}
+          root={root}
+          showFingers={!!fingers}
+        />}
+        <div className="neck">
           <Frets
-            start={props.start}
-            end={props.end}
+            start={startFretAdjusted}
+            end={endFret}
             fretMarkers={fretMarkers}
             fretDoubleMarkers={[12]}
           />
@@ -151,22 +148,22 @@ export default function Fretboard(props: {
             {tabStrings.map((tabString) =>
               <FretboardString
                 key={tabString}
-                start={props.start}
-                end={props.end}
+                start={startFretAdjusted}
+                end={endFret}
+                root={root}
                 string={tabString}
-                frets={props.frets[tabString]}
+                frets={frets[tabString]}
                 fingers={fingers ? fingers[tabString] : []}
-                root={props.root}
               />
             )}
           </div>
         </div>
-        <FretboardNumbers
-          start={props.start}
-          end={props.end}
-          frets={fretMarkers}
-        />
-      </div >
+      </div>
+      <FretboardNumbers
+        start={startFret}
+        end={endFret}
+        frets={fretMarkers}
+      />
     </div >
   );
 }

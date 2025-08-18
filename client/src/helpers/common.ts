@@ -8,7 +8,7 @@ export type TabValue = number | null;
 
 export interface IStringData {
   "fret": TabValue,
-  "tone": TabValue
+  "tone"?: TabValue
 }
 
 export interface IChordData {
@@ -72,6 +72,19 @@ export function getMaxFretValue(tab: IChordTab): number {
   return getMinOrMaxFretValue(tab, (a: number, b: number) => {
     return a > b
   })
+}
+
+export function getChordDiagramFretRange(tab: IChordTab): {min: number, max: number} {
+  const diagramFretRange = 4;
+  const min = getMinFretValue(tab);
+  const max = getMaxFretValue(tab);
+
+  //
+  if (max - min > diagramFretRange) {
+    return {min: max - diagramFretRange, max};
+  } else {
+    return {min, max: min + diagramFretRange};
+  }
 }
 
 export function getFretSort(tab: IChordTab): number {

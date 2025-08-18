@@ -1,15 +1,13 @@
 import './scales.css';
 import { ChangeEvent, useState } from 'react';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
-import Scale from './Scale';
+import Scale from '../../components/scale/Scale';
 
 export default function Scales() {
   const [root, setRoot] = useState('D');
   const [dropdownValue, setDropdownValue] = useState('major');
-  const [scale, setScale] = useState('Major');
+  const [quality, setQuality] = useState('Major');
   const [pattern, setPattern] = useState('Scale');
-  const startFret = 1;
-  const endFret = 18;
 
   const CAGED = ['C', 'A', 'A/G', 'G', 'E', 'D'];
 
@@ -21,7 +19,7 @@ export default function Scales() {
     const patternValue = v.target.value;
     setDropdownValue(patternValue);
 
-    setScale(patternValue.includes('major') ? 'Major' : 'Minor');
+    setQuality(patternValue.includes('major') ? 'Major' : 'Minor');
 
     let pattern = '';
     if (patternValue.includes('penta')) {
@@ -93,11 +91,9 @@ export default function Scales() {
             <div key={shape} className='item center'>
               <Scale
                 root={root} 
-                scale={scale} 
+                quality={quality} 
                 pattern={pattern} 
                 shape={shape} 
-                startFret={startFret} 
-                endFret={endFret}
               />
             </div>
           )

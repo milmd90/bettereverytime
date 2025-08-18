@@ -1,0 +1,64 @@
+.chord-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  z-index: 1;
+}
+
+.chord-diagram.hide {
+  display: none;
+}
+
+.labelled-fretboard {
+  display: flex;
+  flex-direction: row;
+  transform: rotate(90deg) scale(.7);
+  background-color: white;
+}
+
+.fretboard-label {
+  writing-mode: sideways-lr;
+  margin: 0 4px 0 8px;
+  font-size: 20px;
+}
+
+.chord-diagram .fretboard {
+  padding: 12px 12px 0 0;
+}
+
+.chord-diagram .fret-0,
+.chord-diagram .fret-1,
+.chord-diagram .fret-2,
+.chord-diagram .fret-3,
+.chord-diagram .fret-4,
+.chord-diagram .fret-5,
+.chord-diagram .fret-6,
+.chord-diagram .fret-7,
+.chord-diagram .fret-8,
+.chord-diagram .fret-9,
+.chord-diagram .fret-10,
+.chord-diagram .fret-11,
+.chord-diagram .fret-12,
+.chord-diagram .fret-13,
+.chord-diagram .fret-14,
+.chord-diagram .fret-15,
+.chord-diagram .fret-16,
+.chord-diagram .fret-17,
+.chord-diagram .fret-18,
+.chord-diagram .fret-19,
+.chord-diagram .fret-20,
+.chord-diagram .fret-21,
+.chord-diagram .fret-22 {
+  width: 40px;
+}
+
+
+/* .chord-diagram .fret-0 {
+  width: 28px;
+} */
+
+.chord-diagram .fret-value,
+.chord-diagram .finger-value {
+  transform: rotate(-90deg);
+}

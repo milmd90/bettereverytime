@@ -3,7 +3,7 @@ import { pitchDifference } from '../helpers/pitchTones';
 
 export function transposeScale(scale: IScale, offset: number): IScale {
   const minFret = getMinScaleFretValue(scale);
-  if (minFret + offset > 12) offset -= 12;
+  if (minFret + offset >= 12) offset -= 12;
   const newScale: IScale = {
     'first': [],
     'second': [],
@@ -28,9 +28,9 @@ export function getMinScaleFretValue(scale: IScale): number {
   return Math.min(...fretValues);
 }
 
-export function getTransposeValue(key: string, scale: string): number {
+export function getTransposeValue(key: string, quality: string): number {
   const value = pitchDifference('D', key);
-  return scale.includes('Minor') ? value + 3 : value;
+  return quality.includes('Minor') ? value + 3 : value;
 }
 
 export function getShapeName(shape: string, scale: string): string {
