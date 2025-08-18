@@ -41,7 +41,7 @@ export default function Scale(props: {
     const center = (frameRect.left + frameRect.right) / 2;
 
     // Find center position of visible tones
-    const allTones = document.querySelectorAll(`#${fretboardId} .fretboard-strings .finger-value`);
+    const allTones = document.querySelectorAll(`#${fretboardId} .finger-value`);
     let leftTonePos;
     let rightTonePos;
     Array

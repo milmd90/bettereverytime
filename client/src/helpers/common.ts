@@ -74,6 +74,20 @@ export function getMaxFretValue(tab: IChordTab): number {
   })
 }
 
+export function getChordDiagramFretRange(tab: IChordTab): {min: number, max: number} {
+  let min = getMinFretValue(tab);
+  let max = getMaxFretValue(tab);
+
+  const detailFretRange = 4;
+  if (max <= detailFretRange) {
+    min = 0;
+    max = detailFretRange;
+  } else if (max - min <= detailFretRange) {
+    max = min + detailFretRange;
+  }
+  return {min, max};
+}
+
 export function getFretSort(tab: IChordTab): number {
   const frets: number[] = [];
   tabStrings.forEach((tabString) => {

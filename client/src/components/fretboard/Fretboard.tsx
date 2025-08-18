@@ -87,6 +87,29 @@ function Frets(props: {
   );
 }
 
+export function OpenFrets(props: {
+  scale: IScale
+  root: string,
+}) {
+
+  return (
+    <div className="open-frets">
+      {tabStrings.map((tabString) => {
+        const frets = props.scale[tabString];
+        const hasOpenString = frets.includes(0);
+        const stringPitch = getStringPitch(tabString);
+        const tone = getTone(props.root, 0, stringPitch);
+
+        return <span key={tabString} className={`fret-box fret-0`}>
+          {hasOpenString && <div className={`finger-value tone-${tone}`}>
+            0
+          </div>}
+        </span>
+      })}
+    </div>
+  );
+}
+
 export default function Fretboard(props: {
   frets: IScale
   fingers?: IScale
@@ -98,33 +121,40 @@ export default function Fretboard(props: {
     frets,
     fingers,
     root,
-    startFret = 1,
-    endFret= 18
+    startFret = 0,
+    endFret= 17
   } = props;
   
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
+  const startFretAdjusted = startFret < 1 ? 1 : startFret;
 
   return (
     <div className={`fretboard`}>
       <div className="fretboard-content">
-        <Frets
-          start={startFret}
-          end={endFret}
-          fretMarkers={fretMarkers}
-          fretDoubleMarkers={[12]}
+        <OpenFrets
+          scale={frets}
+          root={root}
         />
-        <div className="fretboard-strings">
-          {tabStrings.map((tabString) =>
-            <FretboardString
-              key={tabString}
-              start={startFret}
-              end={endFret}
-              root={root}
-              string={tabString}
-              frets={frets[tabString]}
-              fingers={fingers ? fingers[tabString] : []}
-            />
-          )}
+        <div className="neck">
+          <Frets
+            start={startFretAdjusted}
+            end={endFret}
+            fretMarkers={fretMarkers}
+            fretDoubleMarkers={[12]}
+          />
+          <div className="fretboard-strings">
+            {tabStrings.map((tabString) =>
+              <FretboardString
+                key={tabString}
+                start={startFretAdjusted}
+                end={endFret}
+                root={root}
+                string={tabString}
+                frets={frets[tabString]}
+                fingers={fingers ? fingers[tabString] : []}
+              />
+            )}
+          </div>
         </div>
       </div>
       <FretboardNumbers

@@ -2,9 +2,8 @@ import {
   IChordTab,
   tabStrings,
   TabString,
-  getMinFretValue,
-  getMaxFretValue,
-  getStringName
+  getStringName,
+  getChordDiagramFretRange
 } from '../../../helpers/common';
 
 function TabDetailRow(props: {
@@ -77,17 +76,7 @@ function TabDetail(props: {
   hide?: boolean
 }) {
   const { tab, hide } = props;
-
-  let min = getMinFretValue(tab);
-  let max = getMaxFretValue(tab);
-
-  const detailFretRange = 4;
-  if (max <= detailFretRange) {
-    min = 0;
-    max = detailFretRange;
-  } else if (max - min <= detailFretRange) {
-    max = min + detailFretRange;
-  }
+  const { min, max } = getChordDiagramFretRange(tab);
 
   return (
     <div className={`tab-detail ${hide ? 'hide' : ''}`}>

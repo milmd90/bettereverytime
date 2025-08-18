@@ -3,7 +3,7 @@ import { pitchDifference } from '../helpers/pitchTones';
 
 export function transposeScale(scale: IScale, offset: number): IScale {
   const minFret = getMinScaleFretValue(scale);
-  if (minFret + offset > 12) offset -= 12;
+  if (minFret + offset >= 12) offset -= 12;
   const newScale: IScale = {
     'first': [],
     'second': [],
