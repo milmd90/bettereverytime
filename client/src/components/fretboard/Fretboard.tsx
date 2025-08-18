@@ -90,6 +90,7 @@ function Frets(props: {
 export function OpenFrets(props: {
   scale: IScale
   root: string,
+  showFingers?: boolean
 }) {
 
   return (
@@ -102,7 +103,7 @@ export function OpenFrets(props: {
 
         return <span key={tabString} className={`fret-box fret-0`}>
           {hasOpenString && <div className={`finger-value tone-${tone}`}>
-            0
+            {props.showFingers ? '0' : ''}
           </div>}
         </span>
       })}
@@ -134,6 +135,7 @@ export default function Fretboard(props: {
         {startFret < 1 && <OpenFrets
           scale={frets}
           root={root}
+          showFingers={!!fingers}
         />}
         <div className="neck">
           <Frets

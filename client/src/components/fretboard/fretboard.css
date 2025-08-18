@@ -12,9 +12,10 @@
 .open-frets {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   margin: 8px 0;
 }
-.open-frets .fret-box{
+.open-frets .fret-box {
   display: flex;
   margin-bottom: 1px;
 }
