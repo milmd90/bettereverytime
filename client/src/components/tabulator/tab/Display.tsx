@@ -96,7 +96,7 @@ function Display(props: {
     const diagrams = Array.from(document.getElementsByClassName('chord-diagram') as HTMLCollectionOf<HTMLElement>)
     diagrams.forEach((diagram) => {
       diagram.style.left = e.pageX + -115 + 'px';
-      diagram.style.top = e.pageY + -200 + 'px';
+      diagram.style.top = e.pageY + 0 + 'px';
     });
   }
 
