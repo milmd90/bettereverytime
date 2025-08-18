@@ -44,3 +44,7 @@
 .chord-diagram .fret-value {
   transform: rotate(-90deg);
 }
+
+.chord-diagram .finger-value {
+  transform: rotate(-90deg);
+}
