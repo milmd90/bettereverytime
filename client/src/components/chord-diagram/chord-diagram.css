@@ -7,7 +7,7 @@
 }
 
 .chord-diagram.hide {
-  /* display: none; */
+  display: none;
 }
 
 .labelled-fretboard {
@@ -53,9 +53,10 @@
   width: 40px;
 }
 
-.chord-diagram .fret-0 {
+
+/* .chord-diagram .fret-0 {
   width: 28px;
-}
+} */
 
 .chord-diagram .fret-value,
 .chord-diagram .finger-value {
