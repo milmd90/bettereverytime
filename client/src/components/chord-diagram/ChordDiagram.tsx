@@ -1,7 +1,7 @@
 import './chord-diagram.css';
 import { getFretsFromTab } from '../../helpers/chords';
 import { getChordDiagramFretRange, IChordTab } from '../../helpers/common';
-import Fretboard from '../fretboard/Fretboard';
+import LabelledFretboard from '../fretboard/LabelledFretboard';
 
 
 function ChordDiagram(props: {
@@ -16,14 +16,13 @@ function ChordDiagram(props: {
 
   return (
     <div className={`chord-diagram ${props.hide ? 'hide' : ''}`}>
-      {/* <div className="chord-diagram-content"> */}
-        <Fretboard
-          frets={frets}
-          root={props.root}
-          startFret={min}
-          endFret={max}
-        />
-      {/* </div> */}
+      <LabelledFretboard
+        frets={frets}
+        root={props.root}
+        quality={props.quality}
+        startFret={min}
+        endFret={max}
+      />
     </div>
   )
 }
