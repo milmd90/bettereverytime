@@ -16,17 +16,14 @@ function ChordDiagram(props: {
 
   return (
     <div className={`chord-diagram ${props.hide ? 'hide' : ''}`}>
-      <div className="chord-diagram-content">
-        <h3 className="chord-diagram-header">
-          {props.root} {props.quality}
-        </h3>
+      {/* <div className="chord-diagram-content"> */}
         <Fretboard
           frets={frets}
           root={props.root}
           startFret={min}
           endFret={max}
         />
-      </div>
+      {/* </div> */}
     </div>
   )
 }

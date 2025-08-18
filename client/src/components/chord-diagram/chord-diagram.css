@@ -4,21 +4,21 @@
   align-items: center;
   position: absolute;
   z-index: 1;
+  /* padding: 8px 8px 0 0; */
 }
 
 .chord-diagram.hide {
   display: none;
 }
 
-.chord-diagram-content {
+/* .chord-diagram-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: white;
   width: 160px;
   margin: 0px;
-  padding: 8px 8px 0 0;
-}
+} */
 
 .chord-diagram-header {
   display: flex;
@@ -29,6 +29,7 @@
 
 .chord-diagram .fretboard {
   transform: rotate(90deg) scale(.7);
+  background-color: white;
   /* writing-mode: vertical-rl; */
 }
 
