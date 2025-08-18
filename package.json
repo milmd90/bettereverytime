@@ -9,6 +9,7 @@
     "install": "cd server && npm i && cd ../client && npm i",
     "build": "concurrently \"cd server && npm run build\" \"cd client && npm run build\"",
     "seed": "cd server && npm run seed",
+    "test": "concurrently \"cd server && npm run test\" \"cd client && npm run test\"",
     "render-build": "npm install && npm run build"
   },
   "keywords": [],
