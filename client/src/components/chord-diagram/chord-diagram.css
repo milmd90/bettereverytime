@@ -1,14 +1,23 @@
 .chord-diagram {
   display: flex;
   flex-direction: column;
-  background-color: white;
+  align-items: center;
   position: absolute;
   z-index: 1;
-  padding: 16px 0 0 0;
 }
 
 .chord-diagram.hide {
   display: none;
+}
+
+.chord-diagram-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+  width: 160px;
+  margin: 0px;
+  padding: 8px 8px 0 0;
 }
 
 .chord-diagram-header {
@@ -20,6 +29,7 @@
 
 .chord-diagram .fretboard {
   transform: rotate(90deg) scale(.7);
+  /* writing-mode: vertical-rl; */
 }
 
 .chord-diagram .fret-0,
