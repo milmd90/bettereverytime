@@ -11,8 +11,7 @@ export function getFretsFromTab (tab: IChordTab): IScale {
   };
   
   tabStrings.map((tabString) => {
-    const stringFret = tab[tabString].fret;
-    frets[tabString] = stringFret ? [stringFret] : [];
+    frets[tabString] = [tab[tabString].fret];
   });
   
   return frets; 

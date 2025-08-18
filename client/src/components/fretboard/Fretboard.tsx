@@ -131,10 +131,10 @@ export default function Fretboard(props: {
   return (
     <div className={`fretboard`}>
       <div className="fretboard-content">
-        <OpenFrets
+        {startFret < 1 && <OpenFrets
           scale={frets}
           root={root}
-        />
+        />}
         <div className="neck">
           <Frets
             start={startFretAdjusted}
