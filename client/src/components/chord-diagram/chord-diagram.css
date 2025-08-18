@@ -19,7 +19,7 @@
 
 .fretboard-label {
   writing-mode: sideways-lr;
-  margin: 0 0 0 8px;
+  margin: 0 4px 0 8px;
   font-size: 20px;
 }
 
@@ -51,6 +51,10 @@
 .chord-diagram .fret-21,
 .chord-diagram .fret-22 {
   width: 40px;
+}
+
+.chord-diagram .fret-0 {
+  width: 28px;
 }
 
 .chord-diagram .fret-value,
