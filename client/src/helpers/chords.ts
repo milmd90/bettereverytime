@@ -1,6 +1,6 @@
-import { IChord, IScale, strings } from "./common";
+import { IChord, ITab, IScale, strings } from "./common";
 
-export function getScaleFromChord (tab: IChord): IScale {
+export function getScaleFromChord (tab: ITab): IScale {
   const scale: IScale = {
     first: [],
     second: [],
@@ -11,7 +11,7 @@ export function getScaleFromChord (tab: IChord): IScale {
   };
   
   strings.map((string) => {
-    scale[string] = [tab[string]];
+    scale[string] = [tab[string].fret];
   });
   
   return scale; 

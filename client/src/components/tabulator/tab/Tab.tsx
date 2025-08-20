@@ -1,6 +1,6 @@
 import './tab.css';
 import { useState } from 'react';
-import { IChord, strings, getStringName } from '../../../helpers/common';
+import { ITab, strings, getStringName } from '../../../helpers/common';
 import Chord from './Chord';
 import { Tooltip } from 'react-tooltip';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -133,7 +133,7 @@ function TabView(props: {
   numColumns: number,
   isEditing: boolean,
   handleEditClick: () => void,
-  onChange: (columnNum: number) => (data: IChord) => void
+  onChange: (columnNum: number) => (data: ITab) => void
   handleClick: (modalName) => void
 }) {
   function renderChords(numColumns: number) {
@@ -170,7 +170,7 @@ export default function Tab(props: {
   showColors: boolean,
   numRows: number,
   numColumns: number,
-  onChange: (rowNum: number) => (columnNum: number) => (data: IChord) => void,
+  onChange: (rowNum: number) => (columnNum: number) => (data: ITab) => void,
   handleClick: (modalName) => void
 }) {
   const [editingRow, setEditingRow] = useState<number | undefined>(0);

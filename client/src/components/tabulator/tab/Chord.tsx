@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Display from './Display';
 import Input from './Input';
-import { IChord } from '../../../helpers/common';
+import { IChord, ITab } from '../../../helpers/common';
 
 export interface IChordParams {
   root: string,
@@ -15,7 +15,7 @@ export interface IChordParams {
 function Chord(props: {
   showColors: boolean,
   isEditing: boolean,
-  onChange: (data: IChord) => void
+  onChange: (data: ITab) => void
 }) {
   const [data, setData] = useState<IChordParams>({
     root: '',

@@ -1,5 +1,5 @@
 import {
-  IChord,
+  ITab,
   strings,
   ChordString,
   getStringName,
@@ -8,12 +8,12 @@ import {
 
 function TabDetailRow(props: {
   string: ChordString
-  tab: IChord
+  tab: ITab
   min: number
   max: number
 }) {
   const { string, tab, min, max } = props;
-  const fretValue = tab[string];
+  const fretValue = tab[string].fret;
   const stringTone = getStringName(string);
 
   const cells = [];

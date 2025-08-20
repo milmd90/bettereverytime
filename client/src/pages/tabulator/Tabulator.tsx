@@ -5,7 +5,7 @@ import { GET_PROFILE } from '../../utils/queries';
 import Config from '../../components/tabulator/config/Config';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Tab from '../../components/tabulator/tab/Tab';
-import { IChord } from '../../helpers/common';
+import { ITab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
 import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
 
@@ -18,10 +18,10 @@ export default function Tabulator() {
 
   if (loading) return <div>Loading...</div>;
 
-  const tabColumns: IChord[][] = [];
+  const tabColumns: ITab[][] = [];
   function onChange(rowNum: number) {
     return function (columnNum: number) {
-      return function (data: IChord) {
+      return function (data: ITab) {
         if (!tabColumns[rowNum]) {
           tabColumns[rowNum] = [];
         }

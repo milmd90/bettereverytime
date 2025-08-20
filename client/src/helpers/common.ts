@@ -19,6 +19,15 @@ export interface IChordDescription {
   "sixth": number
 }
 
+export interface ITab {
+  "first": IStringValue,
+  "second": IStringValue,
+  "third": IStringValue,
+  "fourth": IStringValue,
+  "fifth": IStringValue,
+  "sixth": IStringValue,
+}
+
 export interface IChord {
   "first": ChordValue,
   "second": ChordValue,
@@ -79,15 +88,6 @@ export const emptyChord: IChord = {
   "fourth": null,
   "fifth": null,
   "sixth": null,
-}
-
-export const emptyTab: ITab = {
-  "first": {fret: null, tone: null},
-  "second": {fret: null, tone: null},
-  "third": {fret: null, tone: null},
-  "fourth": {fret: null, tone: null},
-  "fifth": {fret: null, tone: null},
-  "sixth": {fret: null, tone: null},
 }
 
 // export function getStringValueFromChord(fret: ChordValue, root: string) => IStringValue {
@@ -163,8 +163,6 @@ export function getFretSort(tab: ITab): number {
 
 // 
 export function convertChordsToTabs(chords: IChordDescription[], root: string): ITab[] {
-  const emptyString: IStringValue = {fret: null, tone: null};
-
   function getValue(input: ChordValue, offset: number | null): ChordValue {
     if (input === null || offset === null) return input;
     return input + offset;
@@ -175,7 +173,7 @@ export function convertChordsToTabs(chords: IChordDescription[], root: string): 
     const relativeFret = chord[string];
     const fret = getValue(relativeFret, offset);
     const stringPitch = getStringPitch(string);
-    if (!stringPitch) return emptyString;
+    if (!stringPitch) return {fret: null, tone: null};
     const tone = getTone(root, fret, stringPitch)
 
     return {
@@ -331,18 +329,18 @@ export function createChordVariations(tabArray: ITab[], quality: string): ITab[]
   return resultAray;
 }
 
-//TODO
-export function getTabFromChord(chord: IChord): ITab {
-  return {
-    first: {fret: chord.first, tone: chord.first},
-    second: {fret: chord.second, tone: chord.second},
-    third: {fret: chord.third, tone: chord.third},
-    fourth: {fret: chord.fourth, tone: chord.fourth},
-    fifth: {fret: chord.fifth, tone: chord.fifth},
-    sixth: {fret: chord.sixth, tone: chord.sixth},
-  };
+// //TODO
+// export function getTabFromChord(chord: IChord): ITab {
+//   return {
+//     first: {fret: chord.first, tone: chord.first},
+//     second: {fret: chord.second, tone: chord.second},
+//     third: {fret: chord.third, tone: chord.third},
+//     fourth: {fret: chord.fourth, tone: chord.fourth},
+//     fifth: {fret: chord.fifth, tone: chord.fifth},
+//     sixth: {fret: chord.sixth, tone: chord.sixth},
+//   };
 
-}
+// }
 
 export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
   return tabArray.sort((a: ITab, b: ITab) => {

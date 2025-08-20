@@ -1,6 +1,6 @@
-import {IChord, getStringName, strings} from '../helpers/common';
+import {IChord, ITab, getStringName, strings} from '../helpers/common';
 
-function getTabsFromChordTabRow(chordTabArray: IChord[], includeSpaces=true ): string {
+function getTabsFromChordTabRow(chordTabArray: ITab[], includeSpaces=true ): string {
   const tabObject: any = {};
   strings.forEach((string) => {
     tabObject[string] = [];
@@ -23,7 +23,7 @@ function getTabsFromChordTabRow(chordTabArray: IChord[], includeSpaces=true ): s
   return tabTxt;
 }
 
-export function getTabsFromChordTabArray(chordTabArray: IChord[][]): void {
+export function getTabsFromChordTabArray(chordTabArray: ITab[][]): void {
 
   let tabTxt: string = '';
   chordTabArray.forEach((chordRow) => {

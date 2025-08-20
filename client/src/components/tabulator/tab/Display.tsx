@@ -4,7 +4,7 @@ import { QUERY_CHORDS } from '../../../utils/queries';
 import {
   IChord,
   ITab,
-  getTabFromChord,
+  // getTabFromChord,
   emptyChord,
   emptyTab,
   strings,
