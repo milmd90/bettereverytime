@@ -79,7 +79,7 @@ export function getNextMinFretValue(chord: IChord, except?: number[]): number {
   let lowest = null;
   strings.forEach((string) => {
     const fret = chord[string];
-    if (fret !== null && 
+    if (fret !== null && fret > 0 &&
       (lowest === null || fret < lowest) &&
       (except ? !except.includes(fret) : true)
     ) {
