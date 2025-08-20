@@ -127,6 +127,7 @@ export default function Fretboard(props: {
   } = props;
   
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
+  const fretNumbers = startFret > 0 ? [...fretMarkers, startFret] : fretMarkers;
   const startFretAdjusted = startFret < 1 ? 1 : startFret;
 
   return (
@@ -162,7 +163,7 @@ export default function Fretboard(props: {
       <FretboardNumbers
         start={startFret}
         end={endFret}
-        frets={fretMarkers}
+        frets={fretNumbers}
       />
     </div >
   );
