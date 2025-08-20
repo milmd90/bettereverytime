@@ -75,26 +75,18 @@ export interface ITab {
   "sixth": IStringValue,
 }
 
-export function getChordMinFretValue(chord: IChord): number {
+export function getNextMinFretValue(chord: IChord, except?: number[]): number {
   let lowest = null;
   strings.forEach((string) => {
     const fret = chord[string];
-    if (fret !== null && (lowest === null || fret < lowest)) {
+    if (fret !== null && 
+      (lowest === null || fret < lowest) &&
+      (except ? !except.includes(fret) : true)
+    ) {
       lowest = fret;
     } 
   });
   return lowest;
-}
-
-export function getChordMaxFretValue(chord: IChord): number {
-  let highest = null;
-  strings.forEach((string) => {
-    const fret = chord[string];
-    if (fret !== null && (highest === null || fret > highest)) {
-      highest = fret;
-    } 
-  });
-  return highest;
 }
 
 function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => boolean): number {

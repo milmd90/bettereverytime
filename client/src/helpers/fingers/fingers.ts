@@ -1,5 +1,4 @@
-import { IChord, IFingers, IScale, strings, getChordMinFretValue, getChordMaxFretValue } from "../common";
-
+import { IChord, IFingers, IScale, strings, getNextMinFretValue } from "../common";
 
 export const getEmptyFingers = (): IFingers => {
   return {
@@ -18,9 +17,9 @@ export function getFingersFromChord(chord: IChord): IFingers {
     return fingers;
   }
 
-  const min = getChordMinFretValue(chord);
-  const max = getChordMaxFretValue(chord);
-  if (min === null || max === null) {
+  // open chord
+  const min = getNextMinFretValue(chord);
+  if (min === null) {
     return fingers;
   }
 
@@ -38,10 +37,13 @@ export function getFingersFromChord(chord: IChord): IFingers {
   //   }
   // })
 
-  // v0.1
+  // v0.2
   strings.reverse().forEach((string) => {
+    const min = getNextMinFretValue(chord, [0]);
     const fret = chord[string];
-    if (fret === min) {
+    if (fret <= 0) {
+      fingers[string] = [0];
+    } else if (fret === min) {
       fingers[string] = [1];
     } else if (fret === min + 1) {
       fingers[string] = [2];
@@ -52,7 +54,22 @@ export function getFingersFromChord(chord: IChord): IFingers {
     }
   })
 
-  //TODO v2
+
+    // // v0.3
+    // const skips = [0];
+    // while () {
+  
+    //   const min = getNextMinFretValue(chord, skips);
+    // }
+    // const fingers = [1, 2, 3, 4]
+    // strings.reverse().forEach((string) => {
+    //   const fret = chord[string];
+    //   if (fret <= 0) {
+    //     fingers[string] = [0];
+    //   } else if (fret === min) {
+    //     fingers[string] = [fingers.shift()];
+    //   }
+    // })
 
   return fingers;
 }

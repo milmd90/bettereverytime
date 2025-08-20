@@ -18,6 +18,25 @@ describe('Chord', () => {
     })).toEqual(getEmptyFingers());
   });
 
+
+  test('open chord', () => {
+    expect(getFingersFromChord({
+      'first': 0,
+      'second': 0,
+      'third': 0,
+      'fourth': 0,
+      'fifth': 0,
+      'sixth': 0
+    })).toEqual({
+      'first': [0],
+      'second': [0],
+      'third': [0],
+      'fourth': [0],
+      'fifth': [0],
+      'sixth': [0]
+    });
+  });
+
   test('boring chord', () => {
     expect(getFingersFromChord({
       'first': 1,
