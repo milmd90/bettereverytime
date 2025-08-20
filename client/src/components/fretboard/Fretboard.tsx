@@ -129,9 +129,9 @@ export default function Fretboard(props: {
   } = props;
   
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
-  const referenceFret = props.referenceFret ? startFret || 1 : null;
-  const fretNumbers = [...fretMarkers, referenceFret];
   const startFretAdjusted = startFret < 1 ? 1 : startFret;
+  const referenceFret = props.referenceFret ? startFretAdjusted : null;
+  const fretNumbers = [...fretMarkers, referenceFret];
 
   return (
     <div className={`fretboard`}>
