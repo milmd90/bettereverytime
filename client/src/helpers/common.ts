@@ -75,7 +75,7 @@ export function getMaxFretValue(tab: IChordTab): number {
 }
 
 export function getChordDiagramFretRange(tab: IChordTab): {min: number, max: number} {
-  const diagramFretRange = 4;
+  const diagramFretRange = 5;
   const min = getMinFretValue(tab);
   const max = getMaxFretValue(tab);
 
