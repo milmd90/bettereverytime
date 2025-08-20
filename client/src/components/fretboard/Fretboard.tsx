@@ -1,6 +1,7 @@
 import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
 import { strings, IScale, ChordString, getStringPitch, IFingers } from "../../helpers/common";
+import { getMinScaleFretValue } from '../../helpers/scales';
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -117,17 +118,19 @@ export default function Fretboard(props: {
   root: string,
   startFret?: number,
   endFret?: number
+  referenceFret?: boolean
 }) {
   const {
     frets,
     fingers,
     root,
     startFret = 0,
-    endFret= 17
+    endFret = 17,
   } = props;
   
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
-  const fretNumbers = startFret > 0 ? [...fretMarkers, startFret] : fretMarkers;
+  const referenceFret = props.referenceFret ? startFret || 1 : null;
+  const fretNumbers = [...fretMarkers, referenceFret];
   const startFretAdjusted = startFret < 1 ? 1 : startFret;
 
   return (

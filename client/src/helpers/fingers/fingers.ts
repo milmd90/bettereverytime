@@ -24,6 +24,20 @@ export function getFingersFromChord(chord: IChord): IFingers {
     return fingers;
   }
 
+  // // v0.1
+  // strings.reverse().forEach((string) => {
+  //   const fret = chord[string];
+  //   if (fret === min) {
+  //     fingers[string] = [1];
+  //   } else if (fret === min + 1) {
+  //     fingers[string] = [2];
+  //   } else if (fret === min + 2) {
+  //     fingers[string] = [3];
+  //   } else if (fret === min + 3) {
+  //     fingers[string] = [4];
+  //   }
+  // })
+
   // v0.1
   strings.reverse().forEach((string) => {
     const fret = chord[string];

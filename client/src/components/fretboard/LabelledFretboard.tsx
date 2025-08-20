@@ -8,7 +8,8 @@ export default function LabelledFretboard(props: {
   root: string,
   quality: string,
   startFret?: number,
-  endFret?: number
+  endFret?: number,
+  referenceFret?: boolean
 }) {
   const {
     frets,
@@ -16,7 +17,8 @@ export default function LabelledFretboard(props: {
     root,
     quality,
     startFret,
-    endFret
+    endFret,
+    referenceFret
   } = props;
   
 
@@ -31,6 +33,7 @@ export default function LabelledFretboard(props: {
         root={root}
         startFret={startFret}
         endFret={endFret}
+        referenceFret={referenceFret}
       />
     </div >
   );

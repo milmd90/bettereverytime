@@ -25,6 +25,7 @@ function ChordDiagram(props: {
         quality={props.quality}
         startFret={min}
         endFret={max}
+        referenceFret={true}
       />
     </div>
   )
