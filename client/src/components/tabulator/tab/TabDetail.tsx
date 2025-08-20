@@ -1,20 +1,20 @@
 import {
-  IChordTab,
-  tabStrings,
-  TabString,
+  IChord,
+  strings,
+  ChordString,
   getStringName,
   getChordDiagramFretRange
 } from '../../../helpers/common';
 
 function TabDetailRow(props: {
-  tabString: TabString
-  tab: IChordTab
+  string: ChordString
+  tab: IChord
   min: number
   max: number
 }) {
-  const { tabString, tab, min, max } = props;
-  const fretValue = tab[tabString].fret;
-  const stringTone = getStringName(tabString);
+  const { string, tab, min, max } = props;
+  const fretValue = tab[string];
+  const stringTone = getStringName(string);
 
   const cells = [];
   cells.push(
@@ -72,7 +72,7 @@ function FretRow(props: {
 }
 
 function TabDetail(props: {
-  tab: IChordTab;
+  tab: IChord;
   hide?: boolean
 }) {
   const { tab, hide } = props;
@@ -80,10 +80,10 @@ function TabDetail(props: {
 
   return (
     <div className={`tab-detail ${hide ? 'hide' : ''}`}>
-      {tabStrings.map((tabString: TabString) =>
+      {strings.map((string: ChordString) =>
         <TabDetailRow
-          key={tabString}
-          tabString={tabString}
+          key={string}
+          string={string}
           tab={tab}
           min={min}
           max={max}

@@ -1,6 +1,6 @@
 import './tab.css';
 import { useState } from 'react';
-import { IChordTab, tabStrings, getStringName } from '../../../helpers/common';
+import { IChord, strings, getStringName } from '../../../helpers/common';
 import Chord from './Chord';
 import { Tooltip } from 'react-tooltip';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -14,9 +14,9 @@ function StartColumn(props: {
   return (
     <div className='start-column'>
       <div className='tab-row'>
-        {tabStrings.map((tabString) =>
-          <div key={tabString}>
-            {getStringName(tabString)} |
+        {strings.map((string) =>
+          <div key={string}>
+            {getStringName(string)} |
           </div>
         )}
       </div>
@@ -117,8 +117,8 @@ function EndColumn(props: {
   return (
     <div className='end-column'>
       <div className="tab-row">
-        {tabStrings.map((tabString) =>
-          <div className="end-bar" key={tabString}> | </div>
+        {strings.map((string) =>
+          <div className="end-bar" key={string}> | </div>
         )}
         <div className='edit' onClick={props.handleEditClick}>
           <FontAwesomeIcon className='icon' icon={faEdit} />
@@ -133,7 +133,7 @@ function TabView(props: {
   numColumns: number,
   isEditing: boolean,
   handleEditClick: () => void,
-  onChange: (columnNum: number) => (data: IChordTab) => void
+  onChange: (columnNum: number) => (data: IChord) => void
   handleClick: (modalName) => void
 }) {
   function renderChords(numColumns: number) {
@@ -170,7 +170,7 @@ export default function Tab(props: {
   showColors: boolean,
   numRows: number,
   numColumns: number,
-  onChange: (rowNum: number) => (columnNum: number) => (data: IChordTab) => void,
+  onChange: (rowNum: number) => (columnNum: number) => (data: IChord) => void,
   handleClick: (modalName) => void
 }) {
   const [editingRow, setEditingRow] = useState<number | undefined>(0);

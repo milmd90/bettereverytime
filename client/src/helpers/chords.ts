@@ -1,7 +1,7 @@
-import { IChordTab, IScale, tabStrings } from "./common";
+import { IChord, IScale, strings } from "./common";
 
-export function getFretsFromTab (tab: IChordTab): IScale {
-  const frets: IScale = {
+export function getScaleFromChord (tab: IChord): IScale {
+  const scale: IScale = {
     first: [],
     second: [],
     third: [],
@@ -10,9 +10,9 @@ export function getFretsFromTab (tab: IChordTab): IScale {
     sixth: []
   };
   
-  tabStrings.map((tabString) => {
-    frets[tabString] = [tab[tabString].fret];
+  strings.map((string) => {
+    scale[string] = [tab[string]];
   });
   
-  return frets; 
+  return scale; 
 }

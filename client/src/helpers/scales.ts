@@ -1,4 +1,4 @@
-import { IScale, tabStrings } from "./common";
+import { IScale, strings } from "./common";
 import { pitchDifference } from '../helpers/pitchTones';
 
 export function transposeScale(scale: IScale, offset: number): IScale {
@@ -12,8 +12,8 @@ export function transposeScale(scale: IScale, offset: number): IScale {
     'fifth': [],
     'sixth': []
   };
-  for (const tabString of tabStrings) {
-    newScale[tabString] = scale[tabString].map((fret) => {
+  for (const string of strings) {
+    newScale[string] = scale[string].map((fret) => {
       return fret + offset;
     });
   }
@@ -22,8 +22,8 @@ export function transposeScale(scale: IScale, offset: number): IScale {
 
 export function getMinScaleFretValue(scale: IScale): number {
   const fretValues: number[] = [];
-  for (const tabString of tabStrings) {
-    fretValues.push(...scale[tabString]);
+  for (const string of strings) {
+    fretValues.push(...scale[string]);
   }
   return Math.min(...fretValues);
 }

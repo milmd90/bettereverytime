@@ -1,17 +1,13 @@
 import {
-  pitchDifference,
   getTone,
+  pitchDifference,
   pitchDownInSemitones
 } from './pitchTones';
 
-export type TabValue = number | null;
 
-export interface IStringData {
-  "fret": TabValue,
-  "tone"?: TabValue
-}
+export type ChordValue = number | null;
 
-export interface IChordData {
+export interface IChordDescription {
   "shape": string,
   "quality": string,
   "option": number,
@@ -23,22 +19,30 @@ export interface IChordData {
   "sixth": number
 }
 
-export interface IChordTab {
-  "first": IStringData,
-  "second": IStringData,
-  "third": IStringData,
-  "fourth": IStringData,
-  "fifth": IStringData,
-  "sixth": IStringData,
-}
 export interface IChord {
-  "first": TabValue,
-  "second": TabValue,
-  "third": TabValue,
-  "fourth": TabValue,
-  "fifth": TabValue,
-  "sixth": TabValue,
+  "first": ChordValue,
+  "second": ChordValue,
+  "third": ChordValue,
+  "fourth": ChordValue,
+  "fifth": ChordValue,
+  "sixth": ChordValue,
 }
+export type ChordString = keyof IChord;
+export const strings: ChordString[] = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+
+export type stringPitch = 'E' | 'A' | 'D' | 'G' | 'B' | 'e';
+export const stringPitches: stringPitch[] = ['e', 'B', 'G', 'D', 'A', 'E']
+
+export interface IScale {
+  "first": number[],
+  "second": number[],
+  "third": number[],
+  "fourth": number[],
+  "fifth": number[],
+  "sixth": number[],
+}
+export type ScaleString = keyof IScale;
+
 export interface IFingers {
   "first": number[],
   "second": number[],
@@ -53,26 +57,49 @@ export interface IFingering {
   "ring": number[],
   "pinky": number[]
 }
-export type TabString = keyof IChord;
-export const tabStrings: TabString[] = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 
-export interface IScale {
-  "first": number[],
-  "second": number[],
-  "third": number[],
-  "fourth": number[],
-  "fifth": number[],
-  "sixth": number[],
+export interface IStringValue {
+  "fret": ChordValue,
+  "tone"?: ChordValue
 }
-export type ScaleString = keyof IScale;
 
-export type stringPitch = 'E' | 'A' | 'D' | 'G' | 'B' | 'e';
-export const strings: stringPitch[] = ['e', 'B', 'G', 'D', 'A', 'E']
+export interface ITab {
+  "first": IStringValue,
+  "second": IStringValue,
+  "third": IStringValue,
+  "fourth": IStringValue,
+  "fifth": IStringValue,
+  "sixth": IStringValue,
+}
 
-function getMinOrMaxFretValue(tab: IChordTab, comparator: (a: number, b: number) => boolean): number {
+export const emptyChord: IChord = {
+  "first": null,
+  "second": null,
+  "third": null,
+  "fourth": null,
+  "fifth": null,
+  "sixth": null,
+}
+
+export const emptyTab: ITab = {
+  "first": {fret: null, tone: null},
+  "second": {fret: null, tone: null},
+  "third": {fret: null, tone: null},
+  "fourth": {fret: null, tone: null},
+  "fifth": {fret: null, tone: null},
+  "sixth": {fret: null, tone: null},
+}
+
+// export function getStringValueFromChord(fret: ChordValue, root: string) => IStringValue {
+//     return{
+
+//     }
+// }
+
+function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => boolean): number {
   let minOrMax: number | undefined;
-  for (const tabString of tabStrings) {
-    const fretValue = tab[tabString].fret;
+  for (const string of strings) {
+    const fretValue = tab[string].fret;
     if (
       typeof fretValue === 'number' &&
       (minOrMax === undefined || comparator(fretValue, minOrMax))
@@ -84,19 +111,19 @@ function getMinOrMaxFretValue(tab: IChordTab, comparator: (a: number, b: number)
   return minOrMax;
 }
 
-export function getMinFretValue(tab: IChordTab): number {
+export function getMinFretValue(tab: ITab): number {
   return getMinOrMaxFretValue(tab, (a: number, b: number) => {
     return a < b
   })
 }
 
-export function getMaxFretValue(tab: IChordTab): number {
+export function getMaxFretValue(tab: ITab): number {
   return getMinOrMaxFretValue(tab, (a: number, b: number) => {
     return a > b
   })
 }
 
-export function getChordDiagramFretRange(tab: IChordTab): {min: number, max: number} {
+export function getChordDiagramFretRange(tab: ITab): {min: number, max: number} {
   const diagramFretRange = 6;
   const min = getMinFretValue(tab);
   const max = getMaxFretValue(tab);
@@ -122,10 +149,10 @@ export function getChordDiagramFretRange(tab: IChordTab): {min: number, max: num
   }
 }
 
-export function getFretSort(tab: IChordTab): number {
+export function getFretSort(tab: ITab): number {
   const frets: number[] = [];
-  tabStrings.forEach((tabString) => {
-    const fretValue = tab[tabString].fret;
+  strings.forEach((string) => {
+    const fretValue = tab[string].fret;
     if (fretValue) {
       frets.push(fretValue);
     }
@@ -135,18 +162,20 @@ export function getFretSort(tab: IChordTab): number {
 }
 
 // 
-export function convertChordsToTabs(chords: IChordData[], root: string): IChordTab[] {
-  function getValue(input: TabValue, offset: number | null): TabValue {
+export function convertChordsToTabs(chords: IChordDescription[], root: string): ITab[] {
+  const emptyString: IStringValue = {fret: null, tone: null};
+
+  function getValue(input: ChordValue, offset: number | null): ChordValue {
     if (input === null || offset === null) return input;
     return input + offset;
   }
 
-  function getStringValue(root: string, chord: IChordData, string: TabString): IStringData {
+  function getStringValue(root: string, chord: IChordDescription, string: ChordString ) {
     const offset = pitchDifference(chord.shape, root);
     const relativeFret = chord[string];
     const fret = getValue(relativeFret, offset);
     const stringPitch = getStringPitch(string);
-    if (!stringPitch) return emptyStringData;
+    if (!stringPitch) return emptyString;
     const tone = getTone(root, fret, stringPitch)
 
     return {
@@ -156,7 +185,7 @@ export function convertChordsToTabs(chords: IChordData[], root: string): IChordT
   }
 
   // Add variations for diminished
-  const expandedChords: IChordData[] = [];
+  const expandedChords: IChordDescription[] = [];
   chords.forEach(chord => {
     expandedChords.push(chord);
     if (chord.quality === 'diminished') {
@@ -166,7 +195,7 @@ export function convertChordsToTabs(chords: IChordData[], root: string): IChordT
     }
   });
 
-  const tabs: IChordTab[] = [];
+  const tabs: ITab[] = [];
     expandedChords.forEach((chord) => {
       tabs.push({
         first: getStringValue(root, chord, "first"),
@@ -181,7 +210,7 @@ export function convertChordsToTabs(chords: IChordData[], root: string): IChordT
   return tabs;
 }
 
-export function updateChordsWithPosition(tabArray: IChordTab[], position: string): IChordTab[] {
+export function updateChordsWithPosition(tabArray: ITab[], position: string): ITab[] {
   let numPos: number = parseInt(position);
   if (isNaN(numPos)) numPos = 0;
 
@@ -191,7 +220,7 @@ export function updateChordsWithPosition(tabArray: IChordTab[], position: string
     if (typeof minFret !== 'number') return tab;
 
     while (minFret < numPos) {
-      for (const s of tabStrings) {
+      for (const s of strings) {
         const f = tab[s].fret;
         if (typeof f === 'number') {
           tab[s].fret = f + 12;
@@ -204,18 +233,18 @@ export function updateChordsWithPosition(tabArray: IChordTab[], position: string
   })
 }
 
-export function createChordVariations(tabArray: IChordTab[], quality: string): IChordTab[] {
+export function createChordVariations(tabArray: ITab[], quality: string): ITab[] {
   const resultsLog: string[] = [];
-  const resultAray: IChordTab[] = [];
+  const resultAray: ITab[] = [];
 
-  const createTab = (tab: IChordTab, filter: boolean[]): {newTab: IChordTab, resultKey: string} => {
+  const createTab = (tab: ITab, filter: boolean[]): {newTab: ITab, resultKey: string} => {
     const newTab = {
-      first: filter[0] ? tab.first : emptyStringData,
-      second: filter[1] ? tab.second : emptyStringData,
-      third: filter[2] ? tab.third : emptyStringData,
-      fourth: filter[3] ? tab.fourth : emptyStringData,
-      fifth: filter[4] ? tab.fifth : emptyStringData,
-      sixth: filter[5] ? tab.sixth : emptyStringData,
+      first: filter[0] ? tab.first : null,
+      second: filter[1] ? tab.second : null,
+      third: filter[2] ? tab.third : null,
+      fourth: filter[3] ? tab.fourth : null,
+      fifth: filter[4] ? tab.fifth : null,
+      sixth: filter[5] ? tab.sixth : null,
     }
     const values = [];
     values.push(newTab.first.fret == null ? 'X' : newTab.first.fret);
@@ -229,10 +258,10 @@ export function createChordVariations(tabArray: IChordTab[], quality: string): I
     return {newTab, resultKey}
   }
 
-  const getNumTones = (tab: IChordTab) => {
+  const getNumTones = (tab: ITab) => {
     const tones: number[] = [];
-    tabStrings.forEach(tabString => {
-      const tone = tab[tabString].tone;
+    strings.forEach(string => {
+      const tone = tab[string].tone;
       if (tone !== null && !tones.includes(tone)) {
         if (tone !== 7) {
           if (quality === 'diminished') {
@@ -248,7 +277,7 @@ export function createChordVariations(tabArray: IChordTab[], quality: string): I
     return tones.length;
   }
 
-  const createPermutations = async (tab: IChordTab) => {
+  const createPermutations = async (tab: ITab) => {
     const numTones = getNumTones(tab);
 
     // Every combination
@@ -302,41 +331,40 @@ export function createChordVariations(tabArray: IChordTab[], quality: string): I
   return resultAray;
 }
 
-export function sortChordsByLowest(tabArray: IChordTab[]): IChordTab[] {
-  return tabArray.sort((a: IChordTab, b: IChordTab) => {
+//TODO
+export function getTabFromChord(chord: IChord): ITab {
+  return {
+    first: {fret: chord.first, tone: chord.first},
+    second: {fret: chord.second, tone: chord.second},
+    third: {fret: chord.third, tone: chord.third},
+    fourth: {fret: chord.fourth, tone: chord.fourth},
+    fifth: {fret: chord.fifth, tone: chord.fifth},
+    sixth: {fret: chord.sixth, tone: chord.sixth},
+  };
+
+}
+
+export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
+  return tabArray.sort((a: ITab, b: ITab) => {
     const minA = getFretSort(a);
     const minB = getFretSort(b);
     return minA - minB;
   });
 }
 
-export const getStringName = (tabString: TabString): stringPitch | null => {
-  if (tabString === "first") return "e";	
-  if (tabString === "second") return "B";	
-  if (tabString === "third") return "G";	
-  if (tabString === "fourth") return "D";	
-  if (tabString === "fifth") return "A";	
-  if (tabString === "sixth") return "E";	
+export const getStringName = (string: ChordString): stringPitch | null => {
+  if (string === "first") return "e";	
+  if (string === "second") return "B";	
+  if (string === "third") return "G";	
+  if (string === "fourth") return "D";	
+  if (string === "fifth") return "A";	
+  if (string === "sixth") return "E";	
   return null;	
 }
 
-export const getStringPitch = (tabString: TabString): stringPitch | null => {
-  const name = getStringName(tabString);
+export const getStringPitch = (string: ChordString): stringPitch | null => {
+  const name = getStringName(string);
   if (name === null) return null;
   if (name === 'e') return 'E';
   return name;
-}
-
-export const emptyStringData: IStringData = {
-  fret: null,
-  tone: null
-}
-
-export const emptyTab: IChordTab = {
-  "first": emptyStringData,
-  "second": emptyStringData,
-  "third": emptyStringData,
-  "fourth": emptyStringData,
-  "fifth": emptyStringData,
-  "sixth": emptyStringData,
 }

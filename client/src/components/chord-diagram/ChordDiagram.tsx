@@ -1,25 +1,24 @@
 import './chord-diagram.css';
-import { getFretsFromTab } from '../../helpers/chords';
-import { getChordDiagramFretRange, IChordTab } from '../../helpers/common';
+import { getScaleFromChord } from '../../helpers/chords';
+import { getChordDiagramFretRange, ITab } from '../../helpers/common';
 import LabelledFretboard from '../fretboard/LabelledFretboard';
 import { getScaleFingers } from '../../helpers/fingers/fingers';
 
 
 function ChordDiagram(props: {
-  tab: IChordTab;
+  tab: ITab;
   hide?: boolean;
   root?: string,
   quality?: string,
 }) {
-
-  const frets = getFretsFromTab(props.tab);
+  const scale = getScaleFromChord(props.tab);
   const { min, max } = getChordDiagramFretRange(props.tab);
-  const fingers = getScaleFingers(frets);
+  const fingers = getScaleFingers(scale);
 
   return (
     <div className={`chord-diagram ${props.hide ? 'hide' : ''}`}>
       <LabelledFretboard
-        frets={frets}
+        frets={scale}
         fingers={fingers}
         root={props.root}
         quality={props.quality}

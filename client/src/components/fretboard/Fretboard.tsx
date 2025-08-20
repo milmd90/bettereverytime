@@ -1,6 +1,6 @@
 import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
-import { tabStrings, IScale, TabString, getStringPitch, IFingers } from "../../helpers/common";
+import { strings, IScale, ChordString, getStringPitch, IFingers } from "../../helpers/common";
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -17,7 +17,7 @@ function FretboardString(props: {
   frets: number[],
   fingers: number[],
   root: string,
-  string: TabString,
+  string: ChordString,
 }) {
   const frets = range(props.start, props.end).map((i) => {
     const stringPitch = getStringPitch(props.string);
@@ -95,13 +95,13 @@ export function OpenFrets(props: {
 
   return (
     <div className="open-frets">
-      {tabStrings.map((tabString) => {
-        const frets = props.scale[tabString];
+      {strings.map((string) => {
+        const frets = props.scale[string];
         const hasOpenString = frets.includes(0);
-        const stringPitch = getStringPitch(tabString);
+        const stringPitch = getStringPitch(string);
         const tone = getTone(props.root, 0, stringPitch);
 
-        return <span key={tabString} className={`fret-box fret-0`}>
+        return <span key={string} className={`fret-box fret-0`}>
           {hasOpenString && <div className={`finger-value tone-${tone}`}>
             {props.showFingers ? '0' : ''}
           </div>}
@@ -146,15 +146,15 @@ export default function Fretboard(props: {
             fretDoubleMarkers={[12]}
           />
           <div className="fretboard-strings">
-            {tabStrings.map((tabString) =>
+            {strings.map((string) =>
               <FretboardString
-                key={tabString}
+                key={string}
                 start={startFretAdjusted}
                 end={endFret}
                 root={root}
-                string={tabString}
-                frets={frets[tabString]}
-                fingers={fingers ? fingers[tabString] : []}
+                string={string}
+                frets={frets[string]}
+                fingers={fingers ? fingers[string] : []}
               />
             )}
           </div>

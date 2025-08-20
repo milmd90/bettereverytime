@@ -1,33 +1,33 @@
-import {IChordTab, getStringName, tabStrings} from '../helpers/common';
+import {IChord, getStringName, strings} from '../helpers/common';
 
-function getTabsFromChordTabRow(chordTabArray: IChordTab[], includeSpaces=true ): string {
+function getTabsFromChordTabRow(chordTabArray: IChord[], includeSpaces=true ): string {
   const tabObject: any = {};
-  tabStrings.forEach((tabString) => {
-    tabObject[tabString] = [];
+  strings.forEach((string) => {
+    tabObject[string] = [];
   })
   chordTabArray.forEach((chordTab) => {
-    tabStrings.forEach((tabString) => {
-      const fretValue = chordTab[tabString].fret;
+    strings.forEach((string) => {
+      const fretValue = chordTab[string];
       let cellValue = fretValue === null ? '-' : `${fretValue}`;
       cellValue = includeSpaces && cellValue.length === 1 ? cellValue + ' ' : cellValue;
-      tabObject[tabString].push(cellValue);
+      tabObject[string].push(cellValue);
     })
   })
 
   let tabTxt: string = '';
-  tabStrings.forEach((tabString) => {
-    const stringNote = getStringName(tabString);
-    tabTxt = tabTxt + `${stringNote} | ` + tabObject[tabString].join('') + '|\n';
+  strings.forEach((string) => {
+    const stringNote = getStringName(string);
+    tabTxt = tabTxt + `${stringNote} | ` + tabObject[string].join('') + '|\n';
   })
 
   return tabTxt;
 }
 
-export function getTabsFromChordTabArray(chordTabArray: IChordTab[][]): void {
+export function getTabsFromChordTabArray(chordTabArray: IChord[][]): void {
 
   let tabTxt: string = '';
   chordTabArray.forEach((chordRow) => {
-    tabTxt += getTabsFromChordTabRow(chordRow)+ '\n';;
+    tabTxt += getTabsFromChordTabRow(chordRow)+ '\n';
   })
 
   const blob = new Blob([tabTxt], { type: "text/plain" });
