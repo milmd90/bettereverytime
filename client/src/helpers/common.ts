@@ -60,12 +60,6 @@ export interface IFingers {
   "fifth": number[],
   "sixth": number[]
 }
-export interface IFingering {
-  "index": number[],
-  "middle": number[],
-  "ring": number[],
-  "pinky": number[]
-}
 
 export interface IStringValue {
   "fret": ChordValue,
@@ -81,11 +75,27 @@ export interface ITab {
   "sixth": IStringValue,
 }
 
-// export function getStringValueFromChord(fret: ChordValue, root: string) => IStringValue {
-//     return{
+export function getChordMinFretValue(chord: IChord): number {
+  let lowest = null;
+  strings.forEach((string) => {
+    const fret = chord[string];
+    if (fret !== null && (lowest === null || fret < lowest)) {
+      lowest = fret;
+    } 
+  });
+  return lowest;
+}
 
-//     }
-// }
+export function getChordMaxFretValue(chord: IChord): number {
+  let highest = null;
+  strings.forEach((string) => {
+    const fret = chord[string];
+    if (fret !== null && (highest === null || fret > highest)) {
+      highest = fret;
+    } 
+  });
+  return highest;
+}
 
 function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => boolean): number {
   let minOrMax: number | undefined;

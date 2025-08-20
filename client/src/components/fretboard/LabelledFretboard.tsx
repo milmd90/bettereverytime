@@ -1,9 +1,9 @@
-import { IFingers, IScale } from "../../helpers/common";
+import { IChord, IFingers, IScale } from "../../helpers/common";
 import Fretboard from './Fretboard';
 
 
 export default function LabelledFretboard(props: {
-  frets: IScale
+  frets: IScale,
   fingers?: IFingers
   root: string,
   quality: string,

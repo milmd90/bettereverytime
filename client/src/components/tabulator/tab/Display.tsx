@@ -99,7 +99,7 @@ function Display(props: {
   const setDetailPosition = (e: MouseEvent): void => {
     const diagrams = Array.from(document.getElementsByClassName('chord-diagram') as HTMLCollectionOf<HTMLElement>)
     diagrams.forEach((diagram) => {
-      diagram.style.left = e.pageX + -115 + 'px';
+      diagram.style.left = e.pageX + -125 + 'px';
       diagram.style.top = e.pageY + 20 + 'px';
     });
   }

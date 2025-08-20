@@ -14,7 +14,9 @@
   display: flex;
   flex-direction: row;
   transform: rotate(90deg) scale(.7);
-  background-color: white;
+  background-color: #f6f6f6;
+  border: black 1px solid;
+  border-radius: 8px;
 }
 
 .fretboard-label {
