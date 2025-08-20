@@ -7,6 +7,17 @@ describe('Chord', () => {
     expect(getFingersFromChord(null)).toEqual(getEmptyFingers());
   });
 
+  test('empty chord', () => {
+    expect(getFingersFromChord({
+      'first': null,
+      'second': null,
+      'third': null,
+      'fourth': null,
+      'fifth': null,
+      'sixth': null
+    })).toEqual(getEmptyFingers());
+  });
+
   test('boring chord', () => {
     expect(getFingersFromChord({
       'first': 1,

@@ -20,7 +20,9 @@ export function getFingersFromChord(chord: IChord): IFingers {
 
   const min = getChordMinFretValue(chord);
   const max = getChordMaxFretValue(chord);
-
+  if (min === null || max === null) {
+    return fingers;
+  }
 
   // v0.1
   strings.reverse().forEach((string) => {
