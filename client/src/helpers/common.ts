@@ -330,19 +330,6 @@ export function createChordVariations(tabArray: ITab[], quality: string): ITab[]
   return resultAray;
 }
 
-// //TODO
-// export function getTabFromChord(chord: IChord): ITab {
-//   return {
-//     first: {fret: chord.first, tone: chord.first},
-//     second: {fret: chord.second, tone: chord.second},
-//     third: {fret: chord.third, tone: chord.third},
-//     fourth: {fret: chord.fourth, tone: chord.fourth},
-//     fifth: {fret: chord.fifth, tone: chord.fifth},
-//     sixth: {fret: chord.sixth, tone: chord.sixth},
-//   };
-
-// }
-
 export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
   return tabArray.sort((a: ITab, b: ITab) => {
     const minA = getFretSort(a);

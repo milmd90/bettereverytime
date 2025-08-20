@@ -2,10 +2,7 @@ import { useState, MouseEvent } from 'react';
 import { useQuery } from '@apollo/client';
 import { QUERY_CHORDS } from '../../../utils/queries';
 import {
-  IChord,
   ITab,
-  // getTabFromChord,
-  emptyChord,
   emptyTab,
   strings,
   convertChordsToTabs,
