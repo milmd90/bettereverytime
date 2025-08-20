@@ -7,7 +7,7 @@ function getTabsFromChordTabRow(chordTabArray: ITab[], includeSpaces=true ): str
   })
   chordTabArray.forEach((chordTab) => {
     strings.forEach((string) => {
-      const fretValue = chordTab[string];
+      const fretValue = chordTab[string].fret;
       let cellValue = fretValue === null ? '-' : `${fretValue}`;
       cellValue = includeSpaces && cellValue.length === 1 ? cellValue + ' ' : cellValue;
       tabObject[string].push(cellValue);
