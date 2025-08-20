@@ -8,7 +8,7 @@
 }
 
 .pattern .fret-0 {
-  width: calc(0.6px * var(--fret-scale));
+  /* width: 30px; */
 }
 
 .pattern .fret-1 {
