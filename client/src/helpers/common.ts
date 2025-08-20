@@ -81,15 +81,6 @@ export interface ITab {
   "sixth": IStringValue,
 }
 
-export const emptyChord: IChord = {
-  "first": null,
-  "second": null,
-  "third": null,
-  "fourth": null,
-  "fifth": null,
-  "sixth": null,
-}
-
 // export function getStringValueFromChord(fret: ChordValue, root: string) => IStringValue {
 //     return{
 
@@ -168,7 +159,7 @@ export function convertChordsToTabs(chords: IChordDescription[], root: string): 
     return input + offset;
   }
 
-  function getStringValue(root: string, chord: IChordDescription, string: ChordString ) {
+  function getStringValue(root: string, chord: IChordDescription, string: ChordString ): IStringValue {
     const offset = pitchDifference(chord.shape, root);
     const relativeFret = chord[string];
     const fret = getValue(relativeFret, offset);
@@ -237,12 +228,12 @@ export function createChordVariations(tabArray: ITab[], quality: string): ITab[]
 
   const createTab = (tab: ITab, filter: boolean[]): {newTab: ITab, resultKey: string} => {
     const newTab = {
-      first: filter[0] ? tab.first : null,
-      second: filter[1] ? tab.second : null,
-      third: filter[2] ? tab.third : null,
-      fourth: filter[3] ? tab.fourth : null,
-      fifth: filter[4] ? tab.fifth : null,
-      sixth: filter[5] ? tab.sixth : null,
+      first: filter[0] ? tab.first : emptyStringData,
+      second: filter[1] ? tab.second : emptyStringData,
+      third: filter[2] ? tab.third : emptyStringData,
+      fourth: filter[3] ? tab.fourth : emptyStringData,
+      fifth: filter[4] ? tab.fifth : emptyStringData,
+      sixth: filter[5] ? tab.sixth : emptyStringData,
     }
     const values = [];
     values.push(newTab.first.fret == null ? 'X' : newTab.first.fret);
@@ -365,4 +356,27 @@ export const getStringPitch = (string: ChordString): stringPitch | null => {
   if (name === null) return null;
   if (name === 'e') return 'E';
   return name;
+}
+
+export const emptyStringData: IStringValue = {
+  fret: null,	
+  tone: null	
+}	
+
+export const emptyTab: ITab = {	
+  "first": emptyStringData,	
+  "second": emptyStringData,	
+  "third": emptyStringData,	
+  "fourth": emptyStringData,	
+  "fifth": emptyStringData,	
+  "sixth": emptyStringData,	
+}
+
+export const emptyChord: IChord = {
+  "first": null,
+  "second": null,
+  "third": null,
+  "fourth": null,
+  "fifth": null,
+  "sixth": null,
 }

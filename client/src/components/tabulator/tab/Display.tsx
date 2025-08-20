@@ -126,7 +126,7 @@ function Display(props: {
         )}
       </div>
       <ChordDiagram
-        chord={renderTab}
+        tab={renderTab}
         hide={!showDetail}
         root={root}
         quality={quality}

@@ -72,7 +72,7 @@ function FretRow(props: {
 }
 
 function TabDetail(props: {
-  tab: IChord;
+  tab: ITab;
   hide?: boolean
 }) {
   const { tab, hide } = props;
