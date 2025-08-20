@@ -1,5 +1,5 @@
 import './chord-diagram.css';
-import { getScaleFromChord } from '../../helpers/chords';
+import { getScaleFromTab } from '../../helpers/chords';
 import { getChordDiagramFretRange, ITab } from '../../helpers/common';
 import LabelledFretboard from '../fretboard/LabelledFretboard';
 import { getScaleFingers } from '../../helpers/fingers/fingers';
@@ -11,7 +11,7 @@ function ChordDiagram(props: {
   root?: string,
   quality?: string,
 }) {
-  const scale = getScaleFromChord(props.tab);
+  const scale = getScaleFromTab(props.tab);
   const { min, max } = getChordDiagramFretRange(props.tab);
   const fingers = getScaleFingers(scale);
 

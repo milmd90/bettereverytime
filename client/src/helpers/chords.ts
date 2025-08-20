@@ -1,6 +1,6 @@
 import { IChord, ITab, IScale, strings } from "./common";
 
-export function getScaleFromChord (tab: ITab): IScale {
+export function getScaleFromTab (tab: ITab): IScale {
   const scale: IScale = {
     first: [],
     second: [],
