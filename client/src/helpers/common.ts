@@ -75,15 +75,28 @@ export function getMaxFretValue(tab: IChordTab): number {
 }
 
 export function getChordDiagramFretRange(tab: IChordTab): {min: number, max: number} {
-  const diagramFretRange = 5;
+  const diagramFretRange = 6;
   const min = getMinFretValue(tab);
   const max = getMaxFretValue(tab);
+  const tabSpread = max - min + 1;
 
-  //
-  if (max - min > diagramFretRange) {
-    return {min: max - diagramFretRange, max};
+  // never show lower than open
+  if (min <= 0) {
+    return {min: 0, max: diagramFretRange};
+
+  // evently space if possible
+  } else if (tabSpread < diagramFretRange) {
+    const emptyFrets = diagramFretRange - tabSpread;
+    const lowEmptyFrets = Math.ceil(emptyFrets / 2);
+    const newMin = min - lowEmptyFrets < 1 ? 1 : min - lowEmptyFrets;
+    const newMax = newMin + diagramFretRange - 1;
+
+    return {min: newMin, max: newMax};
+
+  // fall back to showing the highest frets
   } else {
-    return {min, max: min + diagramFretRange};
+    const newMin = max - (diagramFretRange - 1);
+    return {min: newMin, max: max};
   }
 }
 
