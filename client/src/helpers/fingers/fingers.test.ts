@@ -1,12 +1,43 @@
 import { getChordFingers, getScaleFingers, getEmptyFingers } from "./fingers";
 
 
+// V1
 describe('Chord', () => {
-  test('return empty fingers for no chord', () => {
+  test('return empty fingers for null chord', () => {
     expect(getChordFingers(null)).toEqual(getEmptyFingers());
+  });
+  test('return empty fingers for empty chord', () => {
+    expect(getChordFingers({
+      'first': null,
+      'second': null,
+      'third': null,
+      'fourth': null,
+      'fifth': null,
+      'sixth': null
+    })).toEqual(getEmptyFingers());
+  });
+  test('return single finger chord', () => {
+    expect(getChordFingers({
+      'first': 1,
+      'second': null,
+      'third': null,
+      'fourth': null,
+      'fifth': null,
+      'sixth': null
+    })).toEqual({
+      'first': [1],
+      'second': [],
+      'third': [],
+      'fourth': [],
+      'fifth': [],
+      'sixth': []
+    });
   });
 });
 
+
+
+// V2
 describe('Scale', () => {
   test('return empty fingers for no scale', () => {
     expect(getScaleFingers(null)).toEqual(getEmptyFingers());

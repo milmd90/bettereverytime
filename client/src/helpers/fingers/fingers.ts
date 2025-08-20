@@ -1,5 +1,4 @@
-import { IChord, IFingers, IScale } from "../common";
-
+import { IChord, IFingers, IFingering, IScale, getMinFretValue } from "../common";
 
 
 export function getChordFingers(chord: IChord): IFingers {
@@ -7,6 +6,16 @@ export function getChordFingers(chord: IChord): IFingers {
     return getEmptyFingers();
   }
 
+    // const min = getMinFretValue(tab);
+    // const max = getMaxFretValue(tab);
+
+  // Initialize fingers object
+  // const fingering: IFingering = {
+  //   index: [],
+  //   middle: [],
+  //   ring: [],
+  //   pinky: [],
+  // }
 }
 
 export function getScaleFingers(scale: IScale): IFingers {

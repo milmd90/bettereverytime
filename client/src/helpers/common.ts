@@ -47,7 +47,13 @@ export interface IFingers {
   "fifth": number[],
   "sixth": number[]
 }
-export type TabString = keyof IChordTab;
+export interface IFingering {
+  "index": number[],
+  "middle": number[],
+  "ring": number[],
+  "pinky": number[]
+}
+export type TabString = keyof IChord;
 export const tabStrings: TabString[] = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 
 export interface IScale {
