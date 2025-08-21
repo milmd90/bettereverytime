@@ -124,7 +124,7 @@ export function getChordDiagramFretRange(tab: ITab): {min: number, max: number} 
 
   // never show lower than open
   if (min <= 0) {
-    return {min: 0, max: diagramFretRange};
+    return {min: 0, max: diagramFretRange - 1};
 
   // evently space if possible
   } else if (tabSpread < diagramFretRange) {
