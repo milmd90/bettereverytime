@@ -42,6 +42,7 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
 
   // CORE LOGIC
   const digits = [1, 2, 3, 4];
+  let badFingering = false;
   fingerFrets.forEach((fingerFret) => {
     let digit: number|null = null;
     let didBarre: boolean = false;
@@ -56,6 +57,9 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
           didBarre = true;
         } else {
           digit = digits.shift();
+          if (digit === undefined) {
+            badFingering = true;
+          }
         }
         // console.log(`${fingerFret} ${string} ${digit} `)
         fingers[string] = [digit];
@@ -67,6 +71,8 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
       numBarres--;
     }
   });
+
+  if (badFingering) return getEmptyFingers();
 
   return fingers;
 }
