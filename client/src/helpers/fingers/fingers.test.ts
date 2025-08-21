@@ -3,11 +3,11 @@ import { getEmptyFingers, getFingersFromChord, getFingersFromScale } from "./fin
 
 // Chord Tests
 describe('Chord', () => {
-  test('null chord', () => {
+  test('Null Chord', () => {
     expect(getFingersFromChord(null)).toEqual(getEmptyFingers());
   });
 
-  test('empty chord', () => {
+  test('Empty Chord', () => {
     expect(getFingersFromChord({
       'first': null,
       'second': null,
@@ -19,7 +19,7 @@ describe('Chord', () => {
   });
 
 
-  test('open chord', () => {
+  test('Open Chord', () => {
     expect(getFingersFromChord({
       'first': 0,
       'second': 0,
@@ -37,7 +37,7 @@ describe('Chord', () => {
     });
   });
 
-  test('barre chord', () => {
+  test('Barre Chord', () => {
     expect(getFingersFromChord({
       'first': 1,
       'second': 1,
@@ -55,43 +55,7 @@ describe('Chord', () => {
     });
   });
 
-  test('C chord', () => {
-    expect(getFingersFromChord({
-      'first': 0,
-      'second': 1,
-      'third': 0,
-      'fourth': 2,
-      'fifth': 3,
-      'sixth': 0
-    })).toEqual({
-      'first': [0],
-      'second': [1],
-      'third': [0],
-      'fourth': [2],
-      'fifth': [3],
-      'sixth': [0]
-    });
-  });
-
-  test('Backwards C chord', () => {
-    expect(getFingersFromChord({
-      'first': 0,
-      'second': 3,
-      'third': 0,
-      'fourth': 2,
-      'fifth': 1,
-      'sixth': 0
-    })).toEqual({
-      'first': [0],
-      'second': [3],
-      'third': [0],
-      'fourth': [2],
-      'fifth': [1],
-      'sixth': [0]
-    });
-  });
-
-  test('A chord', () => {
+  test('A Major Chord', () => {
     expect(getFingersFromChord({
       'first': 0,
       'second': 2,
@@ -109,79 +73,43 @@ describe('Chord', () => {
     });
   });
 
-  test('G chord', () => {
+  test('C Major Chord', () => {
     expect(getFingersFromChord({
-      'first': 3,
-      'second': 0,
-      'third': 0,
-      'fourth': 0,
-      'fifth': 2,
-      'sixth': 3
-    })).toEqual({
-      'first': [3],
-      'second': [0],
-      'third': [0],
-      'fourth': [0],
-      'fifth': [1],
-      'sixth': [2]
-    });
-  });
-
-  test('F chord', () => {
-    expect(getFingersFromChord({
-      'first': 1,
+      'first': 0,
       'second': 1,
-      'third': 2,
-      'fourth': 3,
-      'fifth': 3,
-      'sixth': 1
-    })).toEqual({
-      'first': [1],
-      'second': [1],
-      'third': [2],
-      'fourth': [4],
-      'fifth': [3],
-      'sixth': [1]
-    });
-  });
-
-  test('E chord', () => {
-    expect(getFingersFromChord({
-      'first':0,
-      'second': 0,
-      'third': 1,
+      'third': 0,
       'fourth': 2,
-      'fifth': 2,
+      'fifth': 3,
       'sixth': 0
-    }, 0)).toEqual({
+    })).toEqual({
       'first': [0],
-      'second': [0],
-      'third': [1],
-      'fourth': [3],
-      'fifth': [2],
+      'second': [1],
+      'third': [0],
+      'fourth': [2],
+      'fifth': [3],
       'sixth': [0]
     });
   });
 
-  test('E half dim chord', () => {
+  test('Backwards C Major Chord', () => {
     expect(getFingersFromChord({
-      'first': 3,
+      'first': 0,
       'second': 3,
-      'third': 3,
+      'third': 0,
       'fourth': 2,
-      'fifth': null,
-      'sixth': null
-    }, 1)).toEqual({
-      'first': [2],
-      'second': [2],
-      'third': [2],
-      'fourth': [1],
-      'fifth': [],
-      'sixth': []
+      'fifth': 1,
+      'sixth': 0
+    })).toEqual({
+      'first': [0],
+      'second': [3],
+      'third': [0],
+      'fourth': [2],
+      'fifth': [1],
+      'sixth': [0]
     });
   });
 
-  test('D chord', () => {
+  test('D Major Chord', () => {
     expect(getFingersFromChord({
       'first': 2,
       'second': 3,
@@ -199,7 +127,7 @@ describe('Chord', () => {
     });
   });
 
-  test('D chord C Shape', () => {
+  test('D Major C Shape Chord 1', () => {
     expect(getFingersFromChord({
       'first': null,
       'second': 3,
@@ -217,7 +145,7 @@ describe('Chord', () => {
     });
   });
 
-  test('D chord C Shape', () => {
+  test('D Major C Shape Chord 2', () => {
     expect(getFingersFromChord({
       'first': 2,
       'second': 3,
@@ -235,7 +163,7 @@ describe('Chord', () => {
     });
   });
 
-  test('D chord G Shape', () => {
+  test('D Major G Shape Chord', () => {
     expect(getFingersFromChord({
       'first': 10,
       'second': 7,
@@ -250,6 +178,78 @@ describe('Chord', () => {
       'fourth': [1],
       'fifth': [2],
       'sixth': [3]
+    });
+  });
+
+  test('E Major Chord', () => {
+    expect(getFingersFromChord({
+      'first':0,
+      'second': 0,
+      'third': 1,
+      'fourth': 2,
+      'fifth': 2,
+      'sixth': 0
+    }, 0)).toEqual({
+      'first': [0],
+      'second': [0],
+      'third': [1],
+      'fourth': [3],
+      'fifth': [2],
+      'sixth': [0]
+    });
+  });
+
+  test('E 7b5 Chord', () => {
+    expect(getFingersFromChord({
+      'first': 3,
+      'second': 3,
+      'third': 3,
+      'fourth': 2,
+      'fifth': null,
+      'sixth': null
+    }, 1)).toEqual({
+      'first': [2],
+      'second': [2],
+      'third': [2],
+      'fourth': [1],
+      'fifth': [],
+      'sixth': []
+    });
+  });
+
+  test('F Major Chord', () => {
+    expect(getFingersFromChord({
+      'first': 1,
+      'second': 1,
+      'third': 2,
+      'fourth': 3,
+      'fifth': 3,
+      'sixth': 1
+    })).toEqual({
+      'first': [1],
+      'second': [1],
+      'third': [2],
+      'fourth': [4],
+      'fifth': [3],
+      'sixth': [1]
+    });
+  });
+
+  test('G Major Chord', () => {
+    expect(getFingersFromChord({
+      'first': 3,
+      'second': 0,
+      'third': 0,
+      'fourth': 0,
+      'fifth': 2,
+      'sixth': 3
+    })).toEqual({
+      'first': [3],
+      'second': [0],
+      'third': [0],
+      'fourth': [0],
+      'fifth': [1],
+      'sixth': [2]
     });
   });
 });
