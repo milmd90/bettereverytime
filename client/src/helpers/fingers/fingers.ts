@@ -59,7 +59,7 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
         } else {
           digit = digits.shift();
         }
-        console.log(`${fingerFret} ${string} ${digit} `)
+        // console.log(`${fingerFret} ${string} ${digit} `)
         fingers[string] = [digit];
       } else if (fret < fingerFret) {
         digit = null;
