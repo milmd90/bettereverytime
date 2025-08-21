@@ -26,8 +26,6 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
     next = getNextMinFretValue(chord, fingerFrets);
   }
 
-  console.log({fingerFrets})
-
   // going in reverse string order, handle open and mute strings
   // slice before bc reverse modifies the original array
   const reversedStrings = strings.slice().reverse();
