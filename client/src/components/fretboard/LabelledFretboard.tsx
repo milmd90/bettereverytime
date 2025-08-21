@@ -1,4 +1,4 @@
-import { IChord, IFingers, IScale } from "../../helpers/common";
+import { IFingers, IScale } from "../../helpers/common";
 import Fretboard from './Fretboard';
 
 

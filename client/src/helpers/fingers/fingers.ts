@@ -20,7 +20,6 @@ export function getFingersFromChord(chord: IChord): IFingers {
   // v0.4
   // get array of fingered fret values
   const fingerFrets: number[] = [];
-  const digits = [1, 2, 3, 4];
   let next = getNextMinFretValue(chord, fingerFrets);
   while (next !== null) {
     fingerFrets.push(next);
@@ -42,6 +41,7 @@ export function getFingersFromChord(chord: IChord): IFingers {
   });
 
   // allow first finger barre
+  const digits = [1, 2, 3, 4];
   const fingerFret = fingerFrets.shift();
   let barre: boolean|null = null;
   let digit: number|null = null;
@@ -57,8 +57,9 @@ export function getFingersFromChord(chord: IChord): IFingers {
       } else if (barre === false) {
         digit = digits.shift();
       }
+      console.log(`${string} ${fret} ${digit} ${barre}`);
       fingers[string] = [digit];
-    } else if (fret < fingerFret) {
+    } else if (barre && fret < fingerFret) {
       barre = false;
     }
   });
@@ -70,6 +71,7 @@ export function getFingersFromChord(chord: IChord): IFingers {
       if (fingerFret === fret) {
         const digit = digits.shift();
         fingers[string] = [digit];
+        console.log(`${string} ${fret} ${digit} ${barre}`);
       }
     });
   });

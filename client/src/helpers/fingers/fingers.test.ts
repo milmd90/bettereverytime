@@ -101,8 +101,8 @@ describe('Chord', () => {
       'sixth': 0
     })).toEqual({
       'first': [0],
-      'second': [3],
-      'third': [2],
+      'second': [1],
+      'third': [1],
       'fourth': [1],
       'fifth': [0],
       'sixth': [0]
@@ -172,11 +172,47 @@ describe('Chord', () => {
       'fifth': 0,
       'sixth': null
     })).toEqual({
-      'first': [2],
-      'second': [3],
+      'first': [1],
+      'second': [2],
       'third': [1],
       'fourth': [0],
       'fifth': [0],
+      'sixth': []
+    });
+  });
+
+  test('D chord C Shape', () => {
+    expect(getFingersFromChord({
+      'first': null,
+      'second': 3,
+      'third': 2,
+      'fourth': 4,
+      'fifth': 5,
+      'sixth': null
+    })).toEqual({
+      'first': [],
+      'second': [2],
+      'third': [1],
+      'fourth': [3],
+      'fifth': [4],
+      'sixth': []
+    });
+  });
+
+  test('D chord C Shape', () => {
+    expect(getFingersFromChord({
+      'first': 2,
+      'second': 3,
+      'third': 2,
+      'fourth': 4,
+      'fifth': null,
+      'sixth': null
+    })).toEqual({
+      'first': [1],
+      'second': [2],
+      'third': [1],
+      'fourth': [3],
+      'fifth': [],
       'sixth': []
     });
   });
