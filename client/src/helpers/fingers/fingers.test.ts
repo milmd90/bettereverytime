@@ -181,6 +181,24 @@ describe('Chord', () => {
     });
   });
 
+  test('D# Major Chord', () => {
+    expect(getFingersFromChord({
+      'first':3,
+      'second': 4,
+      'third': 3,
+      'fourth': 1,
+      'fifth': 1,
+      'sixth': 3
+    })).toEqual({
+      'first': [],
+      'second': [],
+      'third': [],
+      'fourth': [],
+      'fifth': [],
+      'sixth': []
+    });
+  });
+
   test('E Major Chord', () => {
     expect(getFingersFromChord({
       'first':0,

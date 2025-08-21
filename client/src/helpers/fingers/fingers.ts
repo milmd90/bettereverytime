@@ -57,9 +57,10 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
           didBarre = true;
         } else {
           digit = digits.shift();
-          if (digit === undefined) {
-            badFingering = true;
-          }
+        }
+        // ran out of digits
+        if (digit === undefined) {
+          badFingering = true;
         }
         // console.log(`${fingerFret} ${string} ${digit} `)
         fingers[string] = [digit];
@@ -72,7 +73,10 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
     }
   });
 
-  if (badFingering) return getEmptyFingers();
+  if (badFingering) {
+    console.log('hit')
+    return getEmptyFingers();
+  }
 
   return fingers;
 }
