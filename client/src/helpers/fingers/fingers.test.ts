@@ -127,6 +127,24 @@ describe('Chord', () => {
     });
   });
 
+  test('F chord', () => {
+    expect(getFingersFromChord({
+      'first': 1,
+      'second': 1,
+      'third': 2,
+      'fourth': 3,
+      'fifth': 3,
+      'sixth': 1
+    })).toEqual({
+      'first': [1],
+      'second': [1],
+      'third': [2],
+      'fourth': [4],
+      'fifth': [3],
+      'sixth': [1]
+    });
+  });
+
   test('E chord', () => {
     expect(getFingersFromChord({
       'first':0,

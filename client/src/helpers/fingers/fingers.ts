@@ -18,7 +18,7 @@ export function getFingersFromChord(chord: IChord): IFingers {
   }
 
   // v0.4
-  // get array of fret values
+  // get array of fingered fret values
   const fingerFrets: number[] = [];
   const digits = [1, 2, 3, 4];
   let next = getNextMinFretValue(chord, fingerFrets);
@@ -27,7 +27,10 @@ export function getFingersFromChord(chord: IChord): IFingers {
     next = getNextMinFretValue(chord, fingerFrets);
   }
 
-  strings.forEach((string) => {
+  // going in reverse string order, handle open and mute strings
+  // slice before bc reverse modifies the original array
+  const reversedStrings = strings.slice().reverse();
+  reversedStrings.forEach((string) => {
     const fret = chord[string];
     // handle missing strings
     if (fret === null) {
@@ -38,13 +41,33 @@ export function getFingersFromChord(chord: IChord): IFingers {
     }
   });
 
+  // allow first finger barre
+  const fingerFret = fingerFrets.shift();
+  let barre: boolean|null = null;
+  let digit: number|null = null;
+  reversedStrings.forEach((string) => {
+    const fret = chord[string];
+    
+    if (fingerFret === fret) {
+      if (barre === null) {
+        barre = true;
+        digit = digits.shift();
+      } else if (barre === true) {
+        // do nothing, continue barre
+      } else if (barre === false) {
+        digit = digits.shift();
+      }
+      fingers[string] = [digit];
+    } else if (fret < fingerFret) {
+      barre = false;
+    }
+  });
+
   // set fingers based on frets index
-  // slice before bc reverse modifies the original array
-  const reversedStrings = strings.slice().reverse();
   fingerFrets.forEach((fingerFret) => {
     reversedStrings.forEach((string) => {
       const fret = chord[string];
-      if (fingerFret === fret && fret > 0) {
+      if (fingerFret === fret) {
         const digit = digits.shift();
         fingers[string] = [digit];
       }
