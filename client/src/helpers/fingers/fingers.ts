@@ -17,62 +17,38 @@ export function getFingersFromChord(chord: IChord): IFingers {
     return fingers;
   }
 
-  // open chord
-  // const min = getNextMinFretValue(chord);
-  // if (min === null) {
-  //   return fingers;
-  // }
-
-  // // v0.1
-  // strings.reverse().forEach((string) => {
-  //   const fret = chord[string];
-  //   if (fret === min) {
-  //     fingers[string] = [1];
-  //   } else if (fret === min + 1) {
-  //     fingers[string] = [2];
-  //   } else if (fret === min + 2) {
-  //     fingers[string] = [3];
-  //   } else if (fret === min + 3) {
-  //     fingers[string] = [4];
-  //   }
-  // })
-
-  // // v0.2
-  // strings.reverse().forEach((string) => {
-  //   const min = getNextMinFretValue(chord, [0]);
-  //   const fret = chord[string];
-  //   if (fret <= 0) {
-  //     fingers[string] = [0];
-  //   } else if (fret === min) {
-  //     fingers[string] = [1];
-  //   } else if (fret === min + 1) {
-  //     fingers[string] = [2];
-  //   } else if (fret === min + 2) {
-  //     fingers[string] = [3];
-  //   } else if (fret === min + 3) {
-  //     fingers[string] = [4];
-  //   }
-  // })
-
-
-  // v0.3
+  // v0.4
   // get array of fret values
-  const frets: number[] = [];
-  let next = getNextMinFretValue(chord, frets);
+  const fingerFrets: number[] = [];
+  const digits = [1, 2, 3, 4];
+  let next = getNextMinFretValue(chord, fingerFrets);
   while (next !== null) {
-    frets.push(next);
-    next = getNextMinFretValue(chord, frets);
+    fingerFrets.push(next);
+    next = getNextMinFretValue(chord, fingerFrets);
   }
-  // set fingers based on frets index
-  strings.reverse().forEach((string) => {
+
+  strings.forEach((string) => {
     const fret = chord[string];
+    // handle missing strings
     if (fret === null) {
       fingers[string] = [];
+    // handle open strings
     } else if (fret <= 0) {
       fingers[string] = [0];
-    } else {
-      fingers[string] = [frets.indexOf(fret) +1];
     }
+  });
+
+  // set fingers based on frets index
+  // slice before bc reverse modifies the original array
+  const reversedStrings = strings.slice().reverse();
+  fingerFrets.forEach((fingerFret) => {
+    reversedStrings.forEach((string) => {
+      const fret = chord[string];
+      if (fingerFret === fret && fret > 0) {
+        const digit = digits.shift();
+        fingers[string] = [digit];
+      }
+    });
   });
 
   return fingers;

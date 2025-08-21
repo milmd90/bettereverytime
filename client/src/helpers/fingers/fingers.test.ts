@@ -37,7 +37,7 @@ describe('Chord', () => {
     });
   });
 
-  test('boring chord', () => {
+  test('barre chord', () => {
     expect(getFingersFromChord({
       'first': 1,
       'second': 1,
@@ -91,77 +91,77 @@ describe('Chord', () => {
     });
   });
 
-  // test('A chord', () => {
-  //   expect(getFingersFromChord({
-  //     'first': 0,
-  //     'second': 2,
-  //     'third': 2,
-  //     'fourth': 2,
-  //     'fifth': 0,
-  //     'sixth': 0
-  //   })).toEqual({
-  //     'first': [0],
-  //     'second': [0],
-  //     'third': [1],
-  //     'fourth': [3],
-  //     'fifth': [2],
-  //     'sixth': [0]
-  //   });
-  // });
+  test('A chord', () => {
+    expect(getFingersFromChord({
+      'first': 0,
+      'second': 2,
+      'third': 2,
+      'fourth': 2,
+      'fifth': 0,
+      'sixth': 0
+    })).toEqual({
+      'first': [0],
+      'second': [3],
+      'third': [2],
+      'fourth': [1],
+      'fifth': [0],
+      'sixth': [0]
+    });
+  });
 
-  // test('G chord', () => {
-  //   expect(getFingersFromChord({
-  //     'first': 3,
-  //     'second': 0,
-  //     'third': 0,
-  //     'fourth': 0,
-  //     'fifth': 2,
-  //     'sixth': 3
-  //   })).toEqual({
-  //     'first': [3],
-  //     'second': [0],
-  //     'third': [0],
-  //     'fourth': [0],
-  //     'fifth': [1],
-  //     'sixth': [2]
-  //   });
-  // });
+  test('G chord', () => {
+    expect(getFingersFromChord({
+      'first': 3,
+      'second': 0,
+      'third': 0,
+      'fourth': 0,
+      'fifth': 2,
+      'sixth': 3
+    })).toEqual({
+      'first': [3],
+      'second': [0],
+      'third': [0],
+      'fourth': [0],
+      'fifth': [1],
+      'sixth': [2]
+    });
+  });
 
-  // test('E chord', () => {
-  //   expect(getFingersFromChord({
-  //     'first':0,
-  //     'second': 0,
-  //     'third': 1,
-  //     'fourth': 2,
-  //     'fifth': 2,
-  //     'sixth': 0
-  //   })).toEqual({
-  //     'first': [0],
-  //     'second': [0],
-  //     'third': [1],
-  //     'fourth': [3],
-  //     'fifth': [2],
-  //     'sixth': [0]
-  //   });
-  // });
+  test('E chord', () => {
+    expect(getFingersFromChord({
+      'first':0,
+      'second': 0,
+      'third': 1,
+      'fourth': 2,
+      'fifth': 2,
+      'sixth': 0
+    })).toEqual({
+      'first': [0],
+      'second': [0],
+      'third': [1],
+      'fourth': [3],
+      'fifth': [2],
+      'sixth': [0]
+    });
+  });
 
-  // test('D chord', () => {
-  //   expect(getFingersFromChord({
-  //     'first': 2,
-  //     'second': 3,
-  //     'third': 2,
-  //     'fourth': 0,
-  //     'fifth': 0,
-  //     'sixth': null
-  //   })).toEqual({
-  //     'first': [1],
-  //     'second': [2],
-  //     'third': [1],
-  //     'fourth': [0],
-  //     'fifth': [0],
-  //     'sixth': []
-  //   });
-  // });
+  test('D chord', () => {
+    expect(getFingersFromChord({
+      'first': 2,
+      'second': 3,
+      'third': 2,
+      'fourth': 0,
+      'fifth': 0,
+      'sixth': null
+    })).toEqual({
+      'first': [2],
+      'second': [3],
+      'third': [1],
+      'fourth': [0],
+      'fifth': [0],
+      'sixth': []
+    });
+  });
 });
 
 
