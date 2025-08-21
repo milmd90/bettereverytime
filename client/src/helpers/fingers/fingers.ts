@@ -26,6 +26,8 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
     next = getNextMinFretValue(chord, fingerFrets);
   }
 
+  console.log({fingerFrets})
+
   // going in reverse string order, handle open and mute strings
   // slice before bc reverse modifies the original array
   const reversedStrings = strings.slice().reverse();
@@ -42,8 +44,8 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
 
   // CORE LOGIC
   const digits = [1, 2, 3, 4];
-  let digit: number|null = null;
   fingerFrets.forEach((fingerFret) => {
+    let digit: number|null = null;
     let didBarre: boolean = false;
     reversedStrings.forEach((string) => {
       const fret = chord[string];
@@ -57,9 +59,10 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
         } else {
           digit = digits.shift();
         }
+        console.log(`${fingerFret} ${string} ${digit} `)
         fingers[string] = [digit];
       } else if (fret < fingerFret) {
-        digit = null
+        digit = null;
       }
     });
     if (didBarre && numBarres) {

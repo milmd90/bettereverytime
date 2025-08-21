@@ -234,6 +234,24 @@ describe('Chord', () => {
       'sixth': []
     });
   });
+
+  test('D chord G Shape', () => {
+    expect(getFingersFromChord({
+      'first': 10,
+      'second': 7,
+      'third': 7,
+      'fourth': 7,
+      'fifth': 9,
+      'sixth': 10
+    })).toEqual({
+      'first': [4],
+      'second': [1],
+      'third': [1],
+      'fourth': [1],
+      'fifth': [2],
+      'sixth': [3]
+    });
+  });
 });
 
 
