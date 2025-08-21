@@ -73,6 +73,78 @@ describe('Chord', () => {
     });
   });
 
+  test('A Major G Shape Chord', () => {
+    expect(getFingersFromChord({
+      'first': 5,
+      'second': 2,
+      'third': 2,
+      'fourth': 2,
+      'fifth': 0,
+      'sixth': 0
+    })).toEqual({
+      'first': [4],
+      'second': [1],
+      'third': [1],
+      'fourth': [1],
+      'fifth': [0],
+      'sixth': [0]
+    });
+  });
+
+  test('A Major G Shape Chord 2', () => {
+    expect(getFingersFromChord({
+      'first': 5,
+      'second': 5,
+      'third': 2,
+      'fourth': 2,
+      'fifth': 0,
+      'sixth': 0
+    })).toEqual({
+      'first': [4],
+      'second': [3],
+      'third': [1],
+      'fourth': [1],
+      'fifth': [0],
+      'sixth': [0]
+    });
+  });
+
+  test('A Major 7th G Shape Chord', () => {
+    expect(getFingersFromChord({
+      'first': 4,
+      'second': 2,
+      'third': 2,
+      'fourth': 2,
+      'fifth': null,
+      'sixth': null
+    }, 1)).toEqual({
+      'first': [3],
+      'second': [1],
+      'third': [1],
+      'fourth': [1],
+      'fifth': [],
+      'sixth': []
+    });
+  });
+
+  test('A Dom7 G Shape Chord', () => {
+    expect(getFingersFromChord({
+      'first': 3,
+      'second': 2,
+      'third': 2,
+      'fourth': 2,
+      'fifth': null,
+      'sixth': null
+    }, 1)).toEqual({
+      'first': [2],
+      'second': [1],
+      'third': [1],
+      'fourth': [1],
+      'fifth': [],
+      'sixth': []
+    });
+  });
+
   test('C Major Chord', () => {
     expect(getFingersFromChord({
       'first': 0,

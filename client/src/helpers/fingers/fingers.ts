@@ -17,7 +17,16 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
     return fingers;
   }
 
-  // v0.4
+  function getNumFingersNeeded(chord: IChord, fingers: IFingers): number {
+    let num = 0;
+    strings.forEach((string) => {
+      if (chord[string] && !fingers[string][0]) {
+        num++;
+      }
+    })
+    return num;
+  }
+
   // get array of fingered fret values
   const fingerFrets: number[] = [];
   let next = getNextMinFretValue(chord, fingerFrets);
@@ -43,12 +52,25 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
   // CORE LOGIC
   const digits = [1, 2, 3, 4];
   let badFingering = false;
+  let lastFingeredFret = null;
   fingerFrets.forEach((fingerFret) => {
     let digit: number|null = null;
     let didBarre: boolean = false;
+    const numFingersNeeded = getNumFingersNeeded(chord, fingers);
+
     reversedStrings.forEach((string) => {
       const fret = chord[string];
       if (fret === fingerFret) {
+
+        // Skip finger if fret gap and extra fingers
+        let fretGap = lastFingeredFret && fingerFret - lastFingeredFret;
+        while (fretGap > 1 && numFingersNeeded < digits.length) {
+          // console.log('skip');
+          digits.shift();
+          fretGap--;
+        }
+
+        // Set finger value
         if (!digit) {
           digit = digits.shift();
         } else if (numBarres === undefined && digit === 1) {
@@ -58,12 +80,15 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
         } else {
           digit = digits.shift();
         }
+
         // ran out of digits
         if (digit === undefined) {
           badFingering = true;
         }
+
         // console.log(`${fingerFret} ${string} ${digit} `)
         fingers[string] = [digit];
+
       } else if (fret < fingerFret) {
         digit = null;
       }
@@ -71,6 +96,7 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
     if (didBarre && numBarres) {
       numBarres--;
     }
+    lastFingeredFret = fingerFret;
   });
 
   if (badFingering) {
