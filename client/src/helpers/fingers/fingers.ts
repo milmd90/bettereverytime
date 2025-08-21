@@ -11,7 +11,7 @@ export const getEmptyFingers = (): IFingers => {
   };
 };
 
-export function getFingersFromChord(chord: IChord): IFingers {
+export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers {
   const fingers = getEmptyFingers();
   if (!chord) {
     return fingers;
@@ -40,40 +40,31 @@ export function getFingersFromChord(chord: IChord): IFingers {
     }
   });
 
-  // allow first finger barre
+  // CORE LOGIC
   const digits = [1, 2, 3, 4];
-  const fingerFret = fingerFrets.shift();
-  let barre: boolean|null = null;
   let digit: number|null = null;
-  reversedStrings.forEach((string) => {
-    const fret = chord[string];
-    
-    if (fingerFret === fret) {
-      if (barre === null) {
-        barre = true;
-        digit = digits.shift();
-      } else if (barre === true) {
-        // do nothing, continue barre
-      } else if (barre === false) {
-        digit = digits.shift();
-      }
-      console.log(`${string} ${fret} ${digit} ${barre}`);
-      fingers[string] = [digit];
-    } else if (barre && fret < fingerFret) {
-      barre = false;
-    }
-  });
-
-  // set fingers based on frets index
   fingerFrets.forEach((fingerFret) => {
+    let didBarre: boolean = false;
     reversedStrings.forEach((string) => {
       const fret = chord[string];
-      if (fingerFret === fret) {
-        const digit = digits.shift();
+      if (fret === fingerFret) {
+        if (!digit) {
+          digit = digits.shift();
+        } else if (numBarres === undefined && digit === 1) {
+          didBarre = true;
+        } else if (didBarre || numBarres > 0) {
+          didBarre = true;
+        } else {
+          digit = digits.shift();
+        }
         fingers[string] = [digit];
-        console.log(`${string} ${fret} ${digit} ${barre}`);
+      } else if (fret < fingerFret) {
+        digit = null
       }
     });
+    if (didBarre && numBarres) {
+      numBarres--;
+    }
   });
 
   return fingers;

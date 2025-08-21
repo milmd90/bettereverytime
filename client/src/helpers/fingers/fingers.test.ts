@@ -153,13 +153,31 @@ describe('Chord', () => {
       'fourth': 2,
       'fifth': 2,
       'sixth': 0
-    })).toEqual({
+    }, 0)).toEqual({
       'first': [0],
       'second': [0],
       'third': [1],
       'fourth': [3],
       'fifth': [2],
       'sixth': [0]
+    });
+  });
+
+  test('E half dim chord', () => {
+    expect(getFingersFromChord({
+      'first': 3,
+      'second': 3,
+      'third': 3,
+      'fourth': 2,
+      'fifth': null,
+      'sixth': null
+    }, 1)).toEqual({
+      'first': [2],
+      'second': [2],
+      'third': [2],
+      'fourth': [1],
+      'fifth': [],
+      'sixth': []
     });
   });
 
