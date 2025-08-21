@@ -74,7 +74,6 @@ export function getFingersFromChord(chord: IChord, numBarres?: number): IFingers
   });
 
   if (badFingering) {
-    console.log('hit')
     return getEmptyFingers();
   }
 
