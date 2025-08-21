@@ -2,14 +2,14 @@ import { useState, MouseEvent } from 'react';
 import { useQuery } from '@apollo/client';
 import { QUERY_CHORDS } from '../../../utils/queries';
 import {
-  IStringData,
-  IChordTab,
+  ITab,
   emptyTab,
-  tabStrings,
+  strings,
   convertChordsToTabs,
   createChordVariations,
   updateChordsWithPosition,
   sortChordsByLowest,
+  IStringValue,
 } from '../../../helpers/common';
 import {
   getQualityFromAbbrev
@@ -22,7 +22,7 @@ import ChordDiagram from '../../chord-diagram/ChordDiagram';
 
 
 function Cell(props: {
-  data: IStringData
+  data: IStringValue
   showColors: boolean
 }): React.ReactElement {
   const { tone, fret } = props.data;
@@ -39,7 +39,7 @@ function Cell(props: {
 function Display(props: {
   data: IChordParams,
   showColors: boolean,
-  onChange: (data: IChordTab) => void
+  onChange: (data: ITab) => void
 }) {
   const {
     root,
@@ -69,11 +69,11 @@ function Display(props: {
         <div
           className="tab-row"
         >
-          {tabStrings.map((tabString) =>
+          {strings.map((string) =>
             <Cell
-              key={tabString}
+              key={string}
               showColors={props.showColors}
-              data={emptyTab[tabString]}
+              data={emptyTab[string]}
             />
           )}
         </div>
@@ -81,7 +81,7 @@ function Display(props: {
     )
   }
 
-  let tabArray: IChordTab[] = convertChordsToTabs(data.chords, root);
+  let tabArray: ITab[] = convertChordsToTabs(data.chords, root);
   tabArray = updateChordsWithPosition(tabArray, position);
   tabArray = sortChordsByLowest(tabArray);
   const optionIndex: number = option % tabArray.length;
@@ -90,12 +90,13 @@ function Display(props: {
   const variationArray = createChordVariations([baseTab], quality);
   const voicingIndex: number = voicing % variationArray.length;
   const renderTab = variationArray[voicingIndex];
+  
   props.onChange(renderTab);
 
   const setDetailPosition = (e: MouseEvent): void => {
     const diagrams = Array.from(document.getElementsByClassName('chord-diagram') as HTMLCollectionOf<HTMLElement>)
     diagrams.forEach((diagram) => {
-      diagram.style.left = e.pageX + -115 + 'px';
+      diagram.style.left = e.pageX + -125 + 'px';
       diagram.style.top = e.pageY + 20 + 'px';
     });
   }
@@ -113,11 +114,11 @@ function Display(props: {
         }}
         onMouseOut={() => setShowDetail(false)}
       >
-        {tabStrings.map((tabString) =>
+        {strings.map((string) =>
           <Cell
-            key={tabString}
+            key={string}
             showColors={props.showColors}
-            data={renderTab[tabString]}
+            data={renderTab[string]}
           />
         )}
       </div>

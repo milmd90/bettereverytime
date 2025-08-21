@@ -986,7 +986,7 @@
     "third": 2,
     "fourth": 0,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 2
   },
   {
     "shape": "D",
@@ -996,7 +996,7 @@
     "third": 2,
     "fourth": 0,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 2
   },
   {
     "shape": "D",
@@ -1006,7 +1006,7 @@
     "third": 2,
     "fourth": 0,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 2
   },
   {
     "shape": "D",
@@ -1016,7 +1016,7 @@
     "third": 2,
     "fourth": 2,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 2
   },
   {
     "shape": "D",
@@ -1026,7 +1026,7 @@
     "third": 2,
     "fourth": 1,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 2
   },
   {
     "shape": "D",
@@ -1036,7 +1036,7 @@
     "third": 2,
     "fourth": 0,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 2
   },
   {
     "shape": "D",
@@ -1046,7 +1046,7 @@
     "third": 2,
     "fourth": 2,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 2
   },
   {
     "shape": "D",
@@ -1056,7 +1056,7 @@
     "third": 2,
     "fourth": 0,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 1
   },
   {
     "shape": "D",
@@ -1066,7 +1066,7 @@
     "third": 2,
     "fourth": 3,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 1
   },
   {
     "shape": "D",
@@ -1076,7 +1076,7 @@
     "third": 2,
     "fourth": 0,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 1
   },
   {
     "shape": "D",
@@ -1086,7 +1086,7 @@
     "third": 2,
     "fourth": 3,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 1
   },
   {
     "shape": "D",
@@ -1106,7 +1106,7 @@
     "third": 2,
     "fourth": 2,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 1
   },
   {
     "shape": "D",
@@ -1116,7 +1116,7 @@
     "third": 2,
     "fourth": 1,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 1
   },
   {
     "shape": "D",
@@ -1126,7 +1126,7 @@
     "third": 2,
     "fourth": 0,
     "fifth": 0,
-    "sixth": -2
+    "sixth": 1
   },
   {
     "shape": "D",
@@ -1136,17 +1136,7 @@
     "third": 2,
     "fourth": 2,
     "fifth": 0,
-    "sixth": -2
-  },
-  {
-    "shape": "D",
-    "quality": "half diminished",
-    "first": 1,
-    "second": 1,
-    "third": 1,
-    "fourth": 0,
-    "fifth": -1,
-    "sixth": -2
+    "sixth": 1
   },
   {
     "shape": "D",
@@ -1157,16 +1147,6 @@
     "fourth": 0,
     "fifth": -1,
     "sixth": 1
-  },
-  {
-    "shape": "D",
-    "quality": "diminished",
-    "first": 1,
-    "second": 0,
-    "third": 1,
-    "fourth": 0,
-    "fifth": -1,
-    "sixth": -2
   },
   {
     "shape": "D",

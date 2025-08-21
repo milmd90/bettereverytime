@@ -1,6 +1,7 @@
 import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
-import { tabStrings, IScale, TabString, getStringPitch } from "../../helpers/common";
+import { strings, IScale, ChordString, getStringPitch, IFingers } from "../../helpers/common";
+import { getMinScaleFretValue } from '../../helpers/scales';
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -15,9 +16,9 @@ function FretboardString(props: {
   start: number,
   end: number,
   frets: number[],
-  fingers: number[]
+  fingers: number[],
   root: string,
-  string: TabString,
+  string: ChordString,
 }) {
   const frets = range(props.start, props.end).map((i) => {
     const stringPitch = getStringPitch(props.string);
@@ -95,13 +96,13 @@ export function OpenFrets(props: {
 
   return (
     <div className="open-frets">
-      {tabStrings.map((tabString) => {
-        const frets = props.scale[tabString];
+      {strings.map((string) => {
+        const frets = props.scale[string];
         const hasOpenString = frets.includes(0);
-        const stringPitch = getStringPitch(tabString);
+        const stringPitch = getStringPitch(string);
         const tone = getTone(props.root, 0, stringPitch);
 
-        return <span key={tabString} className={`fret-box fret-0`}>
+        return <span key={string} className={`fret-box fret-0`}>
           {hasOpenString && <div className={`finger-value tone-${tone}`}>
             {props.showFingers ? '0' : ''}
           </div>}
@@ -113,22 +114,24 @@ export function OpenFrets(props: {
 
 export default function Fretboard(props: {
   frets: IScale
-  fingers?: IScale
+  fingers?: IFingers
   root: string,
   startFret?: number,
   endFret?: number
+  referenceFret?: boolean
 }) {
   const {
     frets,
     fingers,
     root,
     startFret = 0,
-    endFret= 17
+    endFret = 17,
   } = props;
   
   const fretMarkers = [3, 5, 7, 9, 12, 15, 17];
-  const fretNumbers = startFret > 0 ? [...fretMarkers, startFret] : fretMarkers;
   const startFretAdjusted = startFret < 1 ? 1 : startFret;
+  const referenceFret = props.referenceFret ? startFretAdjusted : null;
+  const fretNumbers = [...fretMarkers, referenceFret];
 
   return (
     <div className={`fretboard`}>
@@ -146,15 +149,15 @@ export default function Fretboard(props: {
             fretDoubleMarkers={[12]}
           />
           <div className="fretboard-strings">
-            {tabStrings.map((tabString) =>
+            {strings.map((string) =>
               <FretboardString
-                key={tabString}
+                key={string}
                 start={startFretAdjusted}
                 end={endFret}
                 root={root}
-                string={tabString}
-                frets={frets[tabString]}
-                fingers={fingers ? fingers[tabString] : []}
+                string={string}
+                frets={frets[string]}
+                fingers={fingers ? fingers[string] : []}
               />
             )}
           </div>

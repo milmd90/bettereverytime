@@ -1,4 +1,4 @@
-import { IChordData, TabValue, stringPitch} from './common';
+import { IChordDescription, ChordValue, stringPitch} from './common';
 
 const pitchTones = {
   "Ab": 0,
@@ -24,7 +24,7 @@ const pitchTones = {
   "G#": 0
 }
 
-export function convertPitchToTone(pitch: string): TabValue {
+export function convertPitchToTone(pitch: string): ChordValue {
   if (
     pitch === "Ab" ||
     pitch === "A" ||
@@ -53,7 +53,7 @@ export function convertPitchToTone(pitch: string): TabValue {
   return null
 }
 
-export function pitchDifference(start: string, end: string): TabValue {
+export function pitchDifference(start: string, end: string): ChordValue {
   const startTone = convertPitchToTone(start);
   const endTone = convertPitchToTone(end);
   if (null === startTone || null === endTone) return null;
@@ -61,7 +61,7 @@ export function pitchDifference(start: string, end: string): TabValue {
   return (12 + endTone - startTone) % 12;
 }
 
-export function getTone(root: string, fret: TabValue, string: stringPitch): TabValue {
+export function getTone(root: string, fret: ChordValue, string: stringPitch): ChordValue {
   if (null === fret) return null;
   const stringTone = convertPitchToTone(string.toUpperCase());
   const rootTone = convertPitchToTone(root);
@@ -74,7 +74,7 @@ export function getTone(root: string, fret: TabValue, string: stringPitch): TabV
   return result;
 }
 
-export function pitchDownInSemitones(chord: IChordData, semitones: number): IChordData {
+export function pitchDownInSemitones(chord: IChordDescription, semitones: number): IChordDescription {
   return {
     shape: chord.shape,
     quality: chord.quality,
