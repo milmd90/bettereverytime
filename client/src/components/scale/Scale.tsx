@@ -64,7 +64,7 @@ export default function Scale(props: {
 
   return (
     <div className='item left'>
-      <h4>
+      <h4 className='scale-header'>
         {rootQualityPattern}: {adjustedShapeName}
       </h4>
       <div id={`${fretboardId}`} className={`pattern ${qualityPatternClasses}`}>

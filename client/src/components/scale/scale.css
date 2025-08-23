@@ -1,3 +1,7 @@
+.scale-header {
+  margin-left: 30px;
+}
+
 .pattern {
   display: flex;
   flex-direction: column;
@@ -8,7 +12,7 @@
 }
 
 .pattern .fret-0 {
-  /* width: 30px; */
+  width: 30px;
 }
 
 .pattern .fret-1 {
