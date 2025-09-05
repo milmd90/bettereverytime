@@ -304,12 +304,10 @@ export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
     const frets: number[] = [];
     strings.forEach((string) => {
       const fretValue = tab[string].fret;
-      if (fretValue) {
-        frets.push(fretValue);
-      }
+      frets.push(fretValue);
     });
 
-    return parseInt(frets.sort().join(''));
+    return parseInt(frets.reverse().join(''));
   }
   
   return tabArray.sort((a: ITab, b: ITab) => {
