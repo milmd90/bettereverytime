@@ -346,12 +346,3 @@ export const emptyTab: ITab = {
   "sixth": emptyStringData,	
   "missing": [],
 }
-
-// export const emptyChord: IChord = {
-//   "first": null,
-//   "second": null,
-//   "third": null,
-//   "fourth": null,
-//   "fifth": null,
-//   "sixth": null,
-// }
