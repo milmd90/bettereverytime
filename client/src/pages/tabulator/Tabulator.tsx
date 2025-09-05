@@ -12,6 +12,7 @@ import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(12);
   const [numRows, setNumRows] = useState<number>(1);
+  const [allowMissing, toggleAllowMissing] = useState<boolean>(false);
   const [showColors, toggleShowColors] = useState<boolean>(true);
   const [modalOpen, setModalOpen] = useState('');
   const { loading, data } = useQuery(GET_PROFILE);
@@ -51,6 +52,7 @@ export default function Tabulator() {
         <div id='tab-mobile' className='container container-panel'>
           <Tab
             onChange={onChange}
+            allowMissing={allowMissing}
             showColors={showColors}
             numRows={1}
             numColumns={1}
@@ -60,6 +62,7 @@ export default function Tabulator() {
         <div id='tab' className='container container-panel'>
           <Tab
             onChange={onChange}
+            allowMissing={allowMissing}
             showColors={showColors}
             numRows={numRows}
             numColumns={numColumns}
@@ -68,6 +71,8 @@ export default function Tabulator() {
         </div>
         <div id='sidebar' className='column'>
           <Config
+            allowMissing={allowMissing}
+            toggleAllowMissing={() => toggleAllowMissing(!allowMissing)}
             showColors={showColors}
             toggleShowColors={() => toggleShowColors(!showColors)}
             numColumns={numColumns}

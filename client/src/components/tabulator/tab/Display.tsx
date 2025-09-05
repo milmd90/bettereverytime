@@ -38,6 +38,7 @@ function Cell(props: {
 
 function Display(props: {
   data: IChordParams,
+  allowMissing: boolean,
   showColors: boolean,
   onChange: (data: ITab) => void
 }) {
@@ -49,9 +50,9 @@ function Display(props: {
     option,
     voicing
   } = props.data;
-
+  const {allowMissing} = props;
+  
   const [showDetail, setShowDetail] = useState(false);
-  const [allowMissing, setAllowMissing] = useState(false);
 
   const tone = convertPitchToTone(root);
   const quality = getQualityFromAbbrev(abbrev);

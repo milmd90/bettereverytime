@@ -13,6 +13,7 @@ export interface IChordParams {
 }
 
 function Chord(props: {
+  allowMissing: boolean,
   showColors: boolean,
   isEditing: boolean,
   onChange: (data: ITab) => void
@@ -30,6 +31,7 @@ function Chord(props: {
     <div className="chord">
       <Display
         data={data}
+        allowMissing={props.allowMissing}
         showColors={props.showColors}
         onChange={props.onChange}
       />

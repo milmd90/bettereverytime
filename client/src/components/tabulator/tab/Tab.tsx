@@ -129,6 +129,7 @@ function EndColumn(props: {
 }
 
 function TabView(props: {
+  allowMissing: boolean,
   showColors: boolean,
   numColumns: number,
   isEditing: boolean,
@@ -143,6 +144,7 @@ function TabView(props: {
         <Chord
           key={i}
           isEditing={props.isEditing}
+          allowMissing={props.allowMissing}
           showColors={props.showColors}
           onChange={props.onChange(i)}
         />
@@ -167,6 +169,7 @@ function TabView(props: {
 }
 
 export default function Tab(props: {
+  allowMissing: boolean,
   showColors: boolean,
   numRows: number,
   numColumns: number,
@@ -180,6 +183,7 @@ export default function Tab(props: {
     views.push(
       <TabView
         key={rowNum}
+        allowMissing={props.allowMissing}
         showColors={props.showColors}
         numColumns={props.numColumns}
         isEditing={editingRow === rowNum}
