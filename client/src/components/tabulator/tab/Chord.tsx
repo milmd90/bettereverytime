@@ -36,8 +36,7 @@ function Chord(props: {
       option: 0,
       voicing: 0,
     })
-    // dont add root so we can keep chord when transposing
-  }, [data.quality, data.shape, data.position, allowIncomplete])
+  }, [data.root, data.quality, data.shape, data.position, allowIncomplete])
 
   return (
     <div className="chord">
