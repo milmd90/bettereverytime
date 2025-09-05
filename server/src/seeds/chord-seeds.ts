@@ -1,10 +1,14 @@
 import { Chord, ChordAttributes } from '../models/chord.js';
 import chordOptions from './chord-seeds.json' with {"type": "json"};
+import { getNumChordOptionTones, getNumChordTones} from '../common.js';
 
 const flattenChordData = (chordOptions): ChordAttributes[] => {
   function getChordsFromOption(chordOption) {
     const {shape, quality, first, second, third, fourth, fifth, sixth} = chordOption;
     const chords: ChordAttributes[] = [];
+
+    //
+    const numTones = getNumChordOptionTones(chordOption);
 
     first.forEach((firstFret) => {
       second.forEach((secondFret) => {
@@ -12,7 +16,7 @@ const flattenChordData = (chordOptions): ChordAttributes[] => {
           fourth.forEach((fourthFret) => {
             fifth.forEach((fifthFret) => {
               sixth.forEach((sixthFret) => {
-                chords.push({
+                const newChord = {
                   shape: shape,
                   quality: quality,
                   first: firstFret,
@@ -21,7 +25,10 @@ const flattenChordData = (chordOptions): ChordAttributes[] => {
                   fourth: fourthFret,
                   fifth: fifthFret,
                   sixth: sixthFret,
-                })
+                }
+                if (numTones === getNumChordTones(newChord)) {
+                  chords.push(newChord)
+                }
               })
             })
           })

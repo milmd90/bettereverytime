@@ -156,12 +156,11 @@ export function getFretSort(tab: ITab): number {
 
 // 
 export function convertChordsToTabs(chords: IChordDescription[], root: string): ITab[] {
-  function getValue(input: ChordValue, offset: number | null): ChordValue {
-    if (input === null || offset === null) return input;
-    return input + offset;
-  }
-
   function getStringValue(root: string, chord: IChordDescription, string: ChordString ): IStringValue {
+    function getValue(input: ChordValue, offset: number | null): ChordValue {
+      if (input === null || offset === null) return input;
+      return input + offset;
+    }
     const offset = pitchDifference(chord.shape, root);
     const relativeFret = chord[string];
     const fret = getValue(relativeFret, offset);
