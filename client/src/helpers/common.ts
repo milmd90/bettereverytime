@@ -294,8 +294,8 @@ export function createChordVariations(tab: ITab): ITab[] {
       const {newTab, resultKey} = createTab(tab, filter);
       const newTabTones = getTabTones(newTab);
       if (tabTones.length === newTabTones.length && !resultsLog.includes(resultKey)) {
-        resultsLog.push(resultKey);
         resultAray.push(newTab);
+        resultsLog.push(resultKey);
       }
     })
   }
