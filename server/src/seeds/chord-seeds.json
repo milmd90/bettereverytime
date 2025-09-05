@@ -82,131 +82,81 @@
   {
     "shape": "C",
     "quality": "minor",
-    "first": [-1],
+    "first": [-1, 3],
     "second": [1],
     "third": [0],
     "fourth": [1],
     "fifth": [3],
-    "sixth": [-1]
-  },
-  {
-    "shape": "C",
-    "quality": "minor",
-    "first": [3],
-    "second": [1],
-    "third": [0],
-    "fourth": [1],
-    "fifth": [3],
-    "sixth": [3]
+    "sixth": [-1, 3]
   },
   {
     "shape": "C",
     "quality": "minor 7th",
-    "first": [-1],
+    "first": [-1, 3],
     "second": [1],
     "third": [3],
     "fourth": [1],
     "fifth": [3],
-    "sixth": [-1]
-  },  
-  {
-    "shape": "C",
-    "quality": "minor 7th",
-    "first": [3],
-    "second": [1],
-    "third": [3],
-    "fourth": [1],
-    "fifth": [3],
-    "sixth": [3]
+    "sixth": [-1, 3]
   },
   {
     "shape": "C",
     "quality": "minor 9th",
-    "first": [-1],
+    "first": [-1, 3],
     "second": [3],
     "third": [3],
     "fourth": [1],
     "fifth": [3],
-    "sixth": [-1]
-  },
-  {
-    "shape": "C",
-    "quality": "minor 9th",
-    "first": [3],
-    "second": [3],
-    "third": [3],
-    "fourth": [1],
-    "fifth": [3],
-    "sixth": [3]
+    "sixth": [-1, 3]
   },
   {
     "shape": "C",
     "quality": "minor 7b9",
-    "first": [-1],
-    "second": [2],
-    "third": [0],
-    "fourth": [2],
-    "fifth": [3],
-    "sixth": [-1]
+    "first": [-1, 3],
+    "second": [1, 2],
+    "third": [0, 3],
+    "fourth": [1],
+    "fifth": [3, 4],
+    "sixth": [-1, 3]
   },
   {
     "shape": "C",
     "quality": "minor 6th",
-    "first": [-1],
+    "first": [-1, 3],
     "second": [1],
-    "third": [2],
+    "third": [0, 2],
     "fourth": [1],
-    "fifth": [3],
-    "sixth": [-1]
-  },
-  {
-    "shape": "C",
-    "quality": "minor 6th",
-    "first": [-1],
-    "second": [1],
-    "third": [0],
-    "fourth": [1],
-    "fifth": [0],
-    "sixth": [-1]
+    "fifth": [0, 3],
+    "sixth": [-1, 3]
   },
   {
     "shape": "C",
     "quality": "minor 6/9",
-    "first": [-1],
-    "second": [3],
-    "third": [2],
-    "fourth": [1],
-    "fifth": [3],
-    "sixth": [-1]
-  },
-  {
-    "shape": "C",
-    "quality": "minor 6/9",
-    "first": [3],
-    "second": [3],
-    "third": [2],
-    "fourth": [1],
-    "fifth": [3],
-    "sixth": [3]
+    "first": [-1, 3],
+    "second": [1, 3],
+    "third": [0, 2],
+    "fourth": [0, 1],
+    "fifth": [0, 3],
+    "sixth": [-1, 3]
   },
   {
     "shape": "C",
     "quality": "half diminished",
     "first": [2],
-    "second": [1],
+    "second": [1, 4],
     "third": [3],
-    "fourth": [1],
-    "fifth": [3],
+    "fourth": [1, 4],
+    "fifth": [1, 3],
     "sixth": [2]
   },
   {
     "shape": "C",
     "quality": "diminished",
     "first": [2],
-    "second": [1],
+    "second": [1, 4],
     "third": [2],
-    "fourth": [1],
-    "fifth": [3],
+    "fourth": [1, 4],
+    "fifth": [0, 3],
     "sixth": [2]
   },
   {
@@ -282,32 +232,12 @@
   {
     "shape": "A",
     "quality": "major 6/9",
-    "first": [2],
+    "first": [0, 2],
     "second": [2],
-    "third": [4],
-    "fourth": [2],
-    "fifth": [0],
-    "sixth": [0]
-  },
-  {
-    "shape": "A",
-    "quality": "major 6/9",
-    "first": [2],
-    "second": [2],
-    "third": [2],
-    "fourth": [2],
-    "fifth": [2],
-    "sixth": [0]
-  },
-  {
-    "shape": "A",
-    "quality": "major 6/9",
-    "first": [2],
-    "second": [2],
-    "third": [2],
-    "fourth": [2],
-    "fifth": [2],
-    "sixth": [2]
+    "third": [2, 4],
+    "fourth": [2, 4],
+    "fifth": [0, 2],
+    "sixth": [0, 2]
   },
   {
     "shape": "A",
@@ -316,17 +246,7 @@
     "second": [1],
     "third": [2],
     "fourth": [2],
-    "fifth": [0],
-    "sixth": [0]
-  },
-  {
-    "shape": "A",
-    "quality": "minor",
-    "first": [0],
-    "second": [1],
-    "third": [2],
-    "fourth": [2],
-    "fifth": [3],
+    "fifth": [0, 3],
     "sixth": [0]
   },
   {
@@ -362,42 +282,22 @@
   {
     "shape": "A",
     "quality": "minor 6th",
-    "first": [2],
+    "first": [0, 2],
     "second": [1],
     "third": [2],
     "fourth": [2],
     "fifth": [0],
-    "sixth": [0]
+    "sixth": [0, 2]
   },
   {
     "shape": "A",
     "quality": "minor 6/9",
-    "first": [2],
+    "first": [0, 2],
     "second": [1],
-    "third": [4],
-    "fourth": [2],
-    "fifth": [0],
-    "sixth": [0]
-  },
-  {
-    "shape": "A",
-    "quality": "minor 6/9",
-    "first": [2],
-    "second": [1],
-    "third": [2],
-    "fourth": [2],
-    "fifth": [2],
-    "sixth": [0]
-  },
-  {
-    "shape": "A",
-    "quality": "minor 6/9",
-    "first": [2],
-    "second": [1],
-    "third": [2],
-    "fourth": [2],
-    "fifth": [2],
-    "sixth": [2]
+    "third": [2, 4],
+    "fourth": [2, 4],
+    "fifth": [0, 2],
+    "sixth": [0, 2]
   },
   {
     "shape": "A",
@@ -423,17 +323,7 @@
     "shape": "G",
     "quality": "major",
     "first": [3],
-    "second": [0],
-    "third": [0],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "major",
-    "first": [3],
-    "second": [3],
+    "second": [0, 3],
     "third": [0],
     "fourth": [0],
     "fifth": [2],
@@ -443,17 +333,7 @@
     "shape": "G",
     "quality": "major 7th",
     "first": [2],
-    "second": [0],
-    "third": [0],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "major 7th",
-    "first": [2],
-    "second": [3],
+    "second": [0, 3],
     "third": [0],
     "fourth": [0],
     "fifth": [2],
@@ -463,39 +343,9 @@
     "shape": "G",
     "quality": "dominant 7th",
     "first": [1],
-    "second": [0],
+    "second": [0, 3],
     "third": [0],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "dominant 7th",
-    "first": [1],
-    "second": [3],
-    "third": [0],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "dominant 7th",
-    "first": [1],
-    "second": [0],
-    "third": [0],
-    "fourth": [3],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "dominant 7th",
-    "first": [1],
-    "second": [3],
-    "third": [0],
-    "fourth": [3],
+    "fourth": [0, 3],
     "fifth": [2],
     "sixth": [3]
   },
@@ -503,29 +353,9 @@
     "shape": "G",
     "quality": "dominant 9th",
     "first": [1],
-    "second": [0],
+    "second": [0, 3],
     "third": [2],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "dominant 9th",
-    "first": [1],
-    "second": [3],
-    "third": [2],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "dominant 9th",
-    "first": [1],
-    "second": [3],
-    "third": [2],
-    "fourth": [3],
+    "fourth": [0, 3],
     "fifth": [2],
     "sixth": [3]
   },
@@ -533,17 +363,7 @@
     "shape": "G",
     "quality": "7b9",
     "first": [1],
-    "second": [0],
-    "third": [1],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "7b9",
-    "first": [1],
-    "second": [3],
+    "second": [0, 3],
     "third": [1],
     "fourth": [0],
     "fifth": [2],
@@ -552,42 +372,22 @@
   {
     "shape": "G",
     "quality": "major 6th",
-    "first": [0],
-    "second": [0],
+    "first": [0, 3],
+    "second": [0, 3],
     "third": [0],
-    "fourth": [0],
+    "fourth": [0, 2],
     "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "major 6th",
-    "first": [0],
-    "second": [0],
-    "third": [0],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [0]
+    "sixth": [0, 3]
   },
   {
     "shape": "G",
     "quality": "major 6/9",
-    "first": [0],
-    "second": [0],
-    "third": [2],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [3]
-  },
-  {
-    "shape": "G",
-    "quality": "major 6/9",
-    "first": [0],
-    "second": [0],
-    "third": [2],
-    "fourth": [0],
-    "fifth": [2],
-    "sixth": [0]
+    "first": [0, 3],
+    "second": [0, 3],
+    "third": [0, 2],
+    "fourth": [0, 2],
+    "fifth": [0, 2],
+    "sixth": [0, 3]
   },
   {
     "shape": "G",
