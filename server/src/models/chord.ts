@@ -1,7 +1,7 @@
 import { DataTypes, Sequelize, Model, Optional } from 'sequelize';
 
-interface ChordAttributes {
-  id: number;
+export interface ChordAttributes {
+  id?: number;
   shape: string;
   quality: string;
   first: number;
