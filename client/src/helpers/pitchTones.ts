@@ -85,5 +85,6 @@ export function pitchDownInSemitones(chord: IChordDescription, semitones: number
     fourth: chord.fourth - semitones,
     fifth: chord.fifth - semitones,
     sixth: chord.sixth - semitones,
+    missing: chord.missing,
   };
 }

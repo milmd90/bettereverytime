@@ -1,6 +1,6 @@
 import {strings, getStringPitch, getTone, IChordDescription} from './copied.js'
 
-export function getNumChordOptionTones (chordOption): number {
+export function getChordOptionTones (chordOption): Set<number> {
   function getStringTones(root: string, chord: IChordDescription, string): number[] {
     const stringPitch = getStringPitch(string);
     if (stringPitch === null) return [];
@@ -12,12 +12,10 @@ export function getNumChordOptionTones (chordOption): number {
     nums.push(...getStringTones(chordOption.shape, chordOption, string))
   })
 
-  const uniqueElementsSet = new Set(nums);
-  const numberOfUnique = uniqueElementsSet.size;
-  return numberOfUnique;
+  return new Set(nums);
 }
 
-export function getNumChordTones (chord): number {
+export function getChordTones (chord): Set<number> {
   function getStringTone(root: string, chord: IChordDescription, string): number | null {
     const stringPitch = getStringPitch(string);
     if (stringPitch === null) return null;
@@ -30,7 +28,5 @@ export function getNumChordTones (chord): number {
     tone !== null && nums.push(tone);
   })
 
-  const uniqueElementsSet = new Set(nums);
-  const numberOfUnique = uniqueElementsSet.size;
-  return numberOfUnique;
+  return new Set(nums);
 }

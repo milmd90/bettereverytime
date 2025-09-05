@@ -15,6 +15,7 @@ const typeDefs = gql`
     fourth: Int
     fifth: Int
     sixth: Int
+    missing: [Int]
     userId: ID
   }
   type User {
@@ -37,7 +38,7 @@ const typeDefs = gql`
   }
   type Query {
     health: Health
-    chords(shape: String, quality: String): [Chord]
+    chords(shape: String, quality: String, missing: [Int]): [Chord]
     user(username: String!): User
     profile: User
   }

@@ -16,7 +16,8 @@ export interface IChordDescription {
   "third": number,
   "fourth": number,
   "fifth": number,
-  "sixth": number
+  "sixth": number,
+  "missing": number[],
 }
 
 export interface ITab {

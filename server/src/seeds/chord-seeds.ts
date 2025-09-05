@@ -1,6 +1,6 @@
 import { Chord, ChordAttributes } from '../models/chord.js';
 import chordOptions from './chord-seeds.json' with {"type": "json"};
-import { getNumChordOptionTones, getNumChordTones} from '../common.js';
+import { getChordOptionTones, getChordTones} from '../common.js';
 
 const flattenChordData = (chordOptions): ChordAttributes[] => {
   function getChordsFromOption(chordOption) {
@@ -8,7 +8,7 @@ const flattenChordData = (chordOptions): ChordAttributes[] => {
     const chords: ChordAttributes[] = [];
 
     //
-    const numTones = getNumChordOptionTones(chordOption);
+    const chordOptionTones = getChordOptionTones(chordOption);
 
     first.forEach((firstFret) => {
       second.forEach((secondFret) => {
@@ -16,7 +16,7 @@ const flattenChordData = (chordOptions): ChordAttributes[] => {
           fourth.forEach((fourthFret) => {
             fifth.forEach((fifthFret) => {
               sixth.forEach((sixthFret) => {
-                const newChord = {
+                const newChord: ChordAttributes = {
                   shape: shape,
                   quality: quality,
                   first: firstFret,
@@ -25,12 +25,11 @@ const flattenChordData = (chordOptions): ChordAttributes[] => {
                   fourth: fourthFret,
                   fifth: fifthFret,
                   sixth: sixthFret,
+                  missing: []
                 }
-                const numChordTones = getNumChordTones(newChord);
-                // console.log({numTones, numChordTones})
-                if (numTones === numChordTones) {
-                  chords.push(newChord);
-                }
+                const chordTones = [...getChordTones(newChord)];
+                newChord.missing = [...chordOptionTones].filter((tone: number) => !chordTones.includes(tone));
+                chords.push(newChord);
               })
             })
           })

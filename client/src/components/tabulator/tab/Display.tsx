@@ -59,6 +59,7 @@ function Display(props: {
     variables: {
       shape,
       quality,
+      missing: []
     },
   });
 
