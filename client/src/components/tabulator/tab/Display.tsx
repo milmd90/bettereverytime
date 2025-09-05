@@ -38,7 +38,7 @@ function Cell(props: {
 
 function Display(props: {
   data: IChordParams,
-  allowMissing: boolean,
+  allowIncomplete: boolean,
   showColors: boolean,
   onChange: (data: ITab) => void
 }) {
@@ -50,7 +50,7 @@ function Display(props: {
     option,
     voicing
   } = props.data;
-  const {allowMissing} = props;
+  const {allowIncomplete} = props;
   
   const [showDetail, setShowDetail] = useState(false);
 
@@ -85,7 +85,7 @@ function Display(props: {
 
   // Filter chords missing tones
   const chords = data.chords.filter(chord => {
-    return allowMissing || chord.missing.length === 0
+    return allowIncomplete || chord.missing.length === 0
   });
 
   // Select tab option
@@ -96,7 +96,7 @@ function Display(props: {
   const baseTab = tabArray[optionIndex];
 
   // Create variations
-  const variationArray = createChordVariations(baseTab, allowMissing);
+  const variationArray = createChordVariations(baseTab, allowIncomplete);
   const voicingIndex: number = voicing % variationArray.length;
   const renderTab = variationArray[voicingIndex];
   

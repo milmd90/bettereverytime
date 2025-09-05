@@ -216,7 +216,7 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
   })
 }
 
-export function createChordVariations(tab: ITab, allowMissing: boolean): ITab[] {
+export function createChordVariations(tab: ITab, allowIncomplete: boolean): ITab[] {
   const createTab = (tab: ITab, filter: boolean[]): {newTab: ITab, resultKey: string} => {
     const newTab = {
       first: filter[0] ? tab.first : emptyStringData,
@@ -298,7 +298,7 @@ export function createChordVariations(tab: ITab, allowMissing: boolean): ITab[] 
     filterArray.forEach((filter) => {
       const {newTab, resultKey} = createTab(tab, filter);
       const newTabTones = getTabTones(newTab);
-      const valid = allowMissing || (tab.missing.length === 0 && tabTones.length === newTabTones.length);
+      const valid = allowIncomplete || (tab.missing.length === 0 && tabTones.length === newTabTones.length);
       if (valid && !resultsLog.includes(resultKey)) {
         resultAray.push(newTab);
         resultsLog.push(resultKey);

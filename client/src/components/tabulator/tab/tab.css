@@ -28,7 +28,7 @@
 
 .start-column {
   padding-right: 10px;
-  width: 90px;
+  width: 100px;
   flex-shrink: 0;
 }
 
@@ -85,7 +85,7 @@
   justify-content: center;
 }
 
-.allow-missing-checkbox,
+.allow-incomplete-checkbox,
 .input-row input,
 .input-row button {
   display: flex;
@@ -93,7 +93,7 @@
   justify-content: center;
 }
 
-.allow-missing-checkbox {
+.allow-incomplete-checkbox {
   margin-bottom: 4px;
 }
 

@@ -6,10 +6,10 @@ function Input(props: {
   data: IChordParams,
   isEditing: boolean,
   onChange: (O: IChordParams) => void,
-  allowMissing: boolean,
-  toggleAllowMissing: () => void,
+  allowIncomplete: boolean,
+  toggleAllowIncomplete: () => void,
 }) {
-  const { data, onChange, allowMissing, toggleAllowMissing } = props;
+  const { data, onChange, allowIncomplete, toggleAllowIncomplete } = props;
   const {
     root,
     quality,
@@ -113,11 +113,11 @@ function Input(props: {
       >
         <FontAwesomeIcon className='icon' icon={faArrowsSpin} size='lg' />
       </button>
-      <div className='allow-missing-checkbox'>
+      <div className='allow-incomplete-checkbox'>
         <input 
           type="checkbox"
-          checked={allowMissing}
-          onClick={toggleAllowMissing}
+          checked={allowIncomplete}
+          onClick={toggleAllowIncomplete}
         />
       </div>
     </div>

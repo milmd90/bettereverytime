@@ -17,7 +17,7 @@ function Chord(props: {
   isEditing: boolean,
   onChange: (data: ITab) => void
 }) {
-  const [allowMissing, setAllowMissing] = useState<boolean>(false);
+  const [allowIncomplete, setallowIncomplete] = useState<boolean>(false);
   const [data, setData] = useState<IChordParams>({
     root: '',
     quality: '',
@@ -37,13 +37,13 @@ function Chord(props: {
       voicing: 0,
     })
     // dont add root so we can keep chord when transposing
-  }, [data.quality, data.shape, data.position, allowMissing])
+  }, [data.quality, data.shape, data.position, allowIncomplete])
 
   return (
     <div className="chord">
       <Display
         data={data}
-        allowMissing={allowMissing}
+        allowIncomplete={allowIncomplete}
         showColors={props.showColors}
         onChange={props.onChange}
       />
@@ -51,8 +51,8 @@ function Chord(props: {
         data={data}
         isEditing={props.isEditing}
         onChange={(data) => setData(data)}
-        allowMissing={allowMissing}
-        toggleAllowMissing={() => setAllowMissing(!allowMissing)}
+        allowIncomplete={allowIncomplete}
+        toggleAllowIncomplete={() => setallowIncomplete(!allowIncomplete)}
       />
     </div>
   );
