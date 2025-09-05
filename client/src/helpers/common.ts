@@ -216,7 +216,7 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
   })
 }
 
-export function createChordVariations(tabArray: ITab[]): ITab[] {
+export function createChordVariations(tab: ITab): ITab[] {
   const resultsLog: string[] = [];
   const resultAray: ITab[] = [];
 
@@ -300,11 +300,10 @@ export function createChordVariations(tabArray: ITab[]): ITab[] {
     })
   }
 
-  tabArray.forEach((tab) => {
-    if (tab.missing.length === 0) {
-      createPermutations(tab);
-    }
-  })
+  if (tab.missing.length === 0) {
+    createPermutations(tab);
+  }
+
   return resultAray;
 }
 
@@ -348,11 +347,11 @@ export const emptyTab: ITab = {
   "missing": [],
 }
 
-export const emptyChord: IChord = {
-  "first": null,
-  "second": null,
-  "third": null,
-  "fourth": null,
-  "fifth": null,
-  "sixth": null,
-}
+// export const emptyChord: IChord = {
+//   "first": null,
+//   "second": null,
+//   "third": null,
+//   "fourth": null,
+//   "fifth": null,
+//   "sixth": null,
+// }

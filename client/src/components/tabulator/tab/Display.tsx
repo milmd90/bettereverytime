@@ -58,7 +58,7 @@ function Display(props: {
   const { loading, data } = useQuery(QUERY_CHORDS, {
     variables: {
       shape,
-      quality
+      quality,
     },
   });
 
@@ -87,7 +87,7 @@ function Display(props: {
   const optionIndex: number = option % tabArray.length;
   const baseTab = tabArray[optionIndex];
 
-  const variationArray = createChordVariations([baseTab]);
+  const variationArray = createChordVariations(baseTab);
   const voicingIndex: number = voicing % variationArray.length;
   const renderTab = variationArray[voicingIndex];
   
