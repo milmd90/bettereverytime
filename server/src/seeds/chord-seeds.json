@@ -590,6 +590,26 @@
   },
   {
     "shape": "G",
+    "quality": "dominant 7th",
+    "first": 1,
+    "second": 0,
+    "third": 0,
+    "fourth": 3,
+    "fifth": 2,
+    "sixth": 3
+  },
+  {
+    "shape": "G",
+    "quality": "dominant 7th",
+    "first": 1,
+    "second": 3,
+    "third": 0,
+    "fourth": 3,
+    "fifth": 2,
+    "sixth": 3
+  },
+  {
+    "shape": "G",
     "quality": "dominant 9th",
     "first": 1,
     "second": 0,
@@ -605,6 +625,16 @@
     "second": 3,
     "third": 2,
     "fourth": 0,
+    "fifth": 2,
+    "sixth": 3
+  },
+  {
+    "shape": "G",
+    "quality": "dominant 9th",
+    "first": 1,
+    "second": 3,
+    "third": 2,
+    "fourth": 3,
     "fifth": 2,
     "sixth": 3
   },
