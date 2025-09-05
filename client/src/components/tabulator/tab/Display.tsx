@@ -51,6 +51,7 @@ function Display(props: {
   } = props.data;
 
   const [showDetail, setShowDetail] = useState(false);
+  const [allowMissing, setAllowMissing] = useState(false);
 
   const tone = convertPitchToTone(root);
   const quality = getQualityFromAbbrev(abbrev);
@@ -81,13 +82,20 @@ function Display(props: {
     )
   }
 
-  let tabArray: ITab[] = convertChordsToTabs(data.chords, root);
+  // Filter chords missing tones
+  const chords = data.chords.filter(chord => {
+    return allowMissing || chord.missing.length === 0
+  });
+
+  // Select tab option
+  let tabArray: ITab[] = convertChordsToTabs(chords, root);
   tabArray = updateChordsWithPosition(tabArray, position);
   tabArray = sortChordsByLowest(tabArray);
   const optionIndex: number = option % tabArray.length;
   const baseTab = tabArray[optionIndex];
 
-  const variationArray = createChordVariations(baseTab);
+  // Create variations
+  const variationArray = createChordVariations(baseTab, allowMissing);
   const voicingIndex: number = voicing % variationArray.length;
   const renderTab = variationArray[voicingIndex];
   

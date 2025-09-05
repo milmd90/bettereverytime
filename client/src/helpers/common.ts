@@ -216,10 +216,7 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
   })
 }
 
-export function createChordVariations(tab: ITab): ITab[] {
-  const resultsLog: string[] = [];
-  const resultAray: ITab[] = [];
-
+export function createChordVariations(tab: ITab, allowMissing: boolean): ITab[] {
   const createTab = (tab: ITab, filter: boolean[]): {newTab: ITab, resultKey: string} => {
     const newTab = {
       first: filter[0] ? tab.first : emptyStringData,
@@ -253,7 +250,7 @@ export function createChordVariations(tab: ITab): ITab[] {
     return tones;
   }
 
-  const createPermutations = async (tab: ITab) => {
+  const createPermutations = (tab: ITab): ITab[] => {
     const tabTones = getTabTones(tab);
 
     // Every combination
@@ -290,21 +287,23 @@ export function createChordVariations(tab: ITab): ITab[] {
       //                      X     X     X       
       [false, false, false, true, true, true],
     ];
+
+    const resultsLog: string[] = [];
+    const resultAray: ITab[] = [];
     filterArray.forEach((filter) => {
       const {newTab, resultKey} = createTab(tab, filter);
       const newTabTones = getTabTones(newTab);
-      if (tabTones.length === newTabTones.length && !resultsLog.includes(resultKey)) {
+      const valid = allowMissing || (tab.missing.length === 0 && tabTones.length === newTabTones.length);
+      if (valid && !resultsLog.includes(resultKey)) {
         resultAray.push(newTab);
         resultsLog.push(resultKey);
       }
     })
+
+    return resultAray;
   }
 
-  if (tab.missing.length === 0) {
-    createPermutations(tab);
-  }
-
-  return resultAray;
+  return createPermutations(tab);
 }
 
 export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
