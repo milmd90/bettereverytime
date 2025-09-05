@@ -3,7 +3,7 @@ import chordOptions from './chord-seeds.json' with {"type": "json"};
 
 const flattenChordData = (chordOptions): ChordAttributes[] => {
   function getChordsFromOption(chordOption) {
-    const {shape, quality, first, second,  third, fourth, fifth, sixth} = chordOption;
+    const {shape, quality, first, second, third, fourth, fifth, sixth} = chordOption;
     const chords: ChordAttributes[] = [];
 
     first.forEach((firstFret) => {
