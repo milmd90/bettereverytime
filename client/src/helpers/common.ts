@@ -134,18 +134,6 @@ export function getChordDiagramFretRange(tab: ITab): {min: number, max: number} 
   }
 }
 
-export function getFretSort(tab: ITab): number {
-  const frets: number[] = [];
-  strings.forEach((string) => {
-    const fretValue = tab[string].fret;
-    if (fretValue) {
-      frets.push(fretValue);
-    }
-  });
-
-  return parseInt(frets.sort().join(''));
-}
-
 // 
 export function convertChordsToTabs(chords: IChordDescription[], root: string): ITab[] {
   function getStringValue(root: string, chord: IChordDescription, string: ChordString ): IStringValue {
@@ -312,6 +300,18 @@ export function createChordVariations(tab: ITab, allowIncomplete: boolean): ITab
 }
 
 export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
+  function getFretSort(tab: ITab): number {
+    const frets: number[] = [];
+    strings.forEach((string) => {
+      const fretValue = tab[string].fret;
+      if (fretValue) {
+        frets.push(fretValue);
+      }
+    });
+
+    return parseInt(frets.sort().join(''));
+  }
+  
   return tabArray.sort((a: ITab, b: ITab) => {
     const minA = getFretSort(a);
     const minB = getFretSort(b);
