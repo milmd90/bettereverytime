@@ -5,9 +5,11 @@ import { IChordParams } from './Chord';
 function Input(props: {
   data: IChordParams,
   isEditing: boolean,
-  onChange: (O: IChordParams) => void
+  onChange: (O: IChordParams) => void,
+  allowMissing: boolean,
+  toggleAllowMissing: () => void,
 }) {
-  const { data, onChange } = props;
+  const { data, onChange, allowMissing, toggleAllowMissing } = props;
   const {
     root,
     quality,
@@ -111,6 +113,13 @@ function Input(props: {
       >
         <FontAwesomeIcon className='icon' icon={faArrowsSpin} size='lg' />
       </button>
+      <div className='allow-missing-checkbox'>
+        <input 
+          type="checkbox"
+          checked={allowMissing}
+          onClick={toggleAllowMissing}
+        />
+      </div>
     </div>
   )
 }

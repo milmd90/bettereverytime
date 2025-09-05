@@ -24,8 +24,6 @@ function SetNumChords(props: {
 }
 
 export default function Config(props: {
-  allowMissing: boolean,
-  toggleAllowMissing: React.ChangeEventHandler<HTMLInputElement>,
   showColors: boolean,
   toggleShowColors: React.ChangeEventHandler<HTMLInputElement>,
   numColumns: number,
@@ -39,19 +37,6 @@ export default function Config(props: {
       <h3>Config Options</h3>
       <div>
         <div id="config-options">
-          <div id='missing-tones' className='config-option'>
-            <div className='config-option-control'>
-              <input
-                id='missing-tones-checkbox'
-                type="checkbox"
-                checked={props.allowMissing}
-                onChange={props.toggleAllowMissing}
-              />
-            </div>
-            <label className='config-option-label'>
-              Allow Missing Tones
-            </label>
-          </div>
           <div id='colors' className='config-option'>
             <div className='config-option-control'>
               <input

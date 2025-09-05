@@ -81,10 +81,28 @@
   margin: 10px 0;
 }
 
+
+.allow-missing-checkbox,
 .input-row input,
 .input-row button {
-  flex: 1 1 auto;
+  display: flex;
+  /* height: 0px; */
+  /* flex: 1 1 auto; */
+  flex-basis: 22px;
+}
+
+.allow-missing-checkbox {
+  display: flex;
+  justify-content: center;
+  flex-basis: 22px;
+  /* flex: 0 0 auto; */
+  /* height: 22px; */
+}
+
+.input-row input,
+.input-row button {
   text-align: center;
+  justify-content: center;
 }
 
 /* Tab detail */

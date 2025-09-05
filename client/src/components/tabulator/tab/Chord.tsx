@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Display from './Display';
 import Input from './Input';
-import { IChord, ITab } from '../../../helpers/common';
+import { ITab } from '../../../helpers/common';
 
 export interface IChordParams {
   root: string,
@@ -13,11 +13,11 @@ export interface IChordParams {
 }
 
 function Chord(props: {
-  allowMissing: boolean,
   showColors: boolean,
   isEditing: boolean,
   onChange: (data: ITab) => void
 }) {
+  const [allowMissing, setAllowMissing] = useState<boolean>(false);
   const [data, setData] = useState<IChordParams>({
     root: '',
     quality: '',
@@ -27,11 +27,23 @@ function Chord(props: {
     voicing: 0,
   });
 
+  useEffect(() => {
+    setData({
+      root: data.root,
+      quality: data.quality,
+      shape: data.shape,
+      position: data.position,
+      option: 0,
+      voicing: 0,
+    })
+    // dont add root so we can keep chord when transposing
+  }, [data.quality, data.shape, data.position, allowMissing])
+
   return (
     <div className="chord">
       <Display
         data={data}
-        allowMissing={props.allowMissing}
+        allowMissing={allowMissing}
         showColors={props.showColors}
         onChange={props.onChange}
       />
@@ -39,6 +51,8 @@ function Chord(props: {
         data={data}
         isEditing={props.isEditing}
         onChange={(data) => setData(data)}
+        allowMissing={allowMissing}
+        toggleAllowMissing={() => setAllowMissing(!allowMissing)}
       />
     </div>
   );

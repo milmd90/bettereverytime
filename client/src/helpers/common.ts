@@ -257,12 +257,13 @@ export function createChordVariations(tab: ITab, allowMissing: boolean): ITab[] 
     // const filterArray: boolean[][] = [];
     // const AMOUNT_OF_VARIABLES = 6;
     // for (let i = 0; i < (1 << AMOUNT_OF_VARIABLES); i++) {
-    //   let boolArr = [];
+    //   const boolArr = [];
     //   for (let j = AMOUNT_OF_VARIABLES - 1; j >= 0; j--) {
     //     boolArr.push(Boolean(i & (1 << j)));
     //   }
     //   filterArray.push(boolArr);
     // }
+    // filterArray.reverse()
 
     // Select Combinations
     const filterArray: boolean[][] = [
@@ -270,6 +271,10 @@ export function createChordVariations(tab: ITab, allowMissing: boolean): ITab[] 
       [true, true, true, true, true, true],
       // X     X     X     X     X       
       [true, true, true, true, true, false],
+      // X     X     X     X           X       
+      [true, true, true, true, false, true],
+      //       X     X     X     X     X       
+      [false, true, true, true, true, true],
       // X     X     X     X     
       [true, true, true, true, false, false],
       // X     X     X           X       
