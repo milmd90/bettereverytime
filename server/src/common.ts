@@ -1,4 +1,4 @@
-import {strings, getStringPitch, getTone, IChordDescription} from './copied'
+import {strings, getStringPitch, getTone, IChordDescription} from './copied.js'
 
 export function getNumChordOptionTones (chordOption): number {
   function getStringTones(root: string, chord: IChordDescription, string): number[] {
@@ -26,7 +26,7 @@ export function getNumChordTones (chord): number {
 
   const nums: number[] = [];
   strings.forEach(string => {
-    const tone = getStringTone(chord.root, chord, string);
+    const tone = getStringTone(chord.shape, chord, string);
     tone !== null && nums.push(tone);
   })
 

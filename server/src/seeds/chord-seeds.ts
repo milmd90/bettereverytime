@@ -26,8 +26,10 @@ const flattenChordData = (chordOptions): ChordAttributes[] => {
                   fifth: fifthFret,
                   sixth: sixthFret,
                 }
-                if (numTones === getNumChordTones(newChord)) {
-                  chords.push(newChord)
+                const numChordTones = getNumChordTones(newChord);
+                // console.log({numTones, numChordTones})
+                if (numTones === numChordTones) {
+                  chords.push(newChord);
                 }
               })
             })
