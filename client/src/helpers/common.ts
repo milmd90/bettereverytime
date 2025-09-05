@@ -4,7 +4,6 @@ import {
   pitchDownInSemitones
 } from './pitchTones';
 
-
 export type ChordValue = number | null;
 
 export interface IChordDescription {
@@ -18,15 +17,6 @@ export interface IChordDescription {
   "fifth": number,
   "sixth": number,
   "missing": number[],
-}
-
-export interface ITab {
-  "first": IStringValue,
-  "second": IStringValue,
-  "third": IStringValue,
-  "fourth": IStringValue,
-  "fifth": IStringValue,
-  "sixth": IStringValue,
 }
 
 export interface IChord {
@@ -74,6 +64,7 @@ export interface ITab {
   "fourth": IStringValue,
   "fifth": IStringValue,
   "sixth": IStringValue,
+  "missing": number[],
 }
 
 export function getNextMinFretValue(chord: IChord, except?: number[]): number {
@@ -195,6 +186,7 @@ export function convertChordsToTabs(chords: IChordDescription[], root: string): 
         fourth: getStringValue(root, chord, "fourth"),
         fifth: getStringValue(root, chord, "fifth"),
         sixth: getStringValue(root, chord, "sixth"),
+        missing: chord.missing,
       });
   });
 
@@ -224,7 +216,7 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
   })
 }
 
-export function createChordVariations(tabArray: ITab[], quality: string): ITab[] {
+export function createChordVariations(tabArray: ITab[]): ITab[] {
   const resultsLog: string[] = [];
   const resultAray: ITab[] = [];
 
@@ -236,6 +228,7 @@ export function createChordVariations(tabArray: ITab[], quality: string): ITab[]
       fourth: filter[3] ? tab.fourth : emptyStringData,
       fifth: filter[4] ? tab.fifth : emptyStringData,
       sixth: filter[5] ? tab.sixth : emptyStringData,
+      missing: tab.missing,
     }
     const values = [];
     values.push(newTab.first.fret == null ? 'X' : newTab.first.fret);
@@ -249,27 +242,19 @@ export function createChordVariations(tabArray: ITab[], quality: string): ITab[]
     return {newTab, resultKey}
   }
 
-  const getNumTones = (tab: ITab) => {
+  const getTabTones = (tab: ITab) => {
     const tones: number[] = [];
     strings.forEach(string => {
       const tone = tab[string].tone;
       if (tone !== null && !tones.includes(tone)) {
-        if (tone !== 7) {
-          if (quality === 'diminished') {
-            if (tones.length < 3) {
-              tones.push(tone); 
-            }
-          } else {    
-            tones.push(tone); 
-          }
-        }
+        tones.push(tone); 
       } 
     })
-    return tones.length;
+    return tones;
   }
 
   const createPermutations = async (tab: ITab) => {
-    const numTones = getNumTones(tab);
+    const tabTones = getTabTones(tab);
 
     // Every combination
     // const filterArray: boolean[][] = [];
@@ -307,9 +292,8 @@ export function createChordVariations(tabArray: ITab[], quality: string): ITab[]
     ];
     filterArray.forEach((filter) => {
       const {newTab, resultKey} = createTab(tab, filter);
-      const newNumTones = getNumTones(newTab);
-      // upate here to allow missing tones
-      if (numTones === newNumTones && !resultsLog.includes(resultKey)) {
+      const newTabTones = getTabTones(newTab);
+      if (tabTones.length === newTabTones.length && !resultsLog.includes(resultKey)) {
         resultsLog.push(resultKey);
         resultAray.push(newTab);
       }
@@ -317,7 +301,9 @@ export function createChordVariations(tabArray: ITab[], quality: string): ITab[]
   }
 
   tabArray.forEach((tab) => {
-    createPermutations(tab);
+    if (tab.missing.length === 0) {
+      createPermutations(tab);
+    }
   })
   return resultAray;
 }
@@ -359,6 +345,7 @@ export const emptyTab: ITab = {
   "fourth": emptyStringData,	
   "fifth": emptyStringData,	
   "sixth": emptyStringData,	
+  "missing": [],
 }
 
 export const emptyChord: IChord = {
