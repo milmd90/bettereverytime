@@ -190,16 +190,28 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
     let minFret = getMinFretValue(tab);
     if (typeof minFret !== 'number') return tab;
 
-    while (minFret < numPos) {
-      for (const s of strings) {
-        const f = tab[s].fret;
-        if (typeof f === 'number') {
-          tab[s].fret = f + 12;
+    // prep
+    if (minFret - 12 >= numPos) {
+      for (const string of strings) {
+        const fret = tab[string].fret;
+        if (typeof fret === 'number') {
+          tab[string].fret = fret - 12;
         }
       }
       minFret = getMinFretValue(tab);
-      if (typeof minFret !== 'number') return tab;
     }
+
+    // update
+    while (minFret < numPos) {
+      for (const string of strings) {
+        const fret = tab[string].fret;
+        if (typeof fret === 'number') {
+          tab[string].fret = fret + 12;
+        }
+      }
+      minFret = getMinFretValue(tab);
+    }
+
     return tab;
   })
 }
