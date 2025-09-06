@@ -20,7 +20,7 @@ function Input(props: {
     voicing,
   } = data;
 
-  const onChangeRoot = (e: any) => {
+  const onChangeRoot = (e: React.ChangeEvent<HTMLInputElement>) => {
     let root: string = e.target.value as string;
     root = root.charAt(0).toUpperCase() + root.slice(1)
     onChange({
@@ -32,7 +32,7 @@ function Input(props: {
       voicing,
     }, false);
   }
-  const onChangeQuality = (e: any) => {
+  const onChangeQuality = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange({
       root,
       quality: e.target.value,
@@ -42,7 +42,7 @@ function Input(props: {
       voicing,
     }, false);
   }
-  const onChangeShape = (e: any) => {
+  const onChangeShape = (e: React.ChangeEvent<HTMLInputElement>) => {
     const shape: string = e.target.value as string;
     onChange({
       root,
@@ -53,7 +53,7 @@ function Input(props: {
       voicing,
     }, false);
   }
-  const onChangePosition = (e: any) => {
+  const onChangePosition = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange({
       root,
       quality,
@@ -63,7 +63,7 @@ function Input(props: {
       voicing,
     });
   }
-  const onChangeOption = (_e: any) => {
+  const onChangeOption = (e: React.MouseEvent<HTMLButtonElement>) => {
     onChange({
       root,
       quality,
@@ -73,7 +73,7 @@ function Input(props: {
       voicing: voicing > 0 ? 0 : voicing,
     });
   }
-  const onChangeVoicing = (_e: any) => {
+  const onChangeVoicing = (e: React.MouseEvent<HTMLButtonElement>) => {
     const newVoicing = didEditOption ? 0 : voicing + 1;
     onChange({
       root,

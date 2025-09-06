@@ -29,17 +29,6 @@ function Chord(props: {
     voicing: 0,
   });
 
-  function setVoicing(voicing) {
-    setData({
-      root: data.root,
-      quality: data.quality,
-      shape: data.shape,
-      position: data.position,
-      option: data.option,
-      voicing: voicing,
-    });
-  }
-
   function handleCellClick(string) {
     function removeItemOnce(arr, value) {
       const index = arr.indexOf(value);

@@ -11,12 +11,12 @@ export default function Scales() {
 
   const CAGED = ['C', 'A', 'A/G', 'G', 'E', 'D'];
 
-  function onRootChange(v: ChangeEvent<HTMLSelectElement>) {
-    setRoot(v.target.value);
+  function onRootChange(e: ChangeEvent<HTMLSelectElement>) {
+    setRoot(e.target.value);
   }
 
-  function onDropdownChange(v: ChangeEvent<HTMLSelectElement>) {
-    const patternValue = v.target.value;
+  function onDropdownChange(e: ChangeEvent<HTMLSelectElement>) {
+    const patternValue = e.target.value;
     setDropdownValue(patternValue);
 
     setQuality(patternValue.includes('major') ? 'Major' : 'Minor');
