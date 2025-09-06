@@ -25,12 +25,21 @@ function Cell(props: {
   data: IStringValue
   showColors: boolean
 }): React.ReactElement {
+  const { showColors } = props;
   const { tone, fret } = props.data;
-  const className = tone === null || !props.showColors ? '' : `tone-${tone}`;
-  const cellValue = fret === null ? '-' : fret;
+
+  const [showCell, setShowCell] = useState(true);
+
+  let classNames = 'cell';
+  classNames = !showCell ? `${classNames} hide` : classNames;
+  classNames = tone === null || !showColors || !showCell ? classNames : `${classNames} tone-${tone}`;
+  const cellValue = fret === null || !showCell ? '-' : fret;
 
   return (
-    <div className={`fret-value ${className}`}>
+    <div 
+      className={classNames}
+      onClick={() => setShowCell(!showCell)}
+    >
       {cellValue}
     </div>
   )

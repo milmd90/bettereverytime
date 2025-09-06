@@ -117,7 +117,7 @@ function Input(props: {
         <input 
           type="checkbox"
           checked={allowIncomplete}
-          onClick={toggleAllowIncomplete}
+          onChange={toggleAllowIncomplete}
         />
       </div>
     </div>

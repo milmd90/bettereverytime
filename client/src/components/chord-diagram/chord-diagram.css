@@ -60,7 +60,7 @@
   width: 28px;
 } */
 
-.chord-diagram .fret-value,
+.chord-diagram .cell,
 .chord-diagram .finger-value {
   transform: rotate(-90deg);
 }

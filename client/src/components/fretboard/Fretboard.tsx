@@ -1,7 +1,6 @@
 import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
 import { strings, IScale, ChordString, getStringPitch, IFingers } from "../../helpers/common";
-import { getMinScaleFretValue } from '../../helpers/scales';
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -49,7 +48,7 @@ function FretboardNumbers(props: {
   const frets = range(props.start, props.end).map((i) => {
     const fretMatch = props.frets.includes(i);
     return <span key={i} className={`fret-box fret-${i}`} >
-      {fretMatch && <div className='fret-value'>
+      {fretMatch && <div className='cell'>
         {i}
       </div>}
     </span >
