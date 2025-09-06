@@ -24,11 +24,11 @@ import ChordDiagram from '../../chord-diagram/ChordDiagram';
 function Cell(props: {
   data: IStringValue
   showColors: boolean
+  showCell: boolean
+  onClick: () => void
 }): React.ReactElement {
-  const { showColors } = props;
+  const { showColors, showCell, onClick } = props;
   const { tone, fret } = props.data;
-
-  const [showCell, setShowCell] = useState(true);
 
   let classNames = 'cell';
   classNames = !showCell ? `${classNames} hide` : classNames;
@@ -38,7 +38,7 @@ function Cell(props: {
   return (
     <div 
       className={classNames}
-      onClick={() => setShowCell(!showCell)}
+      onClick={onClick}
     >
       {cellValue}
     </div>
@@ -49,7 +49,9 @@ function Display(props: {
   data: IChordParams,
   allowIncomplete: boolean,
   showColors: boolean,
-  onChange: (data: ITab) => void
+  hiddenStrings: string[],
+  handleCellClick: (string: string) => () => void,
+  onChange: (data: ITab) => void,
 }) {
   const {
     root,
@@ -73,6 +75,7 @@ function Display(props: {
     },
   });
 
+  //
   if (loading || !data || !data.chords || data.chords.length === 0 || tone === null) {
     props.onChange(emptyTab);
     return (
@@ -84,6 +87,8 @@ function Display(props: {
             <Cell
               key={string}
               showColors={props.showColors}
+              showCell={!props.hiddenStrings.includes(string)}
+              onClick={props.handleCellClick(string)}
               data={emptyTab[string]}
             />
           )}
@@ -136,12 +141,15 @@ function Display(props: {
           <Cell
             key={string}
             showColors={props.showColors}
+            showCell={!props.hiddenStrings.includes(string)}
+            onClick={props.handleCellClick(string)}
             data={renderTab[string]}
           />
         )}
       </div>
       <ChordDiagram
         tab={renderTab}
+        hiddenStrings={props.hiddenStrings}
         hide={!showDetail}
         root={root}
         quality={quality}
