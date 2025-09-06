@@ -5,18 +5,19 @@ import { IChordParams } from './Chord';
 function Input(props: {
   data: IChordParams,
   isEditing: boolean,
-  onChange: (O: IChordParams) => void,
+  onChange: (chord: IChordParams, clearHiddenStrings?: boolean) => void,
+  didEditOption: boolean,
   allowIncomplete: boolean,
   toggleAllowIncomplete: () => void,
 }) {
-  const { data, onChange, allowIncomplete, toggleAllowIncomplete } = props;
+  const { data, isEditing, onChange, didEditOption, allowIncomplete, toggleAllowIncomplete } = props;
   const {
     root,
     quality,
     shape,
     position,
     option,
-    voicing
+    voicing,
   } = data;
 
   const onChangeRoot = (e: any) => {
@@ -29,7 +30,7 @@ function Input(props: {
       position,
       option,
       voicing,
-    });
+    }, false);
   }
   const onChangeQuality = (e: any) => {
     onChange({
@@ -39,7 +40,7 @@ function Input(props: {
       position,
       option,
       voicing,
-    });
+    }, false);
   }
   const onChangeShape = (e: any) => {
     const shape: string = e.target.value as string;
@@ -50,7 +51,7 @@ function Input(props: {
       position,
       option,
       voicing,
-    });
+    }, false);
   }
   const onChangePosition = (e: any) => {
     onChange({
@@ -69,21 +70,22 @@ function Input(props: {
       shape,
       position,
       option: option + 1,
-      voicing: 0,
+      voicing: voicing > 0 ? 0 : voicing,
     });
   }
   const onChangeVoicing = (_e: any) => {
+    const newVoicing = didEditOption ? 0 : voicing + 1;
     onChange({
       root,
       quality,
       shape,
       position,
       option,
-      voicing: voicing + 1,
-    });
+      voicing: newVoicing,
+    }, true);
   }
 
-  if (!props.isEditing) return null;
+  if (!isEditing) return null;
 
   return (
     <div className="input-row">

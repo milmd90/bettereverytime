@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Display from './Display';
 import Input from './Input';
 import { ITab } from '../../../helpers/common';
@@ -18,6 +18,7 @@ function Chord(props: {
   onChange: (data: ITab) => void
 }) {
   const [allowIncomplete, setallowIncomplete] = useState<boolean>(false);
+  const [didEditOption, setDidEditOption] = useState(false);
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [data, setData] = useState<IChordParams>({
     root: '',
@@ -28,16 +29,16 @@ function Chord(props: {
     voicing: 0,
   });
 
-  useEffect(() => {
+  function setVoicing(voicing) {
     setData({
       root: data.root,
       quality: data.quality,
       shape: data.shape,
       position: data.position,
-      option: 0,
-      voicing: 0,
+      option: data.option,
+      voicing: voicing,
     });
-  }, [data.root, data.quality, data.shape, data.position, allowIncomplete])
+  }
 
   function handleCellClick(string) {
     function removeItemOnce(arr, value) {
@@ -49,6 +50,7 @@ function Chord(props: {
     }
 
     return () => {
+      setDidEditOption(true);
       const newHiddenStrings = [...hiddenStrings];
       if (newHiddenStrings.includes(string)) {
         setHiddenStrings(removeItemOnce(newHiddenStrings, string))
@@ -56,6 +58,14 @@ function Chord(props: {
         setHiddenStrings([...newHiddenStrings, string])
       }
     }
+  }
+
+  function handleInputChange(data, clearHiddenStrings = false) {
+    if (clearHiddenStrings) {
+      setHiddenStrings([]);
+      setDidEditOption(false);
+    }
+    setData(data);
   }
 
   return (
@@ -71,7 +81,8 @@ function Chord(props: {
       <Input
         data={data}
         isEditing={props.isEditing}
-        onChange={(data) => setData(data)}
+        onChange={handleInputChange}
+        didEditOption={didEditOption}
         allowIncomplete={allowIncomplete}
         toggleAllowIncomplete={() => setallowIncomplete(!allowIncomplete)}
       />
