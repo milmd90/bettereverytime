@@ -5,10 +5,6 @@ import {
   ITab,
   emptyTab,
   strings,
-  convertChordsToTabs,
-  createChordVariations,
-  updateChordsWithPosition,
-  sortChordsByLowest,
   IStringValue,
 } from '../../../helpers/common';
 import {
@@ -23,17 +19,17 @@ import ChordDiagram from '../../chord-diagram/ChordDiagram';
 
 function Cell(props: {
   data: IStringValue
-  showColors: boolean
-  showCell: boolean
+  tone?: number
+  hide: boolean
   onClick: () => void
 }): React.ReactElement {
-  const { showColors, showCell, onClick } = props;
+  const { hide, onClick } = props;
   const { tone, fret } = props.data;
 
   let classNames = 'cell';
-  classNames = !showCell ? `${classNames} hide` : classNames;
-  classNames = tone === null || !showColors || !showCell ? classNames : `${classNames} tone-${tone}`;
-  const cellValue = fret === null || !showCell ? '-' : fret;
+  classNames = hide ? `${classNames} hide` : classNames;
+  classNames = hide || tone === null ? classNames : `${classNames} tone-${tone}`;
+  const cellValue = hide || fret === null ? '-' : fret;
 
   return (
     <div 
@@ -46,75 +42,18 @@ function Cell(props: {
 }
 
 function Display(props: {
-  data: IChordParams,
-  allowIncomplete: boolean,
-  showColors: boolean,
-  hiddenStrings: string[],
-  handleCellClick: (string: string) => () => void,
+  params: IChordParams,
+  tab: ITab,
+  quality: string,
   onChange: (data: ITab) => void,
+  showColors: boolean,
+  handleCellClick: (string: string) => () => void,
 }) {
   const {
-    root,
-    quality: abbrev,
-    shape,
-    position,
-    option,
-    voicing
-  } = props.data;
-  const {allowIncomplete} = props;
+    root
+  } = props.params;
   
   const [showDetail, setShowDetail] = useState(false);
-
-  const tone = convertPitchToTone(root);
-  const quality = getQualityFromAbbrev(abbrev);
-
-  const { loading, data } = useQuery(QUERY_CHORDS, {
-    variables: {
-      shape,
-      quality,
-    },
-  });
-
-  //
-  if (loading || !data || !data.chords || data.chords.length === 0 || tone === null) {
-    props.onChange(emptyTab);
-    return (
-      <div className="display">
-        <div
-          className="tab-row"
-        >
-          {strings.map((string) =>
-            <Cell
-              key={string}
-              showColors={props.showColors}
-              showCell={!props.hiddenStrings.includes(string)}
-              onClick={props.handleCellClick(string)}
-              data={emptyTab[string]}
-            />
-          )}
-        </div>
-      </div>
-    )
-  }
-
-  // Filter chords missing tones
-  const chords = data.chords.filter(chord => {
-    return allowIncomplete || chord.missing.length === 0
-  });
-
-  // Select tab option
-  let tabArray: ITab[] = convertChordsToTabs(chords, root);
-  tabArray = updateChordsWithPosition(tabArray, position);
-  tabArray = sortChordsByLowest(tabArray);
-  const optionIndex: number = option % tabArray.length;
-  const baseTab = tabArray[optionIndex];
-
-  // Create variations
-  const variationArray = createChordVariations(baseTab, allowIncomplete);
-  const voicingIndex: number = voicing % variationArray.length;
-  const renderTab = variationArray[voicingIndex];
-  
-  props.onChange(renderTab);
 
   const setDetailPosition = (e: MouseEvent): void => {
     const diagrams = Array.from(document.getElementsByClassName('chord-diagram') as HTMLCollectionOf<HTMLElement>)
@@ -140,19 +79,18 @@ function Display(props: {
         {strings.map((string) =>
           <Cell
             key={string}
-            showColors={props.showColors}
-            showCell={!props.hiddenStrings.includes(string)}
+            data={props.tab[string]}
+            hide={false}
+            tone={convertPitchToTone(root)}
             onClick={props.handleCellClick(string)}
-            data={renderTab[string]}
           />
         )}
       </div>
       <ChordDiagram
-        tab={renderTab}
-        hiddenStrings={props.hiddenStrings}
+        tab={props.tab}
         hide={!showDetail}
         root={root}
-        quality={quality}
+        quality={props.quality}
       />
     </div>
   );

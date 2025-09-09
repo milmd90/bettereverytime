@@ -3,86 +3,46 @@ import { faArrowsSpin } from '@fortawesome/free-solid-svg-icons';
 import { IChordParams } from './Chord';
 
 function Input(props: {
-  data: IChordParams,
-  isEditing: boolean,
-  onChange: (chord: IChordParams, clearHiddenStrings?: boolean) => void,
-  didEditOption: boolean,
+  params: IChordParams,
+  onChange: (chordUpdates: unknown) => void,
+  option: number,
+  onChangeOption: () => void,
+  voicing: number,
+  onChangeVoicing: () => void,
   allowIncomplete: boolean,
   toggleAllowIncomplete: () => void,
+  isEditing: boolean,
 }) {
-  const { data, isEditing, onChange, didEditOption, allowIncomplete, toggleAllowIncomplete } = props;
+  const { params, isEditing, onChange, allowIncomplete, toggleAllowIncomplete } = props;
   const {
     root,
-    quality,
+    abbrev,
     shape,
-    position,
-    option,
-    voicing,
-  } = data;
+    position
+  } = params;
 
   const onChangeRoot = (e: React.ChangeEvent<HTMLInputElement>) => {
     let root: string = e.target.value as string;
     root = root.charAt(0).toUpperCase() + root.slice(1)
     onChange({
-      root: root,
-      quality,
-      shape,
-      position,
-      option,
-      voicing,
-    }, false);
+      root: root
+    });
   }
   const onChangeQuality = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange({
-      root,
       quality: e.target.value,
-      shape,
-      position,
-      option,
-      voicing,
-    }, false);
+    });
   }
   const onChangeShape = (e: React.ChangeEvent<HTMLInputElement>) => {
     const shape: string = e.target.value as string;
     onChange({
-      root,
-      quality,
       shape: shape.toUpperCase(),
-      position,
-      option,
-      voicing,
-    }, false);
+    });
   }
   const onChangePosition = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange({
-      root,
-      quality,
-      shape,
       position: e.target.value,
-      option,
-      voicing,
     });
-  }
-  const onChangeOption = (e: React.MouseEvent<HTMLButtonElement>) => {
-    onChange({
-      root,
-      quality,
-      shape,
-      position,
-      option: option + 1,
-      voicing: voicing > 0 ? 0 : voicing,
-    });
-  }
-  const onChangeVoicing = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const newVoicing = didEditOption ? 0 : voicing + 1;
-    onChange({
-      root,
-      quality,
-      shape,
-      position,
-      option,
-      voicing: newVoicing,
-    }, true);
   }
 
   if (!isEditing) return null;
@@ -94,7 +54,7 @@ function Input(props: {
         onChange={onChangeRoot}
       />
       <input
-        value={quality}
+        value={abbrev}
         onChange={onChangeQuality}
       />
       <input
@@ -106,12 +66,12 @@ function Input(props: {
         onChange={onChangePosition}
       />
       <button
-        onClick={onChangeOption}
+        onClick={props.onChangeOption}
       >
         <FontAwesomeIcon className='icon' icon={faArrowsSpin} size='lg' />
       </button>
       <button
-        onClick={onChangeVoicing}
+        onClick={props.onChangeVoicing}
       >
         <FontAwesomeIcon className='icon' icon={faArrowsSpin} size='lg' />
       </button>

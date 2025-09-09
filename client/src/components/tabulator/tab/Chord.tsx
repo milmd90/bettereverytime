@@ -1,33 +1,52 @@
 import { useState } from 'react';
 import Display from './Display';
 import Input from './Input';
-import { ITab } from '../../../helpers/common';
+import { 
+  ITab,
+  convertChordsToTabs,
+  createChordVariations,
+  updateChordsWithPosition,
+  sortChordsByLowest
+} from '../../../helpers/common';
+import { useQuery } from '@apollo/client';
+import { QUERY_CHORDS } from '../../../utils/queries';
+import {
+  getQualityFromAbbrev
+} from '../../../helpers/abbreviations';
 
 export interface IChordParams {
   root: string,
-  quality: string,
+  abbrev: string,
   shape: string,
   position: string,
-  option: number,
-  voicing: number,
 }
 
 function Chord(props: {
   showColors: boolean,
-  isEditing: boolean,
   onChange: (data: ITab) => void
+  isEditing: boolean,
 }) {
-  const [allowIncomplete, setallowIncomplete] = useState<boolean>(false);
-  const [didEditOption, setDidEditOption] = useState(false);
-  const [hiddenStrings, setHiddenStrings] = useState([]);
-  const [data, setData] = useState<IChordParams>({
+  const [params, setParams] = useState<IChordParams>({
     root: '',
-    quality: '',
+    abbrev: '',
     shape: '',
     position: '',
-    option: 0,
-    voicing: 0,
   });
+  const [option, setOption] = useState(0);
+  const [voicing, setVoicing] = useState(0);
+  const [didEditVoicing, setDidEditVoicing] = useState(false);
+  const [hiddenStrings, setHiddenStrings] = useState([]);
+  const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
+
+  // function removeHiddenStrings(chord: IChord, hiddenStrings: string[]) {
+  //   strings.forEach(string => {
+  //     if (hiddenStrings.includes(string)) {
+  //       chord[string] = null 
+  //     }
+  //   })
+
+  //   return chord;
+  // }
 
   function handleCellClick(string) {
     function removeItemOnce(arr, value) {
@@ -39,7 +58,7 @@ function Chord(props: {
     }
 
     return () => {
-      setDidEditOption(true);
+      setDidEditVoicing(true);
       const newHiddenStrings = [...hiddenStrings];
       if (newHiddenStrings.includes(string)) {
         setHiddenStrings(removeItemOnce(newHiddenStrings, string))
@@ -49,31 +68,65 @@ function Chord(props: {
     }
   }
 
-  function handleInputChange(data, clearHiddenStrings = false) {
-    if (clearHiddenStrings) {
-      setHiddenStrings([]);
-      setDidEditOption(false);
-    }
-    setData(data);
+  function handleInputChange(updates) {
+    setParams(prevData => ({...prevData, ...updates}));
   }
+
+  function handleChangeOption() {
+    const newOption = option + 1;
+    setOption(newOption);
+  }
+
+  function handleChangeVoicing() {
+    const newVoicing = didEditVoicing ? 0 : voicing + 1;
+    setVoicing(newVoicing);
+  }
+
+  const quality = getQualityFromAbbrev(params.abbrev);
+  const { loading, data } = useQuery(QUERY_CHORDS, {
+    variables: {
+      shape:params.shape,
+      quality,
+    },
+  });
+
+  // Filter chords missing tones
+  const chords = data.chords.filter(chord => {
+    return allowIncomplete || chord.missing.length === 0
+  });
+
+  // Select tab option
+  let tabArray: ITab[] = convertChordsToTabs(chords, params.root);
+  tabArray = updateChordsWithPosition(tabArray, params.position);
+  tabArray = sortChordsByLowest(tabArray);
+  const optionIndex: number = option % tabArray.length;
+  const baseTab = tabArray[optionIndex];
+
+  // Create variations
+  const variationArray = createChordVariations(baseTab, allowIncomplete);
+  const voicingIndex: number = voicing % variationArray.length;
+  const tab = variationArray[voicingIndex];
 
   return (
     <div className="chord">
       <Display
-        data={data}
-        allowIncomplete={allowIncomplete}
-        showColors={props.showColors}
-        hiddenStrings={hiddenStrings}
-        handleCellClick={handleCellClick}
+        params={params}
+        tab={tab}
+        quality={quality}
         onChange={props.onChange}
+        handleCellClick={handleCellClick}
+        showColors={props.showColors}
       />
       <Input
-        data={data}
-        isEditing={props.isEditing}
+        params={params}
         onChange={handleInputChange}
-        didEditOption={didEditOption}
+        option={option}
+        onChangeOption={handleChangeOption}
+        voicing={voicing}
+        onChangeVoicing={handleChangeVoicing}
         allowIncomplete={allowIncomplete}
-        toggleAllowIncomplete={() => setallowIncomplete(!allowIncomplete)}
+        toggleAllowIncomplete={() => setAllowIncomplete(!allowIncomplete)}
+        isEditing={props.isEditing}
       />
     </div>
   );
