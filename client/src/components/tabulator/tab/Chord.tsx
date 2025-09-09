@@ -9,7 +9,8 @@ import {
   filterIncomplete,
   updateChordsWithPosition,
   removeHiddenStrings,
-  sortChordsByLowest
+  sortChordsByLowest,
+  strings
 } from '../../../helpers/common';
 import {
   getQualityFromAbbrev
@@ -69,8 +70,43 @@ function Chord(props: {
   }
 
   function handleChangeVoicing() {
-    const newVoicing = didEditVoicing ? 0 : voicing + 1;
+    const filterArray: boolean[][] = [
+      // X     X     X     X     X     X 
+      [true, true, true, true, true, true],
+      // X     X     X     X     X       
+      [true, true, true, true, true, false],
+      // X     X     X     X           X       
+      [true, true, true, true, false, true],
+      //       X     X     X     X     X       
+      [false, true, true, true, true, true],
+      // X     X     X     X     
+      [true, true, true, true, false, false],
+      // X     X     X           X       
+      [true, true, true, false, true, false],
+      //       X     X     X     X    
+      [false, true, true, true, true, false],
+      //       X     X      X            X
+      [false, true, true, true, false, true],
+      // X     X     X       
+      [true, true, true, false, false, false],
+      //       X     X     X       
+      [false, true, true, true, false, false],
+      //              X     X     X       
+      [false, false, true, true, true, false],
+      //                      X     X     X       
+      [false, false, false, true, true, true],
+    ];
+
+    const newVoicing = didEditVoicing ? 0 : voicing + 1 % filterArray.length;
+    const hiddenStrings = []
+    strings.map((string, index) => {
+      if (filterArray[index]) {
+        hiddenStrings.push(string);
+      }
+    })
+
     setVoicing(newVoicing);
+    setHiddenStrings(hiddenStrings);
   }
 
   const quality = getQualityFromAbbrev(params.abbrev);
@@ -84,16 +120,14 @@ function Chord(props: {
   if (loading) return <div>Loading...</div>;
 
   // Select tab option
-  let tab = null;
   let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
-  console.log({tabArray, root: params.root})
   tabArray = removeHiddenStrings(tabArray, hiddenStrings);
   tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
   tabArray = updateChordsWithPosition(tabArray, params.position);
   tabArray = sortChordsByLowest(tabArray);
 
   //
-  tab = tabArray[option % tabArray.length];
+  const tab = tabArray[option % tabArray.length];
 
   return (
     <div className="chord">
