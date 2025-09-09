@@ -56,7 +56,7 @@ export function convertPitchToTone(pitch: string): ChordValue {
 export function pitchDifference(start: string, end: string): ChordValue {
   const startTone = convertPitchToTone(start);
   const endTone = convertPitchToTone(end);
-  if (startTone === null || endTone === null) return null;
+  if (null === startTone || null === endTone) return null;
 
   return (12 + endTone - startTone) % 12;
 }
