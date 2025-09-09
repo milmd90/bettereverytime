@@ -3,6 +3,7 @@ import {
   ITab,
   strings,
   IStringValue,
+  emptyTab,
 } from '../../../helpers/common';
 import {
   convertPitchToTone
@@ -56,6 +57,8 @@ function Display(props: {
     });
   }
 
+  const renderTab = props.tab || emptyTab;
+
   return (
     <div 
       className="display"
@@ -72,19 +75,19 @@ function Display(props: {
         {strings.map((string) =>
           <Cell
             key={string}
-            data={props.tab[string]}
+            data={renderTab[string]}
             hide={false}
             tone={convertPitchToTone(root)}
             onClick={props.handleCellClick(string)}
           />
         )}
       </div>
-      <ChordDiagram
-        tab={props.tab}
+      {props.tab && <ChordDiagram
+        tab={renderTab}
         hide={!showDetail}
         root={root}
         quality={props.quality}
-      />
+      />}
     </div>
   );
 }

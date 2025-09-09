@@ -154,7 +154,7 @@ export function convertChordsToTabs(chords: IChordDescription[], root: string): 
     };
   }
 
-  if (root === '') return [emptyTab];
+  if (root === '') return [];
 
   // Add variations for diminished
   const expandedChords: IChordDescription[] = [];
