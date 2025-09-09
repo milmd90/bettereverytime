@@ -127,10 +127,10 @@ function Chord(props: {
 
   // Select tab option
   let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
+  tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
   tabArray = removeHiddenStrings(tabArray, hiddenStrings);
-  // tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
-  // tabArray = updateChordsWithPosition(tabArray, params.position);
-  // tabArray = sortChordsByLowest(tabArray);
+  tabArray = updateChordsWithPosition(tabArray, params.position);
+  tabArray = sortChordsByLowest(tabArray);
 
   //
   const tab = tabArray[option % tabArray.length];
