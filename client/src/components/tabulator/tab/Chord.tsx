@@ -16,6 +16,33 @@ import {
   getQualityFromAbbrev
 } from '../../../helpers/abbreviations';
 
+const filterArray: boolean[][] = [
+  // X     X     X     X     X     X 
+  [true, true, true, true, true, true],
+  // X     X     X     X     X       
+  [true, true, true, true, true, false],
+  // X     X     X     X           X       
+  [true, true, true, true, false, true],
+  //       X     X     X     X     X       
+  [false, true, true, true, true, true],
+  // X     X     X     X     
+  [true, true, true, true, false, false],
+  // X     X     X           X       
+  [true, true, true, false, true, false],
+  //       X     X     X     X    
+  [false, true, true, true, true, false],
+  //       X     X      X            X
+  [false, true, true, true, false, true],
+  // X     X     X       
+  [true, true, true, false, false, false],
+  //       X     X     X       
+  [false, true, true, true, false, false],
+  //              X     X     X       
+  [false, false, true, true, true, false],
+  //                      X     X     X       
+  [false, false, false, true, true, true],
+];
+
 export interface IChordParams {
   root: string,
   abbrev: string,
@@ -36,29 +63,10 @@ function Chord(props: {
   });
   const [option, setOption] = useState(0);
   const [voicing, setVoicing] = useState(0);
-  const [didEditVoicing, setDidEditVoicing] = useState(false);
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
 
-  function handleCellClick(string) {
-    function removeItemOnce(arr, value) {
-      const index = arr.indexOf(value);
-      if (index > -1) {
-        arr.splice(index, 1);
-      }
-      return arr;
-    }
-
-    return () => {
-      setDidEditVoicing(true);
-      const newHiddenStrings = [...hiddenStrings];
-      if (newHiddenStrings.includes(string)) {
-        setHiddenStrings(removeItemOnce(newHiddenStrings, string))
-      } else {
-        setHiddenStrings([...newHiddenStrings, string])
-      }
-    }
-  }
+  console.log({voicing, hiddenStrings})
 
   function handleInputChange(updates) {
     setParams(prevData => ({...prevData, ...updates}));
@@ -70,46 +78,41 @@ function Chord(props: {
   }
 
   function handleChangeVoicing() {
-    const filterArray: boolean[][] = [
-      // X     X     X     X     X     X 
-      [true, true, true, true, true, true],
-      // X     X     X     X     X       
-      [true, true, true, true, true, false],
-      // X     X     X     X           X       
-      [true, true, true, true, false, true],
-      //       X     X     X     X     X       
-      [false, true, true, true, true, true],
-      // X     X     X     X     
-      [true, true, true, true, false, false],
-      // X     X     X           X       
-      [true, true, true, false, true, false],
-      //       X     X     X     X    
-      [false, true, true, true, true, false],
-      //       X     X      X            X
-      [false, true, true, true, false, true],
-      // X     X     X       
-      [true, true, true, false, false, false],
-      //       X     X     X       
-      [false, true, true, true, false, false],
-      //              X     X     X       
-      [false, false, true, true, true, false],
-      //                      X     X     X       
-      [false, false, false, true, true, true],
-    ];
-
-    const newVoicing = didEditVoicing ? 0 : (voicing + 1) % filterArray.length;
-    const hiddenStrings = [];
+    const newVoicing = (voicing + 1) % filterArray.length;
+    const newHiddenStrings = [];
     strings.map((string, index) => {
       if (!filterArray[newVoicing][index]) {
-        hiddenStrings.push(string);
+        newHiddenStrings.push(string);
       }
     })
 
-    setDidEditVoicing(false);
+    setHiddenStrings(newHiddenStrings);
     setVoicing(newVoicing);
-    setHiddenStrings(hiddenStrings);
   }
 
+  function handleCellClick(string) {
+    function removeItemOnce(arr, value) {
+      const index = arr.indexOf(value);
+      if (index > -1) {
+        arr.splice(index, 1);
+      }
+      return arr;
+    }
+
+    return () => {
+      let newHiddenStrings = [...hiddenStrings];
+      if (newHiddenStrings.includes(string)) {
+        newHiddenStrings = removeItemOnce(newHiddenStrings, string)
+      } else {
+        newHiddenStrings = [...newHiddenStrings, string]
+      }
+
+      setHiddenStrings(newHiddenStrings)
+      setVoicing(newHiddenStrings.length === 0 ? 0 : -1);
+    }
+  }
+
+  //
   const quality = getQualityFromAbbrev(params.abbrev);
   const { loading, data } = useQuery(QUERY_CHORDS, {
     variables: {
@@ -120,14 +123,14 @@ function Chord(props: {
 
   if (loading) return null;
 
-  // Select tab option
+  // 
   let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
   tabArray = removeHiddenStrings(tabArray, hiddenStrings);
   tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
   tabArray = updateChordsWithPosition(tabArray, params.position);
   tabArray = sortChordsByLowest(tabArray);
 
-  //
+  // Select tab option
   const tab = tabArray[option % tabArray.length];
 
   return (
