@@ -1,21 +1,14 @@
 import { useState, MouseEvent } from 'react';
-import { useQuery } from '@apollo/client';
-import { QUERY_CHORDS } from '../../../utils/queries';
 import {
   ITab,
-  emptyTab,
   strings,
   IStringValue,
 } from '../../../helpers/common';
-import {
-  getQualityFromAbbrev
-} from '../../../helpers/abbreviations';
 import {
   convertPitchToTone
 } from '../../../helpers/pitchTones';
 import { IChordParams } from './Chord';
 import ChordDiagram from '../../chord-diagram/ChordDiagram';
-
 
 function Cell(props: {
   data: IStringValue

@@ -1,15 +1,16 @@
 import { useState } from 'react';
+import { useQuery } from '@apollo/client';
+import { QUERY_CHORDS } from '../../../utils/queries';
 import Display from './Display';
 import Input from './Input';
 import { 
   ITab,
   convertChordsToTabs,
-  createChordVariations,
+  filterIncomplete,
   updateChordsWithPosition,
+  removeHiddenStrings,
   sortChordsByLowest
 } from '../../../helpers/common';
-import { useQuery } from '@apollo/client';
-import { QUERY_CHORDS } from '../../../utils/queries';
 import {
   getQualityFromAbbrev
 } from '../../../helpers/abbreviations';
@@ -37,16 +38,6 @@ function Chord(props: {
   const [didEditVoicing, setDidEditVoicing] = useState(false);
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
-
-  // function removeHiddenStrings(chord: IChord, hiddenStrings: string[]) {
-  //   strings.forEach(string => {
-  //     if (hiddenStrings.includes(string)) {
-  //       chord[string] = null 
-  //     }
-  //   })
-
-  //   return chord;
-  // }
 
   function handleCellClick(string) {
     function removeItemOnce(arr, value) {
@@ -85,27 +76,24 @@ function Chord(props: {
   const quality = getQualityFromAbbrev(params.abbrev);
   const { loading, data } = useQuery(QUERY_CHORDS, {
     variables: {
-      shape:params.shape,
+      shape: params.shape,
       quality,
     },
   });
 
-  // Filter chords missing tones
-  const chords = data.chords.filter(chord => {
-    return allowIncomplete || chord.missing.length === 0
-  });
+  if (loading) return <div>Loading...</div>;
 
   // Select tab option
-  let tabArray: ITab[] = convertChordsToTabs(chords, params.root);
+  let tab = null;
+  let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
+  console.log({tabArray, root: params.root})
+  tabArray = removeHiddenStrings(tabArray, hiddenStrings);
+  tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
   tabArray = updateChordsWithPosition(tabArray, params.position);
   tabArray = sortChordsByLowest(tabArray);
-  const optionIndex: number = option % tabArray.length;
-  const baseTab = tabArray[optionIndex];
 
-  // Create variations
-  const variationArray = createChordVariations(baseTab, allowIncomplete);
-  const voicingIndex: number = voicing % variationArray.length;
-  const tab = variationArray[voicingIndex];
+  //
+  tab = tabArray[option % tabArray.length];
 
   return (
     <div className="chord">

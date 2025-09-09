@@ -154,6 +154,8 @@ export function convertChordsToTabs(chords: IChordDescription[], root: string): 
     };
   }
 
+  if (root === '') return [emptyTab];
+
   // Add variations for diminished
   const expandedChords: IChordDescription[] = [];
   chords.forEach(chord => {
@@ -214,6 +216,22 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
 
     return tab;
   })
+}
+
+export function removeHiddenStrings(tabArray: ITab[], hiddenStrings: string[]) {
+  return tabArray.map((tab) => { 
+    strings.forEach(string => {
+      if (hiddenStrings.includes(string)) {
+        tab[string] = null ;
+      }
+    })
+
+    return tab;
+  })
+}
+
+export function filterIncomplete(tabArray: ITab[]): ITab[] {
+  return tabArray.filter((tab) => tab.missing.length === 0);
 }
 
 export function createChordVariations(tab: ITab, allowIncomplete: boolean): ITab[] {
