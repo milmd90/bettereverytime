@@ -66,8 +66,6 @@ function Chord(props: {
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
 
-  console.log({voicing, hiddenStrings})
-
   function handleInputChange(updates) {
     setParams(prevData => ({...prevData, ...updates}));
   }

@@ -28,9 +28,9 @@ function Input(props: {
       root: root
     });
   }
-  const onChangeQuality = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onChangeAbbrev = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange({
-      quality: e.target.value,
+      abbrev: e.target.value,
     });
   }
   const onChangeShape = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -55,7 +55,7 @@ function Input(props: {
       />
       <input
         value={abbrev}
-        onChange={onChangeQuality}
+        onChange={onChangeAbbrev}
       />
       <input
         value={shape}
