@@ -226,7 +226,7 @@ export function removeHiddenStrings(tabArray: ITab[], hiddenStrings: string[]) {
     strings.forEach(string => {
       const stringData = tab[string];
       const hiddenString = hiddenStrings.includes(string);
-      if (stringData.tone) {
+      if (!isNaN(stringData.tone)) {
         if (hiddenString) {
           hiddenTones.push(stringData.tone);
         } else {
