@@ -219,14 +219,25 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
 
 export function removeHiddenStrings(tabArray: ITab[], hiddenStrings: string[]) {
   return tabArray.map((tab) => { 
+    const tones: number[] =[];
+    const missingTones: number[] = [...tab.missing];
+
     strings.forEach(string => {
-      if (hiddenStrings.includes(string)) {
+      const stringData = tab[string];
+      const hiddenString = hiddenStrings.includes(string);
+      if (stringData.tone) {
+        if (hiddenString && !missingTones.includes(stringData.tone)) {
+          missingTones.push(stringData.tone);
+        } else if (!hiddenString && !tones.includes(stringData.tone)) {
+          tones.push(stringData.tone);
+        }
+      }
+      if (hiddenString) {
         tab[string] = emptyStringData;
       }
-    })
+    });
 
-    //update missing tones
-
+    tab.missing = missingTones;
     return tab;
   })
 }

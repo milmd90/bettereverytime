@@ -104,11 +104,6 @@ function Chord(props: {
         hiddenStrings.push(string);
       }
     })
-    // console.log('handleChangeVoicing', {
-    //   setDidEditVoicing: false,
-    //   setVoicing: newVoicing,
-    //   setHiddenStrings: hiddenStrings
-    // })
 
     setDidEditVoicing(false);
     setVoicing(newVoicing);
@@ -127,8 +122,8 @@ function Chord(props: {
 
   // Select tab option
   let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
-  tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
   tabArray = removeHiddenStrings(tabArray, hiddenStrings);
+  tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
   tabArray = updateChordsWithPosition(tabArray, params.position);
   tabArray = sortChordsByLowest(tabArray);
 
