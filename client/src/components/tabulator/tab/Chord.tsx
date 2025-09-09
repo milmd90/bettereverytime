@@ -87,8 +87,8 @@ function Chord(props: {
   let tab = null;
   let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
   console.log({tabArray, root: params.root})
-  // tabArray = removeHiddenStrings(tabArray, hiddenStrings);
-  // tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
+  tabArray = removeHiddenStrings(tabArray, hiddenStrings);
+  tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
   tabArray = updateChordsWithPosition(tabArray, params.position);
   tabArray = sortChordsByLowest(tabArray);
 

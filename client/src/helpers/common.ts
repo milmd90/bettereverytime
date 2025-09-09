@@ -222,7 +222,7 @@ export function removeHiddenStrings(tabArray: ITab[], hiddenStrings: string[]) {
   return tabArray.map((tab) => { 
     strings.forEach(string => {
       if (hiddenStrings.includes(string)) {
-        tab[string] = null ;
+        tab[string] = {fret: null, tone: null} ;
       }
     })
 
