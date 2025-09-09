@@ -80,8 +80,8 @@ function Chord(props: {
         const tabFret = tab[string].fret;
         const lastTabFret = lastTab[string].fret;
         if (tabFret !== null && lastTabFret !== null) {
-          tabKey += tabFret;
-          lastTabKey += lastTabFret;
+          tabKey += String(tabFret).padStart(2, '0');
+          lastTabKey += String(lastTabFret).padStart(2, '0');
         } else if (
           (tabFret === null && lastTabFret !== null) || 
           (tabFret !== null && lastTabFret === null)) 
@@ -90,7 +90,7 @@ function Chord(props: {
         }
       })
 
-      // console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch});
+      console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch});
 
       if (lastTabKey === '') return true;
       return tabKey.localeCompare(lastTabKey) >= (canRematch ? 0 : 1);
