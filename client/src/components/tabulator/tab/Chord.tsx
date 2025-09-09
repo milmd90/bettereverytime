@@ -97,14 +97,20 @@ function Chord(props: {
       [false, false, false, true, true, true],
     ];
 
-    const newVoicing = didEditVoicing ? 0 : voicing + 1 % filterArray.length;
-    const hiddenStrings = []
+    const newVoicing = didEditVoicing ? 0 : (voicing + 1) % filterArray.length;
+    const hiddenStrings = [];
     strings.map((string, index) => {
-      if (filterArray[index]) {
+      if (!filterArray[newVoicing][index]) {
         hiddenStrings.push(string);
       }
     })
+    // console.log('handleChangeVoicing', {
+    //   setDidEditVoicing: false,
+    //   setVoicing: newVoicing,
+    //   setHiddenStrings: hiddenStrings
+    // })
 
+    setDidEditVoicing(false);
     setVoicing(newVoicing);
     setHiddenStrings(hiddenStrings);
   }
@@ -117,14 +123,14 @@ function Chord(props: {
     },
   });
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) return null;
 
   // Select tab option
   let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
   tabArray = removeHiddenStrings(tabArray, hiddenStrings);
-  tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
-  tabArray = updateChordsWithPosition(tabArray, params.position);
-  tabArray = sortChordsByLowest(tabArray);
+  // tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
+  // tabArray = updateChordsWithPosition(tabArray, params.position);
+  // tabArray = sortChordsByLowest(tabArray);
 
   //
   const tab = tabArray[option % tabArray.length];

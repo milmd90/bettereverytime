@@ -81,7 +81,7 @@ export function getNextMinFretValue(chord: IChord, except?: number[]): number {
   return lowest;
 }
 
-function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => boolean): number {
+function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => boolean): number| undefined {
   let minOrMax: number | undefined;
   for (const string of strings) {
     const fretValue = tab[string].fret;
@@ -92,7 +92,6 @@ function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => b
       minOrMax = fretValue;
     }
   }
-  if (minOrMax === undefined) throw Error();
   return minOrMax;
 }
 
@@ -225,6 +224,8 @@ export function removeHiddenStrings(tabArray: ITab[], hiddenStrings: string[]) {
         tab[string] = emptyStringData;
       }
     })
+
+    //update missing tones
 
     return tab;
   })
