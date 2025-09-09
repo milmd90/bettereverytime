@@ -72,7 +72,7 @@ function Chord(props: {
   function getNextTab(tabArray: ITab[]): ITab {
     if (tabArray.length === 0) return emptyTab;
 
-    return tabArray.find((tab) => {
+    const renderTab = tabArray.find((tab) => {
       let tabKey = '';
       let lastTabKey = '';
       let canRematch = false;
@@ -89,10 +89,14 @@ function Chord(props: {
           canRematch = true;
         }
       })
-      console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch});
+
+      // console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch});
+
       if (lastTabKey === '') return true;
       return tabKey.localeCompare(lastTabKey) >= (canRematch ? 0 : 1);
     })
+
+    return renderTab || tabArray[0];
   }
 
   function handleInputChange(updates) {
