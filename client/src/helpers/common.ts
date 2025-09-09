@@ -253,6 +253,16 @@ export function filterIncomplete(tabArray: ITab[]): ITab[] {
   return tabArray.filter((tab) => tab.missing.length === 0);
 }
 
+export function deduplicateTabArray(tabArray: ITab[]): ITab[] {
+  const seen = [];
+  return tabArray.filter((tab) => {
+    const key = strings.map((string) => tab[string].fret).join('');
+    const dup = seen.includes(key);
+    if (!dup) seen.push(key);
+    return !dup;
+  });
+}
+
 export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
   function getFretSort(tab: ITab): number {
     const frets: number[] = [];

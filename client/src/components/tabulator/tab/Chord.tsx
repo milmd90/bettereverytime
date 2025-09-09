@@ -10,7 +10,8 @@ import {
   updateChordsWithPosition,
   removeHiddenStrings,
   sortChordsByLowest,
-  strings
+  strings,
+  deduplicateTabArray
 } from '../../../helpers/common';
 import {
   getQualityFromAbbrev
@@ -125,6 +126,7 @@ function Chord(props: {
   let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
   tabArray = removeHiddenStrings(tabArray, hiddenStrings);
   tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
+  tabArray = deduplicateTabArray(tabArray);
   tabArray = updateChordsWithPosition(tabArray, params.position);
   tabArray = sortChordsByLowest(tabArray);
 
