@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@apollo/client';
 import { QUERY_CHORDS } from '../../../utils/queries';
 import Display from './Display';
@@ -11,7 +11,8 @@ import {
   removeHiddenStrings,
   sortChordsByLowest,
   strings,
-  deduplicateTabArray
+  deduplicateTabArray,
+  emptyTab
 } from '../../../helpers/common';
 import {
   getQualityFromAbbrev
@@ -62,10 +63,37 @@ function Chord(props: {
     shape: '',
     position: '',
   });
+  const [lastTab, setLastTab] = useState(emptyTab);
   const [option, setOption] = useState(0);
   const [voicing, setVoicing] = useState(0);
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
+
+  function getNextTab(tabArray: ITab[]): ITab {
+    if (tabArray.length === 0) return emptyTab;
+
+    return tabArray.find((tab) => {
+      let tabKey = '';
+      let lastTabKey = '';
+      let canRematch = false;
+      strings.forEach((string) => {
+        const tabFret = tab[string].fret;
+        const lastTabFret = lastTab[string].fret;
+        if (tabFret !== null && lastTabFret !== null) {
+          tabKey += tabFret;
+          lastTabKey += lastTabFret;
+        } else if (
+          (tabFret === null && lastTabFret !== null) || 
+          (tabFret !== null && lastTabFret === null)) 
+        {
+          canRematch = true;
+        }
+      })
+      console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch});
+      if (lastTabKey === '') return true;
+      return tabKey.localeCompare(lastTabKey) >= (canRematch ? 0 : 1);
+    })
+  }
 
   function handleInputChange(updates) {
     setParams(prevData => ({...prevData, ...updates}));
@@ -77,6 +105,7 @@ function Chord(props: {
   }
 
   function handleChangeVoicing() {
+    // TODO: try to keep chord on cell click
     const newVoicing = (voicing + 1) % filterArray.length;
     const newHiddenStrings = [];
     strings.map((string, index) => {
@@ -90,6 +119,7 @@ function Chord(props: {
   }
 
   function handleCellClick(string) {
+    // TODO: try to keep chord on change option
     function removeItemOnce(arr, value) {
       const index = arr.indexOf(value);
       if (index > -1) {
@@ -120,24 +150,28 @@ function Chord(props: {
     },
   });
 
-  if (loading) return null;
-
   // 
-  let tabArray: ITab[] = convertChordsToTabs(data.chords, params.root);
-  tabArray = removeHiddenStrings(tabArray, hiddenStrings);
-  tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
-  tabArray = deduplicateTabArray(tabArray);
-  tabArray = updateChordsWithPosition(tabArray, params.position);
-  tabArray = sortChordsByLowest(tabArray);
+  useEffect(() => {
+    if (loading) return;
 
-  // Select tab option
-  const tab = tabArray[option % tabArray.length];
+    let tabArray: ITab[] = [];
+    tabArray = convertChordsToTabs(data.chords, params.root);
+    tabArray = removeHiddenStrings(tabArray, hiddenStrings);
+    tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
+    tabArray = deduplicateTabArray(tabArray);
+    tabArray = updateChordsWithPosition(tabArray, params.position);
+    tabArray = sortChordsByLowest(tabArray);
+    const tab = getNextTab(tabArray);
+    setLastTab(tab);
+  }, [params, data, option, hiddenStrings, allowIncomplete, loading]);
+
+  if (loading) return null;
 
   return (
     <div className="chord">
       <Display
-        params={params}
-        tab={tab}
+        tab={lastTab}
+        root={params.root}
         quality={quality}
         onChange={props.onChange}
         handleCellClick={handleCellClick}

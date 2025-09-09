@@ -8,7 +8,6 @@ import {
 import {
   convertPitchToTone
 } from '../../../helpers/pitchTones';
-import { IChordParams } from './Chord';
 import ChordDiagram from '../../chord-diagram/ChordDiagram';
 
 function Cell(props: {
@@ -36,17 +35,13 @@ function Cell(props: {
 }
 
 function Display(props: {
-  params: IChordParams,
   tab: ITab,
+  root: string,
   quality: string,
   onChange: (data: ITab) => void,
   showColors: boolean,
   handleCellClick: (string: string) => () => void,
 }) {
-  const {
-    root
-  } = props.params;
-  
   const [showDetail, setShowDetail] = useState(false);
 
   const setDetailPosition = (e: MouseEvent): void => {
@@ -77,7 +72,7 @@ function Display(props: {
             key={string}
             data={renderTab[string]}
             hide={false}
-            tone={convertPitchToTone(root)}
+            tone={convertPitchToTone(props.root)}
             onClick={props.handleCellClick(string)}
           />
         )}
@@ -85,7 +80,7 @@ function Display(props: {
       {props.tab && <ChordDiagram
         tab={renderTab}
         hide={!showDetail}
-        root={root}
+        root={props.root}
         quality={props.quality}
       />}
     </div>
