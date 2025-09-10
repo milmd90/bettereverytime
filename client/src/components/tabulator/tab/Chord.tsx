@@ -64,18 +64,17 @@ function Chord(props: {
     position: '',
   });
   const [lastTab, setLastTab] = useState(emptyTab);
-  const [option, setOption] = useState(0);
   const [voicing, setVoicing] = useState(0);
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
 
-  function getNextTab(tabArray: ITab[]): ITab {
+  function getNextTab(tabArray: ITab[], allowRematch): ITab {
     if (tabArray.length === 0) return emptyTab;
 
     const renderTab = tabArray.find((tab) => {
       let tabKey = '';
       let lastTabKey = '';
-      let canRematch = false;
+      let canRematch = allowRematch;
       strings.forEach((string) => {
         const tabFret = tab[string].fret;
         const lastTabFret = lastTab[string].fret;
@@ -90,7 +89,7 @@ function Chord(props: {
         }
       })
 
-      console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch});
+      // console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch});
 
       if (lastTabKey === '') return true;
       const compare = tabKey.localeCompare(lastTabKey);
@@ -108,8 +107,7 @@ function Chord(props: {
   }
 
   function handleChangeOption() {
-    const newOption = option + 1;
-    setOption(newOption);
+    generateTab(false);
   }
 
   function handleChangeVoicing() {
@@ -158,8 +156,7 @@ function Chord(props: {
     },
   });
 
-  // 
-  useEffect(() => {
+  function generateTab(allowRematch: boolean) {
     if (loading) return;
 
     let tabArray: ITab[] = [];
@@ -169,9 +166,14 @@ function Chord(props: {
     tabArray = deduplicateTabArray(tabArray);
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
-    const tab = getNextTab(tabArray);
+    const tab = getNextTab(tabArray, allowRematch);
     setLastTab(tab);
-  }, [params, data, option, hiddenStrings, allowIncomplete, loading]);
+  }
+
+  // 
+  useEffect(() => {
+    generateTab(true);
+  }, [loading, params, data, hiddenStrings, allowIncomplete]);
 
   if (loading) return null;
 
@@ -188,7 +190,6 @@ function Chord(props: {
       <Input
         params={params}
         onChange={handleInputChange}
-        option={option}
         onChangeOption={handleChangeOption}
         voicing={voicing}
         onChangeVoicing={handleChangeVoicing}

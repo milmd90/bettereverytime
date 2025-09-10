@@ -5,7 +5,6 @@ import { IChordParams } from './Chord';
 function Input(props: {
   params: IChordParams,
   onChange: (chordUpdates: unknown) => void,
-  option: number,
   onChangeOption: () => void,
   voicing: number,
   onChangeVoicing: () => void,
