@@ -4,7 +4,6 @@ import { getChordDiagramFretRange, ITab } from '../../helpers/common';
 import LabelledFretboard from '../fretboard/LabelledFretboard';
 import { getFingersFromChord } from '../../helpers/fingers/fingers';
 
-
 function ChordDiagram(props: {
   tab: ITab
   hide?: boolean

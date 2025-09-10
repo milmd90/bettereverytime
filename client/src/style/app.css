@@ -196,12 +196,16 @@ a {
   max-width: 300px;
 }
 
-.fret-value {
+.cell {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   height: 0;
+}
+
+.cell.hide {
+  visibility: none;
 }
 
 /* mobile styles */

@@ -1,7 +1,7 @@
 import { DataTypes, Sequelize, Model, Optional } from 'sequelize';
 
-interface ChordAttributes {
-  id: number;
+export interface ChordAttributes {
+  id?: number;
   shape: string;
   quality: string;
   first: number;
@@ -10,6 +10,7 @@ interface ChordAttributes {
   fourth: number;
   fifth: number;
   sixth: number;
+  missing: number[];
   userId?: number;
 }
 
@@ -25,6 +26,7 @@ export class Chord extends Model<ChordAttributes, ChordCreationAttributes> imple
   public fourth!: number;
   public fifth!: number;
   public sixth!: number;
+  public missing!: number[];
   public userId?: number;
 
   public readonly createdAt!: Date;
@@ -62,6 +64,9 @@ export function ChordFactory(sequelize: Sequelize): typeof Chord {
       },
       sixth: {
         type: DataTypes.INTEGER,
+      },
+      missing: {
+        type: DataTypes.ARRAY(DataTypes.INTEGER),
       },
       userId: {
         type: DataTypes.INTEGER,

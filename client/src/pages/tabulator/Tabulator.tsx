@@ -12,7 +12,7 @@ import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(12);
   const [numRows, setNumRows] = useState<number>(1);
-  const [showColors, toggleShowColors] = useState<boolean>(true);
+  const [showColors, setShowColors] = useState<boolean>(true);
   const [modalOpen, setModalOpen] = useState('');
   const { loading, data } = useQuery(GET_PROFILE);
 
@@ -69,7 +69,7 @@ export default function Tabulator() {
         <div id='sidebar' className='column'>
           <Config
             showColors={showColors}
-            toggleShowColors={() => toggleShowColors(!showColors)}
+            toggleShowColors={() => setShowColors(!showColors)}
             numColumns={numColumns}
             setNumColumns={setNumColumns}
             numRows={numRows}

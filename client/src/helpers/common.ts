@@ -4,7 +4,6 @@ import {
   pitchDownInSemitones
 } from './pitchTones';
 
-
 export type ChordValue = number | null;
 
 export interface IChordDescription {
@@ -16,16 +15,8 @@ export interface IChordDescription {
   "third": number,
   "fourth": number,
   "fifth": number,
-  "sixth": number
-}
-
-export interface ITab {
-  "first": IStringValue,
-  "second": IStringValue,
-  "third": IStringValue,
-  "fourth": IStringValue,
-  "fifth": IStringValue,
-  "sixth": IStringValue,
+  "sixth": number,
+  "missing": number[],
 }
 
 export interface IChord {
@@ -73,6 +64,7 @@ export interface ITab {
   "fourth": IStringValue,
   "fifth": IStringValue,
   "sixth": IStringValue,
+  "missing": number[],
 }
 
 export function getNextMinFretValue(chord: IChord, except?: number[]): number {
@@ -89,7 +81,7 @@ export function getNextMinFretValue(chord: IChord, except?: number[]): number {
   return lowest;
 }
 
-function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => boolean): number {
+function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => boolean): number| undefined {
   let minOrMax: number | undefined;
   for (const string of strings) {
     const fretValue = tab[string].fret;
@@ -100,7 +92,6 @@ function getMinOrMaxFretValue(tab: ITab, comparator: (a: number, b: number) => b
       minOrMax = fretValue;
     }
   }
-  if (minOrMax === undefined) throw Error();
   return minOrMax;
 }
 
@@ -142,26 +133,13 @@ export function getChordDiagramFretRange(tab: ITab): {min: number, max: number} 
   }
 }
 
-export function getFretSort(tab: ITab): number {
-  const frets: number[] = [];
-  strings.forEach((string) => {
-    const fretValue = tab[string].fret;
-    if (fretValue) {
-      frets.push(fretValue);
-    }
-  });
-
-  return parseInt(frets.sort().join(''));
-}
-
 // 
 export function convertChordsToTabs(chords: IChordDescription[], root: string): ITab[] {
-  function getValue(input: ChordValue, offset: number | null): ChordValue {
-    if (input === null || offset === null) return input;
-    return input + offset;
-  }
-
   function getStringValue(root: string, chord: IChordDescription, string: ChordString ): IStringValue {
+    function getValue(input: ChordValue, offset: number | null): ChordValue {
+      if (input === null || offset === null) return input;
+      return input + offset;
+    }
     const offset = pitchDifference(chord.shape, root);
     const relativeFret = chord[string];
     const fret = getValue(relativeFret, offset);
@@ -174,6 +152,8 @@ export function convertChordsToTabs(chords: IChordDescription[], root: string): 
       tone
     };
   }
+
+  if (root === '') return [];
 
   // Add variations for diminished
   const expandedChords: IChordDescription[] = [];
@@ -195,6 +175,7 @@ export function convertChordsToTabs(chords: IChordDescription[], root: string): 
         fourth: getStringValue(root, chord, "fourth"),
         fifth: getStringValue(root, chord, "fifth"),
         sixth: getStringValue(root, chord, "sixth"),
+        missing: chord.missing,
       });
   });
 
@@ -210,119 +191,89 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
     let minFret = getMinFretValue(tab);
     if (typeof minFret !== 'number') return tab;
 
-    while (minFret < numPos) {
-      for (const s of strings) {
-        const f = tab[s].fret;
-        if (typeof f === 'number') {
-          tab[s].fret = f + 12;
+    // prep
+    if (minFret - 12 >= numPos) {
+      for (const string of strings) {
+        const fret = tab[string].fret;
+        if (typeof fret === 'number') {
+          tab[string].fret = fret - 12;
         }
       }
       minFret = getMinFretValue(tab);
-      if (typeof minFret !== 'number') return tab;
     }
+
+    // update
+    while (minFret < numPos) {
+      for (const string of strings) {
+        const fret = tab[string].fret;
+        if (typeof fret === 'number') {
+          tab[string].fret = fret + 12;
+        }
+      }
+      minFret = getMinFretValue(tab);
+    }
+
     return tab;
   })
 }
 
-export function createChordVariations(tabArray: ITab[], quality: string): ITab[] {
-  const resultsLog: string[] = [];
-  const resultAray: ITab[] = [];
+export function removeHiddenStrings(tabArray: ITab[], hiddenStrings: string[]) {
+  return tabArray.map((tab) => { 
+    const playedTones: number[] = [];
+    const hiddenTones: number[] = [];
+    const missingTones: number[] = [...tab.missing];
 
-  const createTab = (tab: ITab, filter: boolean[]): {newTab: ITab, resultKey: string} => {
-    const newTab = {
-      first: filter[0] ? tab.first : emptyStringData,
-      second: filter[1] ? tab.second : emptyStringData,
-      third: filter[2] ? tab.third : emptyStringData,
-      fourth: filter[3] ? tab.fourth : emptyStringData,
-      fifth: filter[4] ? tab.fifth : emptyStringData,
-      sixth: filter[5] ? tab.sixth : emptyStringData,
-    }
-    const values = [];
-    values.push(newTab.first.fret == null ? 'X' : newTab.first.fret);
-    values.push(newTab.second.fret == null ? 'X' : newTab.second.fret);
-    values.push(newTab.third.fret == null ? 'X' : newTab.third.fret);
-    values.push(newTab.fourth.fret == null ? 'X' : newTab.fourth.fret);
-    values.push(newTab.fifth.fret == null ? 'X' : newTab.fifth.fret);
-    values.push(newTab.sixth.fret == null ? 'X' : newTab.sixth.fret);
-    const resultKey = values.join('.');
-
-    return {newTab, resultKey}
-  }
-
-  const getNumTones = (tab: ITab) => {
-    const tones: number[] = [];
     strings.forEach(string => {
-      const tone = tab[string].tone;
-      if (tone !== null && !tones.includes(tone)) {
-        if (tone !== 7) {
-          if (quality === 'diminished') {
-            if (tones.length < 3) {
-              tones.push(tone); 
-            }
-          } else {    
-            tones.push(tone); 
-          }
+      const stringData = tab[string];
+      const hiddenString = hiddenStrings.includes(string);
+      if (!isNaN(stringData.tone)) {
+        if (hiddenString) {
+          hiddenTones.push(stringData.tone);
+        } else {
+          playedTones.push(stringData.tone);
         }
-      } 
-    })
-    return tones.length;
-  }
-
-  const createPermutations = async (tab: ITab) => {
-    const numTones = getNumTones(tab);
-
-    // Every combination
-    // const filterArray: boolean[][] = [];
-    // const AMOUNT_OF_VARIABLES = 6;
-    // for (let i = 0; i < (1 << AMOUNT_OF_VARIABLES); i++) {
-    //   let boolArr = [];
-    //   for (let j = AMOUNT_OF_VARIABLES - 1; j >= 0; j--) {
-    //     boolArr.push(Boolean(i & (1 << j)));
-    //   }
-    //   filterArray.push(boolArr);
-    // }
-
-    // Select Combinations
-    const filterArray: boolean[][] = [
-      // X     X     X     X     X     X 
-      [true, true, true, true, true, true],
-      // X     X     X     X     X       
-      [true, true, true, true, true, false],
-      // X     X     X     X     
-      [true, true, true, true, false, false],
-      // X     X     X           X       
-      [true, true, true, false, true, false],
-      //       X     X     X     X    
-      [false, true, true, true, true, false],
-      //       X     X      X            X
-      [false, true, true, true, false, true],
-      // X     X     X       
-      [true, true, true, false, false, false],
-      //       X     X     X       
-      [false, true, true, true, false, false],
-      //              X     X     X       
-      [false, false, true, true, true, false],
-      //                      X     X     X       
-      [false, false, false, true, true, true],
-    ];
-    filterArray.forEach((filter) => {
-      const {newTab, resultKey} = createTab(tab, filter);
-      const newNumTones = getNumTones(newTab);
-      // upate here to allow missing tones
-      if (numTones === newNumTones && !resultsLog.includes(resultKey)) {
-        resultsLog.push(resultKey);
-        resultAray.push(newTab);
       }
-    })
-  }
+      if (hiddenString) {
+        tab[string] = emptyStringData;
+      }
+    });
 
-  tabArray.forEach((tab) => {
-    createPermutations(tab);
+    hiddenTones.forEach((tone) => {
+      if (!playedTones.includes(tone) && !missingTones.includes(tone)) {
+        missingTones.push(tone);
+      }
+    });
+
+    tab.missing = missingTones;
+    return tab;
   })
-  return resultAray;
+}
+
+export function filterIncomplete(tabArray: ITab[]): ITab[] {
+  return tabArray.filter((tab) => tab.missing.length === 0);
+}
+
+export function deduplicateTabArray(tabArray: ITab[]): ITab[] {
+  const seen = [];
+  return tabArray.filter((tab) => {
+    const key = strings.map((string) => tab[string].fret).join('');
+    const dup = seen.includes(key);
+    if (!dup) seen.push(key);
+    return !dup;
+  });
 }
 
 export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
+  function getFretSort(tab: ITab): number {
+    const frets: number[] = [];
+    strings.forEach((string) => {
+      const fretValue = tab[string].fret;
+      frets.push(fretValue);
+    });
+
+    return parseInt(frets.reverse().join(''));
+  }
+  
   return tabArray.sort((a: ITab, b: ITab) => {
     const minA = getFretSort(a);
     const minB = getFretSort(b);
@@ -359,13 +310,5 @@ export const emptyTab: ITab = {
   "fourth": emptyStringData,	
   "fifth": emptyStringData,	
   "sixth": emptyStringData,	
-}
-
-export const emptyChord: IChord = {
-  "first": null,
-  "second": null,
-  "third": null,
-  "fourth": null,
-  "fifth": null,
-  "sixth": null,
+  "missing": [],
 }

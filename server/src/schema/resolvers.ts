@@ -15,12 +15,14 @@ const resolvers = {
         message: 'Server is running'
       };
     },
-    chords: async (_parent, { shape, quality }) => {
+    chords: async (_parent, { shape, quality, missing }) => {
       let params: Sequelize.WhereOptions<typeof Chord> = {};
       //@ts-ignore
       if (shape) params.shape = shape;
       //@ts-ignore
       if (quality) params.quality = quality;
+      //@ts-ignore
+      if (missing !== undefined) params.missing = missing;
       return Chord.findAll({
         where: params
       });

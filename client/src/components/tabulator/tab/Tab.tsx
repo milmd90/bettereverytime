@@ -104,6 +104,19 @@ function StartColumn(props: {
               content="Clicking this button cycles through all valid voicings."
             />
           </div>
+          <div className='input-row-label'>
+            incomplete
+            <FontAwesomeIcon
+              data-tooltip-id="incomplete-tooltip"
+              icon={faCircleQuestion}
+              size='xs'
+            />
+            <Tooltip
+              id="incomplete-tooltip"
+              place="top-start"
+              content="When checked, the chord above may not include every tone."
+            />
+          </div>
         </div>
       }
     </div>
