@@ -44,6 +44,10 @@ function Display(props: {
 }) {
   const [showDetail, setShowDetail] = useState(false);
 
+  function isEmptyTab (tab: ITab): boolean {
+    return strings.every((string) => tab[string].fret === null);
+  }
+
   const setDetailPosition = (e: MouseEvent): void => {
     const diagrams = Array.from(document.getElementsByClassName('chord-diagram') as HTMLCollectionOf<HTMLElement>)
     diagrams.forEach((diagram) => {
@@ -77,7 +81,7 @@ function Display(props: {
           />
         )}
       </div>
-      {props.tab && <ChordDiagram
+      {!isEmptyTab(renderTab) && <ChordDiagram
         tab={renderTab}
         hide={!showDetail}
         root={props.root}
