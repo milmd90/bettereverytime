@@ -90,7 +90,7 @@ function Chord(props: {
       })
 
       if (lastTabKey === '') return true;
-      
+
       const compare = tabKey.localeCompare(lastTabKey);
       return compare >= (canRematch ? 0 : 1);
     })
@@ -171,12 +171,11 @@ function Chord(props: {
     generateTab(true);
   }, [loading, params, data, hiddenStrings, allowIncomplete]);
 
-  if (loading) return null;
 
   return (
     <div className="chord">
       <Display
-        tab={lastTab}
+        tab={loading ? emptyTab : lastTab}
         root={params.root}
         quality={quality}
         onChange={props.onChange}
