@@ -107,7 +107,6 @@ function Chord(props: {
   }
 
   function handleChangeVoicing() {
-    // TODO: try to keep chord on cell click
     const newVoicing = (voicing + 1) % filterArray.length;
     const newHiddenStrings = [];
     strings.map((string, index) => {
@@ -121,7 +120,6 @@ function Chord(props: {
   }
 
   function handleCellClick(string) {
-    // TODO: try to keep chord on change option
     function removeItemOnce(arr, value) {
       const index = arr.indexOf(value);
       if (index > -1) {
