@@ -114,7 +114,7 @@ function StartColumn(props: {
             <Tooltip
               id="incomplete-tooltip"
               place="top-start"
-              content="When checked, the chord above may not include every tone."
+              content="When checked, the tab above may not include every chord tone."
             />
           </div>
         </div>
