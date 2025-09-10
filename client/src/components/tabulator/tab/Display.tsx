@@ -14,14 +14,15 @@ function Cell(props: {
   data: IStringValue
   tone?: number
   hide: boolean
+  showColors?: boolean
   onClick: () => void
 }): React.ReactElement {
-  const { hide, onClick } = props;
+  const { hide, showColors, onClick } = props;
   const { tone, fret } = props.data;
 
   let classNames = 'cell';
   classNames = hide ? `${classNames} hide` : classNames;
-  classNames = hide || tone === null ? classNames : `${classNames} tone-${tone}`;
+  classNames = hide || tone === null || !showColors ? classNames : `${classNames} tone-${tone}`;
   const cellValue = hide || fret === null ? '-' : fret;
 
   return (
@@ -75,8 +76,9 @@ function Display(props: {
           <Cell
             key={string}
             data={renderTab[string]}
-            hide={false}
             tone={convertPitchToTone(props.root)}
+            hide={false}
+            showColors={props.showColors}
             onClick={props.handleCellClick(string)}
           />
         )}
