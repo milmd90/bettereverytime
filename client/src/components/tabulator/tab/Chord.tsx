@@ -94,7 +94,7 @@ function Chord(props: {
       if (lastTabKey === '') return true;
       const compare = tabKey.localeCompare(lastTabKey);
       const step = canRematch ? 0 : 1;
-      console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch, step});
+      // console.log('getNextTab', {tabKey, lastTabKey, tab, lastTab, canRematch, step});
       //
       return compare >= step;
     })
