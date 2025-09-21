@@ -10,7 +10,7 @@ export interface IChord {
 }
 export type ChordString = keyof IChord;
 export const strings: ChordString[] = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
-export const stringsReversed: ChordString[] = [...strings].reverse();
+// export const stringsReversed: ChordString[] = [...strings].reverse();
 
 export type stringPitch = 'e' | 'B' | 'G' | 'D' | 'A' | 'E';
 export const stringPitches: stringPitch[] = ['e', 'B', 'G', 'D', 'A', 'E']
