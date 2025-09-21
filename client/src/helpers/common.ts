@@ -29,8 +29,9 @@ export interface IChord {
 }
 export type ChordString = keyof IChord;
 export const strings: ChordString[] = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+export const stringsReversed: ChordString[] = [...strings].reverse();
 
-export type stringPitch = 'E' | 'A' | 'D' | 'G' | 'B' | 'e';
+export type stringPitch = 'e' | 'B' | 'G' | 'D' | 'A' | 'E';
 export const stringPitches: stringPitch[] = ['e', 'B', 'G', 'D', 'A', 'E']
 
 export interface IScale {
@@ -265,13 +266,14 @@ export function deduplicateTabArray(tabArray: ITab[]): ITab[] {
 
 export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
   function getFretSort(tab: ITab): number {
-    const frets: number[] = [];
-    strings.forEach((string) => {
-      const fretValue = tab[string].fret;
+    const frets: string[] = [];
+    // start from lowest string
+    stringsReversed.forEach((string) => {
+      const fretValue = String(tab[string].fret).padStart(2, '0');
       frets.push(fretValue);
     });
 
-    return parseInt(frets.reverse().join(''));
+    return parseInt(frets.join(''));
   }
   
   return tabArray.sort((a: ITab, b: ITab) => {

@@ -1,4 +1,4 @@
-import {IChord, ITab, getStringName, strings} from '../helpers/common';
+import {ITab, getStringName, strings} from '../helpers/common';
 
 function getTabsFromChordTabRow(chordTabArray: ITab[], includeSpaces=true ): string {
   const tabObject: any = {};

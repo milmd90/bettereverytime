@@ -11,6 +11,7 @@ import {
   removeHiddenStrings,
   sortChordsByLowest,
   strings,
+  stringsReversed,
   deduplicateTabArray,
   emptyTab
 } from '../../../helpers/common';
@@ -75,7 +76,7 @@ function Chord(props: {
       let tabKey = '';
       let lastTabKey = '';
       let canRematch = allowRematch;
-      strings.forEach((string) => {
+      stringsReversed.forEach((string) => {
         const tabFret = tab[string].fret;
         const lastTabFret = lastTab[string].fret;
         if (tabFret !== null && lastTabFret !== null) {
@@ -96,6 +97,21 @@ function Chord(props: {
     })
 
     return renderTab || tabArray[0];
+  }
+
+  function generateTab(allowRematch: boolean) {
+    if (loading) return;
+
+    let tabArray: ITab[] = [];
+    tabArray = convertChordsToTabs(data.chords, params.root);
+    tabArray = removeHiddenStrings(tabArray, hiddenStrings);
+    tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
+    tabArray = deduplicateTabArray(tabArray);
+    tabArray = updateChordsWithPosition(tabArray, params.position);
+    tabArray = sortChordsByLowest(tabArray);
+    const tab = getNextTab(tabArray, allowRematch);
+    // console.log({tabArray, lastTab, tab})
+    setLastTab(tab);
   }
 
   function handleInputChange(updates) {
@@ -149,20 +165,6 @@ function Chord(props: {
       quality,
     },
   });
-
-  function generateTab(allowRematch: boolean) {
-    if (loading) return;
-
-    let tabArray: ITab[] = [];
-    tabArray = convertChordsToTabs(data.chords, params.root);
-    tabArray = removeHiddenStrings(tabArray, hiddenStrings);
-    tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
-    tabArray = deduplicateTabArray(tabArray);
-    tabArray = updateChordsWithPosition(tabArray, params.position);
-    tabArray = sortChordsByLowest(tabArray);
-    const tab = getNextTab(tabArray, allowRematch);
-    setLastTab(tab);
-  }
 
   // 
   useEffect(() => {
