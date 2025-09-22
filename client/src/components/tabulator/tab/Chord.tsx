@@ -130,7 +130,7 @@ function Chord(props: {
   }
 
   function handleChangeOption() {
-    generateTab(true);
+    generateTab(false);
   }
 
   function handleChangeVoicing() {
@@ -179,7 +179,7 @@ function Chord(props: {
 
   // 
   useEffect(() => {
-    generateTab(false);
+    generateTab(true);
   }, [loading, params, data, hiddenStrings, allowIncomplete]);
 
 
