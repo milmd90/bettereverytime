@@ -73,6 +73,7 @@ function Chord(props: {
   function getNextTab(tabArray: ITab[], goForward): ITab {
     if (tabArray.length === 0) return emptyTab;
 
+    let hasExactMatch = false;
     let nextTabIndex = tabArray.findIndex((tab) => {
       let tabKey = '';
       let lastTabKey = '';
@@ -89,28 +90,29 @@ function Chord(props: {
         ) {
           // tabs use difference strings
         }
-      })
+      });
 
       if (lastTabKey === '') return true;
 
       const compare = tabKey.localeCompare(lastTabKey);
+      if (compare === 0) {
+        hasExactMatch = true;
+      }
       return compare > 0;
     });
 
-    console.log('A', {goForward, nextTabIndex, tabArray});
+    // console.log('A', {goForward, nextTabIndex, tabArray});
 
     // if we don't need to go forward, step back one if possible
     if (!goForward && nextTabIndex > 0) {
-      console.log('B')
       nextTabIndex = nextTabIndex - 1;
     }
 
     // if the index is out of bounds, wrap around
     if (nextTabIndex < 0) {
-      console.log('C')
-      nextTabIndex = goForward ? 0 : 0;
+      nextTabIndex = !goForward && hasExactMatch ? tabArray.length - 1 : 0;
     }
-    console.log('D', {finalnextTabIndex: nextTabIndex});
+    // console.log('D', {finalnextTabIndex: nextTabIndex});
 
     return tabArray[nextTabIndex];
   }
