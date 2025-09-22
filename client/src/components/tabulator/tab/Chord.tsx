@@ -69,7 +69,6 @@ function Chord(props: {
   const [voicing, setVoicing] = useState(0);
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
-  // console.log('Chord: ', {voicing, hiddenStrings});
 
   function getNextTab(tabArray: ITab[], allowRematch): ITab {
     if (tabArray.length === 0) return emptyTab;
