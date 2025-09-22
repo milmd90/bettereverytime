@@ -73,8 +73,7 @@ function Chord(props: {
   function getNextTab(tabArray: ITab[], goForward): ITab {
     if (tabArray.length === 0) return emptyTab;
 
-    let hasExactMatch = false;
-    let nextTabIndex = tabArray.findIndex((tab) => {
+    const nextTab =  tabArray.find((tab) => {
       let tabKey = '';
       let lastTabKey = '';
       // start from low E string
@@ -96,27 +95,13 @@ function Chord(props: {
       if (lastTabKey === '') return true;
 
       const compare = tabKey.localeCompare(lastTabKey);
-      if (compare === 0) {
-        hasExactMatch = true;
-      }
-      return compare > 0;
+      return !goForward ? compare === 0 : compare > 0;
     });
 
-    console.log('A', {goForward, nextTabIndex, tabArray});
-
-    // if we don't need to go forward, step back one if possible
-    if (!goForward && nextTabIndex > 0) {
-      nextTabIndex = nextTabIndex - 1;
-      console.log('B', {nextTabIndex});
+    if (nextTab === undefined) {
+      return tabArray[0];
     }
-
-    // if the index is out of bounds, wrap around
-    if (nextTabIndex < 0) {
-      nextTabIndex = !goForward && hasExactMatch ? tabArray.length - 1 : 0;
-      console.log('C', {nextTabIndex});
-    }
-
-    return tabArray[nextTabIndex];
+    return nextTab;
   }
 
   function generateTab(goForward: boolean) {
