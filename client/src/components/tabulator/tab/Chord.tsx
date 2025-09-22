@@ -14,7 +14,7 @@ import {
   stringsReversed,
   deduplicateTabArray,
   emptyTab,
-  getTabsFormatted
+  // getTabsFormatted
 } from '../../../helpers/common';
 import {
   getQualityFromAbbrev
@@ -89,6 +89,7 @@ function Chord(props: {
           (tabFret !== null && lastTabFret === null)
         ) {
           // tabs use difference strings
+          // dont use the fret value
         }
       });
 
@@ -101,18 +102,19 @@ function Chord(props: {
       return compare > 0;
     });
 
-    // console.log('A', {goForward, nextTabIndex, tabArray});
+    console.log('A', {goForward, nextTabIndex, tabArray});
 
     // if we don't need to go forward, step back one if possible
     if (!goForward && nextTabIndex > 0) {
       nextTabIndex = nextTabIndex - 1;
+      console.log('B', {nextTabIndex});
     }
 
     // if the index is out of bounds, wrap around
     if (nextTabIndex < 0) {
       nextTabIndex = !goForward && hasExactMatch ? tabArray.length - 1 : 0;
+      console.log('C', {nextTabIndex});
     }
-    // console.log('D', {finalnextTabIndex: nextTabIndex});
 
     return tabArray[nextTabIndex];
   }
