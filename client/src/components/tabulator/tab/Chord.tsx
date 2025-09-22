@@ -93,7 +93,7 @@ function Chord(props: {
       })
 
       if (lastTabKey === '') return true;
-      
+
       const compare = tabKey.localeCompare(lastTabKey);
       return compare >= (canRematch ? 0 : 1);
     })
