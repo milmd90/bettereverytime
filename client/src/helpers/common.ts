@@ -266,14 +266,7 @@ export function deduplicateTabArray(tabArray: ITab[]): ITab[] {
 
 export function sortChordsByLowest(tabArray: ITab[]): ITab[] {
   function getFretSort(tab: ITab): number {
-    const frets: string[] = [];
-    // start from lowest string
-    stringsReversed.forEach((string) => {
-      const fretValue = String(tab[string].fret).padStart(2, '0');
-      frets.push(fretValue);
-    });
-
-    return parseInt(frets.join(''));
+    return parseInt(getTabString(tab));
   }
   
   return tabArray.sort((a: ITab, b: ITab) => {
@@ -314,3 +307,20 @@ export const emptyTab: ITab = {
   "sixth": emptyStringData,	
   "missing": [],
 }
+
+export function getTabString(tab: ITab): string {
+  let line = '';
+  stringsReversed.forEach((string) => {
+    const fretVal = tab[string].fret;
+    if (fretVal !== null) {
+      line += String(fretVal).padStart(2, '0');
+    }
+  })
+  return line;
+}
+
+export function getTabsFormatted(tabArray: ITab[]): string[] {
+  return tabArray.map(tab => {
+    return getTabString(tab);
+  })
+} 

@@ -13,7 +13,8 @@ import {
   strings,
   stringsReversed,
   deduplicateTabArray,
-  emptyTab
+  emptyTab,
+  getTabsFormatted
 } from '../../../helpers/common';
 import {
   getQualityFromAbbrev
@@ -76,6 +77,7 @@ function Chord(props: {
       let tabKey = '';
       let lastTabKey = '';
       let canRematch = allowRematch;
+      // start from low E string
       stringsReversed.forEach((string) => {
         const tabFret = tab[string].fret;
         const lastTabFret = lastTab[string].fret;
@@ -110,7 +112,6 @@ function Chord(props: {
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
     const tab = getNextTab(tabArray, allowRematch);
-    // console.log({tabArray, lastTab, tab})
     setLastTab(tab);
   }
 
