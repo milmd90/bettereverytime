@@ -70,7 +70,7 @@ function Chord(props: {
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
 
-  function getNextTab(tabArray: ITab[], allowMatch): ITab {
+  function getNextTab(tabArray: ITab[], allowRematch): ITab {
     if (tabArray.length === 0) return emptyTab;
 
     const nextTab =  tabArray.find((tab) => {
@@ -95,7 +95,7 @@ function Chord(props: {
       if (lastTabKey === '') return true;
 
       const compare = tabKey.localeCompare(lastTabKey);
-      return allowMatch ? compare === 0 : compare > 0;
+      return allowRematch ? compare === 0 : compare > 0;
     });
 
     if (nextTab === undefined) {
@@ -104,7 +104,7 @@ function Chord(props: {
     return nextTab;
   }
 
-  function generateTab(allowMatch: boolean) {
+  function generateTab(allowRematch: boolean) {
     if (loading) return;
 
     let tabArray: ITab[] = [];
@@ -121,7 +121,7 @@ function Chord(props: {
     tabArray = deduplicateTabArray(tabArray);
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
-    const tab = getNextTab(tabArray, allowMatch);
+    const tab = getNextTab(tabArray, allowRematch);
     setLastTab(tab);
   }
 
