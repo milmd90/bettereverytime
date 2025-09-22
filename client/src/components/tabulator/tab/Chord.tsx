@@ -70,13 +70,13 @@ function Chord(props: {
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
 
-  function getNextTab(tabArray: ITab[], allowRematch): ITab {
+  function getNextTab(tabArray: ITab[], goForward): ITab {
     if (tabArray.length === 0) return emptyTab;
 
-    const renderTab = tabArray.find((tab) => {
+    const nextTabIndex = tabArray.findIndex((tab) => {
       let tabKey = '';
       let lastTabKey = '';
-      let canRematch = allowRematch;
+      // let canRematch = allowRematch;
       // start from low E string
       stringsReversed.forEach((string) => {
         const tabFret = tab[string].fret;
@@ -88,20 +88,20 @@ function Chord(props: {
           (tabFret === null && lastTabFret !== null) || 
           (tabFret !== null && lastTabFret === null)
         ) {
-          canRematch = true;
+          // canRematch = true;
         }
       })
 
       if (lastTabKey === '') return true;
 
       const compare = tabKey.localeCompare(lastTabKey);
-      return compare >= (canRematch ? 0 : 1);
-    })
+      return compare > 0;
+    });
 
-    return renderTab || tabArray[0];
+    return tabArray[goForward ? nextTabIndex : nextTabIndex - 1] || tabArray[0];
   }
 
-  function generateTab(allowRematch: boolean) {
+  function generateTab(goForward: boolean) {
     if (loading) return;
 
     let tabArray: ITab[] = [];
@@ -118,7 +118,7 @@ function Chord(props: {
     tabArray = deduplicateTabArray(tabArray);
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
-    const tab = getNextTab(tabArray, allowRematch);
+    const tab = getNextTab(tabArray, goForward);
     setLastTab(tab);
   }
 
@@ -127,7 +127,7 @@ function Chord(props: {
   }
 
   function handleChangeOption() {
-    generateTab(false);
+    generateTab(true);
   }
 
   function handleChangeVoicing() {
@@ -176,7 +176,7 @@ function Chord(props: {
 
   // 
   useEffect(() => {
-    generateTab(true);
+    generateTab(false);
   }, [loading, params, data, hiddenStrings, allowIncomplete]);
 
 
