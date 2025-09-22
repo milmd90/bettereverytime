@@ -94,12 +94,9 @@ function Chord(props: {
 
       if (lastTabKey === '') return true;
       
-      console.log({allowRematch, canRematch})
       const compare = tabKey.localeCompare(lastTabKey);
       return compare >= (canRematch ? 0 : 1);
     })
-
-    console.log({renderTab, tabs: getTabsFormatted(tabArray)})
 
     return renderTab || tabArray[0];
   }
@@ -115,8 +112,6 @@ function Chord(props: {
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
     const tab = getNextTab(tabArray, allowRematch);
-    const tabsFormatted = getTabsFormatted(tabArray);
-    console.log({tabsFormatted, lastTab, tab})
     setLastTab(tab);
   }
 
