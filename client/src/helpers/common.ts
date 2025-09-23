@@ -142,6 +142,7 @@ export function convertChordsToTabs(chords: IChordDescription[], root: string): 
       return input + offset;
     }
     const offset = pitchDifference(chord.shape, root);
+    if (offset === null) return {fret: null, tone: null};
     const relativeFret = chord[string];
     const fret = getValue(relativeFret, offset);
     const stringPitch = getStringPitch(string);

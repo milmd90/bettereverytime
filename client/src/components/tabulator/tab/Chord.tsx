@@ -14,7 +14,7 @@ import {
   stringsReversed,
   deduplicateTabArray,
   emptyTab,
-  getTabsFormatted
+  // getTabsFormatted
 } from '../../../helpers/common';
 import {
   getQualityFromAbbrev
@@ -73,10 +73,9 @@ function Chord(props: {
   function getNextTab(tabArray: ITab[], allowRematch): ITab {
     if (tabArray.length === 0) return emptyTab;
 
-    const renderTab = tabArray.find((tab) => {
+    const nextTab =  tabArray.find((tab) => {
       let tabKey = '';
       let lastTabKey = '';
-      let canRematch = allowRematch;
       // start from low E string
       stringsReversed.forEach((string) => {
         const tabFret = tab[string].fret;
@@ -88,17 +87,21 @@ function Chord(props: {
           (tabFret === null && lastTabFret !== null) || 
           (tabFret !== null && lastTabFret === null)
         ) {
-          canRematch = true;
+          // tabs use difference strings
+          // dont use the fret value
         }
-      })
+      });
 
       if (lastTabKey === '') return true;
 
       const compare = tabKey.localeCompare(lastTabKey);
-      return compare >= (canRematch ? 0 : 1);
-    })
+      return allowRematch ? compare === 0 : compare > 0;
+    });
 
-    return renderTab || tabArray[0];
+    if (nextTab === undefined) {
+      return tabArray[0];
+    }
+    return nextTab;
   }
 
   function generateTab(allowRematch: boolean) {
@@ -108,6 +111,13 @@ function Chord(props: {
     tabArray = convertChordsToTabs(data.chords, params.root);
     tabArray = removeHiddenStrings(tabArray, hiddenStrings);
     tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
+
+    // if no valid tabs in this voicing, try next voicing
+    if (hiddenStrings.length > 0 && tabArray.length === 0) {
+      handleChangeVoicing();
+      return;
+    }
+
     tabArray = deduplicateTabArray(tabArray);
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
