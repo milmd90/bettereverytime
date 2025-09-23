@@ -93,6 +93,10 @@
   justify-content: center;
 }
 
+.input-row input:focus-visible {
+  outline: none;
+}
+
 .allow-incomplete-checkbox {
   margin-bottom: 4px;
 }
