@@ -1,31 +1,34 @@
 import './tabulator.css';
 import { useState } from 'react';
-import { useQuery } from '@apollo/client';
-import { GET_PROFILE } from '../../utils/queries';
+// import { useQuery } from '@apollo/client';
+// import { GET_PROFILE } from '../../utils/queries';
+import { TABULATOR_TUTORIAL_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
 import Config from '../../components/tabulator/config/Config';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Tab from '../../components/tabulator/tab/Tab';
 import { ITab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
 import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
+import VideoModal from '../../components/video-modal/VideoModal';
 
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(12);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, setShowColors] = useState<boolean>(true);
   const [modalOpen, setModalOpen] = useState('');
-  const { loading, data } = useQuery(GET_PROFILE);
+  const [showTutorial, setShowTutorial] = useState(!hasLocalFlag(TABULATOR_TUTORIAL_FLAG));
 
-  if (loading) return <div>Loading...</div>;
+  // const { loading, data } = useQuery(GET_PROFILE);
+  // if (loading) return <div>Loading...</div>;
 
   const tabColumns: ITab[][] = [];
   function onChange(rowNum: number) {
     return function (columnNum: number) {
-      return function (data: ITab) {
+      return function (tab: ITab) {
         if (!tabColumns[rowNum]) {
           tabColumns[rowNum] = [];
         }
-        tabColumns[rowNum][columnNum] = data;
+        tabColumns[rowNum][columnNum] = tab;
       }
     }
   }
@@ -38,6 +41,11 @@ export default function Tabulator() {
     setModalOpen(modalOpen === modalName ? '' : modalName);
   }
 
+  function handleTutorialClose() {
+    setLocalFlag(TABULATOR_TUTORIAL_FLAG);
+    setShowTutorial(false);
+  }
+
   return (
     <div id="tabulator-page" className='page center'>
       {modalOpen === 'qualities' && (
@@ -46,6 +54,11 @@ export default function Tabulator() {
           ignoreClickSelectors={['.quality-icon']}
         />
       )}
+      {showTutorial && <VideoModal
+        title="Tabulator Tutorial"
+        videoUrl="https://www.youtube.com/embed/WfepAydAV7I?si=2X9JltAGEeNKeI2U"
+        closeModal={handleTutorialClose}
+      />}
       <h2 className='tabulator-title'>Tabulator</h2>
       <div id='tabulator'>
         <div id='tab-mobile' className='container container-panel'>
