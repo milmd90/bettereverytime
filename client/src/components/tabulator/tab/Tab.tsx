@@ -105,14 +105,14 @@ function StartColumn(props: {
             />
           </div>
           <div className='input-row-label'>
-            incomplete
+            complete
             <FontAwesomeIcon
-              data-tooltip-id="incomplete-tooltip"
+              data-tooltip-id="complete-tooltip"
               icon={faCircleQuestion}
               size='xs'
             />
             <Tooltip
-              id="incomplete-tooltip"
+              id="complete-tooltip"
               place="top-start"
               content="When checked, the tab above may not include every chord tone."
             />

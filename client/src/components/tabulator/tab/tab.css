@@ -85,7 +85,7 @@
   justify-content: center;
 }
 
-.allow-incomplete-checkbox,
+.require-complete-checkbox,
 .input-row input,
 .input-row button {
   display: flex;
@@ -97,7 +97,7 @@
   outline: none;
 }
 
-.allow-incomplete-checkbox {
+.require-complete-checkbox {
   margin-bottom: 4px;
 }
 

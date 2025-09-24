@@ -8,11 +8,11 @@ function Input(props: {
   onChangeOption: () => void,
   voicing: number,
   onChangeVoicing: () => void,
-  allowIncomplete: boolean,
-  toggleAllowIncomplete: () => void,
+  requireComplete: boolean,
+  toggleRequireComplete: () => void,
   isEditing: boolean,
 }) {
-  const { params, isEditing, onChange, allowIncomplete, toggleAllowIncomplete } = props;
+  const { params, isEditing, onChange, requireComplete, toggleRequireComplete } = props;
   const {
     root,
     abbrev,
@@ -74,11 +74,11 @@ function Input(props: {
       >
         <FontAwesomeIcon className='icon' icon={faArrowsSpin} size='lg' />
       </button>
-      <div className='allow-incomplete-checkbox'>
+      <div className='require-complete-checkbox'>
         <input 
           type="checkbox"
-          checked={allowIncomplete}
-          onChange={toggleAllowIncomplete}
+          checked={requireComplete}
+          onChange={toggleRequireComplete}
         />
       </div>
     </div>
