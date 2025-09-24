@@ -6,6 +6,7 @@ interface ModalProps {
   messages?: string[];
   children?: React.ReactNode;
   closeModal: () => void;
+  showCloseButton?: boolean;
   ignoreClickSelectors?: string[];
 }
 
@@ -21,16 +22,22 @@ export default function Modal(props: ModalProps) {
       >
         <div id="modal-content">
           <h3>{title}</h3>
-          {messages.map((message, i) => {
-            return <p key={i}>{message}</p>
-          })}
-          {props.children}
-          <button
-            className='button'
-            onClick={props.closeModal}
-          >
-            Close
-          </button>
+          {messages.length > 0 && <div id="modal-messages">
+            {messages.map((message, i) => {
+              return <p key={i}>{message}</p>
+            })}
+          </div>}
+          <div id="modal-children">
+            {props.children}
+          </div>
+          <div id="modal-buttons">
+            {props.showCloseButton && <button
+              className='button'
+              onClick={props.closeModal}
+            >
+              Close
+            </button>}
+          </div>
         </div>
       </OutsideClickHandler>
     </div>

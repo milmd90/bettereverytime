@@ -15,26 +15,31 @@
 #config-options {
   display: flex;
   flex-direction: column;
+  margin-top: 8px;
 }
 
 .config-option {
   display: flex;
-  justify-content: flex-start;
-  margin: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
 }
 
 .config-option-control,
 .config-option-label {
   display: flex;
-  flex: 1 0 auto;
-  min-width: 0;
-  width: 0;
   margin: 0;
 }
 
 .config-option-control {
   justify-content: center;
   align-items: center;
+  width: 85px;
+  margin-right: 12px;
+}
+
+.config-option-label {
+  width: 150px;
 }
 
 #num-columns-buttons button {
@@ -49,9 +54,5 @@
 
 #export {
   font-size: 14pt;
-  padding: 5px;
-  border-radius: 8px;
-  background: white;
-  margin-bottom: 10px;
-  cursor: pointer;
+  padding: 5px 8px;
 }

@@ -1,31 +1,40 @@
 import './tabulator.css';
-import { useState } from 'react';
-import { useQuery } from '@apollo/client';
-import { GET_PROFILE } from '../../utils/queries';
+import { useEffect, useState } from 'react';
+// import { useQuery } from '@apollo/client';
+// import { GET_PROFILE } from '../../utils/queries';
+import { TABULATOR_WELCOME_FLAG, TESTING_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
 import Config from '../../components/tabulator/config/Config';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
+import Tutorial from '../../components/tabulator/tutorial/Tutorial';
 import Tab from '../../components/tabulator/tab/Tab';
 import { ITab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
-import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
+import WelcomeModal from '../../components/tabulator/welcome-modal/WelcomeModal';
+import QualitiesModal from '../../components/tabulator/qualities-modal/QualitiesModal';
+import VideoModal from '../../components/tabulator/video-modal/VideoModal';
 
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(12);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, setShowColors] = useState<boolean>(true);
-  const [modalOpen, setModalOpen] = useState('');
-  const { loading, data } = useQuery(GET_PROFILE);
+  const [modalOpen, setModalOpen] = useState(showWelcome() ? 'welcome' : '');
 
-  if (loading) return <div>Loading...</div>;
+  useEffect(() => {
+    // TODO: uncomment
+    // setLocalFlag(TABULATOR_WELCOME_FLAG);
+  })
+
+  // const { loading, data } = useQuery(GET_PROFILE);
+  // if (loading) return <div>Loading...</div>;
 
   const tabColumns: ITab[][] = [];
   function onChange(rowNum: number) {
     return function (columnNum: number) {
-      return function (data: ITab) {
+      return function (tab: ITab) {
         if (!tabColumns[rowNum]) {
           tabColumns[rowNum] = [];
         }
-        tabColumns[rowNum][columnNum] = data;
+        tabColumns[rowNum][columnNum] = tab;
       }
     }
   }
@@ -38,8 +47,33 @@ export default function Tabulator() {
     setModalOpen(modalOpen === modalName ? '' : modalName);
   }
 
+  function showWelcome() {
+    const isTesting = hasLocalFlag(TESTING_FLAG);
+    const hasWelcomeFlag = hasLocalFlag(TABULATOR_WELCOME_FLAG);
+
+    // TODO: swap
+    // return !hasWelcomeFlag || isTesting;
+    return isTesting;
+  }
+
   return (
     <div id="tabulator-page" className='page center'>
+      {modalOpen === 'welcome' && (
+        <WelcomeModal 
+          closeModal={() => setModalOpen('')} 
+          onClick={() => setModalOpen('tutorial')}
+        />
+      )}
+      {modalOpen === 'tutorial' && (
+        <VideoModal
+          title="Tabulator Tutorial"
+          videoUrl="https://www.youtube.com/embed/WfepAydAV7I?si=2X9JltAGEeNKeI2U"
+          width={600}
+          height={400}
+          closeModal={() => setModalOpen('')} 
+          ignoreClickSelectors={['#tutorial-button']}
+        />
+      )}
       {modalOpen === 'qualities' && (
         <QualitiesModal 
           closeModal={() => setModalOpen('')} 
@@ -78,6 +112,9 @@ export default function Tabulator() {
           />
           <ColorKey
             showColors={showColors}
+          />
+          <Tutorial
+            onClick={() => toggleModal('tutorial')}
           />
         </div>
       </div>
