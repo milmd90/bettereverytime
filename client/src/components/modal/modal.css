@@ -4,7 +4,7 @@
   align-items: center;
   position: fixed;
   width: 100%;
-  top: 200px;
+  top: 230px;
   z-index: 5;
 }
 
@@ -22,7 +22,7 @@
   background: #ddd;
   border: 1px solid black;
   border-radius: 8px;
-  max-width: 600px;
+  max-width: 630px;
   padding: 20px 30px 12px;
 }
 

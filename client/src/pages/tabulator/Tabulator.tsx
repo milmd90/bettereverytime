@@ -62,6 +62,8 @@ export default function Tabulator() {
         <VideoModal
           title="Tabulator Tutorial"
           videoUrl="https://www.youtube.com/embed/WfepAydAV7I?si=2X9JltAGEeNKeI2U"
+          width={600}
+          height={400}
           closeModal={() => setModalOpen('')} 
           ignoreClickSelectors={['#tutorial-button']}
         />

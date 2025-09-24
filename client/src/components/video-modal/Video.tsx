@@ -1,5 +1,7 @@
 interface VideoProps {
   videoUrl: string;
+  width?: number;
+  height?: number;
 }
 
 const Video = (props: VideoProps) => {
@@ -7,8 +9,8 @@ const Video = (props: VideoProps) => {
     <div className="video">
       <iframe 
         src={props.videoUrl}
-        width="560" 
-        height="315"  
+        width={props.width}
+        height={props.height}
         title="YouTube video player" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
         referrerPolicy="strict-origin-when-cross-origin" 
