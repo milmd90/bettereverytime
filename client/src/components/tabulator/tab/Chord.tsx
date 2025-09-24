@@ -68,7 +68,7 @@ function Chord(props: {
   const [lastTab, setLastTab] = useState(emptyTab);
   const [voicing, setVoicing] = useState(0);
   const [hiddenStrings, setHiddenStrings] = useState([]);
-  const [allowIncomplete, setAllowIncomplete] = useState<boolean>(false);
+  const [requireComplete, setRequireComplete] = useState<boolean>(true);
 
   function getNextTab(tabArray: ITab[], allowRematch): ITab {
     if (tabArray.length === 0) return emptyTab;
@@ -110,7 +110,7 @@ function Chord(props: {
     let tabArray: ITab[] = [];
     tabArray = convertChordsToTabs(data.chords, params.root);
     tabArray = removeHiddenStrings(tabArray, hiddenStrings);
-    tabArray = allowIncomplete ? tabArray : filterIncomplete(tabArray);
+    tabArray = requireComplete ? filterIncomplete(tabArray) : tabArray;
 
     // if no valid tabs in this voicing, try next voicing
     if (hiddenStrings.length > 0 && tabArray.length === 0) {
@@ -180,7 +180,7 @@ function Chord(props: {
   // 
   useEffect(() => {
     generateTab(true);
-  }, [loading, params, data, hiddenStrings, allowIncomplete]);
+  }, [loading, params, data, hiddenStrings, requireComplete]);
 
 
   return (
@@ -199,8 +199,8 @@ function Chord(props: {
         onChangeOption={handleChangeOption}
         voicing={voicing}
         onChangeVoicing={handleChangeVoicing}
-        allowIncomplete={allowIncomplete}
-        toggleAllowIncomplete={() => setAllowIncomplete(!allowIncomplete)}
+        requireComplete={requireComplete}
+        toggleRequireComplete={() => setRequireComplete(!requireComplete)}
         isEditing={props.isEditing}
       />
     </div>

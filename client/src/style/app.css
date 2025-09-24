@@ -76,6 +76,10 @@ input {
   font-size: 14px;
 }
 
+input[type="checkbox"] {
+  accent-color: #7080a0;
+}
+
 a {
   text-decoration: none;
 }

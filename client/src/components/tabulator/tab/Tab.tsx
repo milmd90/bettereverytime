@@ -39,7 +39,7 @@ function StartColumn(props: {
           <div className='input-row-label'>
             quality
             <FontAwesomeIcon
-              id='quality-icon'
+              className='quality-icon'
               data-tooltip-id="quality-tooltip"
               icon={faCircleQuestion}
               size='xs'
@@ -105,16 +105,16 @@ function StartColumn(props: {
             />
           </div>
           <div className='input-row-label'>
-            incomplete
+            complete
             <FontAwesomeIcon
-              data-tooltip-id="incomplete-tooltip"
+              data-tooltip-id="complete-tooltip"
               icon={faCircleQuestion}
               size='xs'
             />
             <Tooltip
-              id="incomplete-tooltip"
+              id="complete-tooltip"
               place="top-start"
-              content="When checked, the tab above may not include every chord tone."
+              content="When checked, the tab above must include every chord tone."
             />
           </div>
         </div>
