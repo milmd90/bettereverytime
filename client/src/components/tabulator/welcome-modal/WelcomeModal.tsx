@@ -13,7 +13,7 @@ export default function WelcomeModal(props: WelcomeModalProps) {
       title="Welcome to Tabulator!"
       messages={[
         "If this is your first time here, I recommend watching the tutorial.",
-        "Access it any time by clicking the 'Tutorial' button at the bottom right of the page.",
+        'Watch it any time by clicking the "Tutorial" button at the bottom right.',
       ]}
       closeModal={props.closeModal}
       ignoreClickSelectors={props.ignoreClickSelectors}
