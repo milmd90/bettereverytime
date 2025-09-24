@@ -2,7 +2,7 @@ import './tabulator.css';
 import { useEffect, useState } from 'react';
 // import { useQuery } from '@apollo/client';
 // import { GET_PROFILE } from '../../utils/queries';
-import { TABULATOR_WELCOME_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
+import { TABULATOR_WELCOME_FLAG, TESTING_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
 import Config from '../../components/tabulator/config/Config';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Tutorial from '../../components/tabulator/tutorial/Tutorial';
@@ -17,7 +17,7 @@ export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(12);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, setShowColors] = useState<boolean>(true);
-  const [modalOpen, setModalOpen] = useState(!hasLocalFlag(TABULATOR_WELCOME_FLAG)? 'welcome' : '');
+  const [modalOpen, setModalOpen] = useState(showWelcome() ? 'welcome' : '');
 
   useEffect(() => {
     setLocalFlag(TABULATOR_WELCOME_FLAG);
@@ -44,6 +44,10 @@ export default function Tabulator() {
 
   function toggleModal(modalName: string) {
     setModalOpen(modalOpen === modalName ? '' : modalName);
+  }
+
+  function showWelcome() {
+    return !hasLocalFlag(TABULATOR_WELCOME_FLAG) || hasLocalFlag(TESTING_FLAG);
   }
 
   return (
