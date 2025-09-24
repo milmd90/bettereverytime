@@ -1,3 +1,4 @@
+import { hasLocalFlag, TESTING_FLAG } from '../../../utils/localHostHelper';
 import Modal from '../../modal/Modal';
 import Video from './Video';
 
@@ -19,11 +20,13 @@ export default function VideoModal(props: VideoModalProps) {
       closeModal={props.closeModal}
       ignoreClickSelectors={props.ignoreClickSelectors}
     >
-      <Video 
+      {hasLocalFlag(TESTING_FLAG) 
+      ? <Video 
         videoUrl={props.videoUrl}
         width={props.width}
         height={props.height}
-      />
+      /> 
+      : "Tutorial in development"}
     </Modal>
   );
 }

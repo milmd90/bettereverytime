@@ -20,7 +20,8 @@ export default function Tabulator() {
   const [modalOpen, setModalOpen] = useState(showWelcome() ? 'welcome' : '');
 
   useEffect(() => {
-    setLocalFlag(TABULATOR_WELCOME_FLAG);
+    // TODO: uncomment
+    // setLocalFlag(TABULATOR_WELCOME_FLAG);
   })
 
   // const { loading, data } = useQuery(GET_PROFILE);
@@ -47,7 +48,9 @@ export default function Tabulator() {
   }
 
   function showWelcome() {
-    return !hasLocalFlag(TABULATOR_WELCOME_FLAG) || hasLocalFlag(TESTING_FLAG);
+    // TODO: swap
+    return false;
+    // return !hasLocalFlag(TABULATOR_WELCOME_FLAG) || hasLocalFlag(TESTING_FLAG);
   }
 
   return (

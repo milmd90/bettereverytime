@@ -22,7 +22,9 @@
   background: #ddd;
   border: 1px solid black;
   border-radius: 8px;
+  min-width: 420px;
   max-width: 630px;
+  min-height: 250px;
   padding: 20px 30px 12px;
 }
 
