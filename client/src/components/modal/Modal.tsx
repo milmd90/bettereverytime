@@ -6,6 +6,7 @@ interface ModalProps {
   messages?: string[];
   children?: React.ReactNode;
   closeModal: () => void;
+  showCloseButton?: boolean;
   ignoreClickSelectors?: string[];
 }
 
@@ -25,12 +26,12 @@ export default function Modal(props: ModalProps) {
             return <p key={i}>{message}</p>
           })}
           {props.children}
-          <button
+          {props.showCloseButton &&<button
             className='button'
             onClick={props.closeModal}
           >
             Close
-          </button>
+          </button>}
         </div>
       </OutsideClickHandler>
     </div>
