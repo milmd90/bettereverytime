@@ -22,11 +22,11 @@ export default function Modal(props: ModalProps) {
       >
         <div id="modal-content">
           <h3>{title}</h3>
-          <div id="modal-messages">
+          {messages.length > 0 && <div id="modal-messages">
             {messages.map((message, i) => {
               return <p key={i}>{message}</p>
             })}
-          </div>
+          </div>}
           <div id="modal-children">
             {props.children}
           </div>
