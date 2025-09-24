@@ -43,7 +43,7 @@ export default function Tabulator() {
       {modalOpen === 'qualities' && (
         <QualitiesModal 
           closeModal={() => setModalOpen('')} 
-          ignoreClickSelectors={['.quality-icon']}
+          ignoreClickSelectors={['#quality-icon']}
         />
       )}
       <h2 className='tabulator-title'>Tabulator</h2>
