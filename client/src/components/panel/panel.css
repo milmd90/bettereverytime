@@ -1,7 +1,7 @@
 .panel {
   display: flex;
   flex-direction: column;
-  border: solid 1px black;
+  border: 1px solid black;
   background: #d0d0d0;
   border-radius: 8px;
   min-height: 220px;

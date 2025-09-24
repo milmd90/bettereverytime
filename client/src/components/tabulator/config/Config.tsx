@@ -34,7 +34,7 @@ export default function Config(props: {
 }) {
   return (
     <div id="config" className='container container-panel'>
-      <h3>Config Options</h3>
+      <h3 className='center'>Config Options</h3>
       <div>
         <div id="config-options">
           <div id='colors' className='config-option'>
@@ -66,6 +66,7 @@ export default function Config(props: {
       </div>
       <button
         id='export'
+        className='button'
         onClick={props.downloadTab}
       >
         Export

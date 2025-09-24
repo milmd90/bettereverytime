@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { TABULATOR_TUTORIAL_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
 import Config from '../../components/tabulator/config/Config';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
+import Tutorial from '../../components/tabulator/tutorial/Tutorial';
 import Tab from '../../components/tabulator/tab/Tab';
 import { ITab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
@@ -16,7 +17,7 @@ export default function Tabulator() {
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, setShowColors] = useState<boolean>(true);
   const [modalOpen, setModalOpen] = useState('');
-  const [showTutorial, setShowTutorial] = useState(!hasLocalFlag(TABULATOR_TUTORIAL_FLAG));
+  const [suggestTutorial, setSuggestTutorial] = useState(!hasLocalFlag(TABULATOR_TUTORIAL_FLAG));
 
   // const { loading, data } = useQuery(GET_PROFILE);
   // if (loading) return <div>Loading...</div>;
@@ -38,12 +39,15 @@ export default function Tabulator() {
   }
 
   function toggleModal(modalName: string) {
+    if (modalName === 'tutorial') {
+      removeTutorialSuggestion();
+    }
     setModalOpen(modalOpen === modalName ? '' : modalName);
   }
 
-  function handleTutorialClose() {
+  function removeTutorialSuggestion() {
     setLocalFlag(TABULATOR_TUTORIAL_FLAG);
-    setShowTutorial(false);
+    setSuggestTutorial(false);
   }
 
   return (
@@ -51,14 +55,17 @@ export default function Tabulator() {
       {modalOpen === 'qualities' && (
         <QualitiesModal 
           closeModal={() => setModalOpen('')} 
-          ignoreClickSelectors={['.quality-icon']}
+          ignoreClickSelectors={['#quality-icon']}
         />
       )}
-      {showTutorial && <VideoModal
-        title="Tabulator Tutorial"
-        videoUrl="https://www.youtube.com/embed/WfepAydAV7I?si=2X9JltAGEeNKeI2U"
-        closeModal={handleTutorialClose}
-      />}
+      {modalOpen === 'tutorial' && 
+        <VideoModal
+          title="Tabulator Tutorial"
+          videoUrl="https://www.youtube.com/embed/WfepAydAV7I?si=2X9JltAGEeNKeI2U"
+          closeModal={() => setModalOpen('')} 
+          ignoreClickSelectors={['#tutorial-button']}
+        />
+      }
       <h2 className='tabulator-title'>Tabulator</h2>
       <div id='tabulator'>
         <div id='tab-mobile' className='container container-panel'>
@@ -91,6 +98,9 @@ export default function Tabulator() {
           />
           <ColorKey
             showColors={showColors}
+          />
+          <Tutorial
+            onClick={() => toggleModal('tutorial')}
           />
         </div>
       </div>

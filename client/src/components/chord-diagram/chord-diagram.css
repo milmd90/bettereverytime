@@ -15,7 +15,7 @@
   flex-direction: row;
   transform: rotate(90deg) scale(.7);
   background-color: #f6f6f6;
-  border: black 1px solid;
+  border: 1px solid black;
   border-radius: 8px;
 }
 

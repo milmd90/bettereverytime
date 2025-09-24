@@ -45,7 +45,7 @@ function ColorKey(props: {
 
   return (
     <div id="color-key" className='container container-panel left'>
-      <h3>Color Key</h3>
+      <h3 className='center'>Color Key</h3>
       {definedTones.map(notes =>
         <div key={`${notes.offset}`}>
           <span className={`color-key-sample tone-${notes.offset}`}>&nbsp;</span>
