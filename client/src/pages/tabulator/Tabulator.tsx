@@ -101,6 +101,7 @@ export default function Tabulator() {
           />
           <Tutorial
             onClick={() => toggleModal('tutorial')}
+            onDismiss={removeTutorialSuggestion}
           />
         </div>
       </div>

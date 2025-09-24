@@ -1,0 +1,17 @@
+.suggestion {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: -25px;
+  background: #ffffff;
+  border: 1px solid black;
+  border-radius: 2px;
+  padding: 2px;
+  font-size: 12pt;
+}
+
+.dismiss-suggestion {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+}
