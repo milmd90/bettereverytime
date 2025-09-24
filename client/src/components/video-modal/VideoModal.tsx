@@ -1,5 +1,5 @@
 import './video.css'
-import OutsideClickHandler from "../OutsideClickHandler";
+import Modal from '../modal/Modal';
 import Video from './Video';
 
 interface ModalProps {
@@ -9,28 +9,18 @@ interface ModalProps {
   ignoreClickSelectors?: string[];
 }
 
-export default function Modal(props: ModalProps) {
+export default function VideoModal(props: ModalProps) {
   const title = props.title;
   
   return (
-    <div id="modal">
-      <OutsideClickHandler 
-        onOutsideClick={props.closeModal}
-        ignoreClickSelectors={props.ignoreClickSelectors}
-      >
-        <div id="modal-content">
-          <h3>{title}</h3>
-          <Video 
-            videoUrl={props.videoUrl}
-          />
-          <button
-            className='button'
-            onClick={props.closeModal}
-          >
-            Close
-          </button>
-        </div>
-      </OutsideClickHandler>
-    </div>
+    <Modal 
+      title={title}
+      closeModal={props.closeModal}
+      ignoreClickSelectors={props.ignoreClickSelectors}
+    >
+      <Video 
+        videoUrl={props.videoUrl}
+      />
+    </Modal>
   );
 }
