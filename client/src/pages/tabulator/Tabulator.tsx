@@ -1,14 +1,15 @@
 import './tabulator.css';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 // import { useQuery } from '@apollo/client';
 // import { GET_PROFILE } from '../../utils/queries';
-import { TABULATOR_TUTORIAL_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
+import { TABULATOR_WELCOME_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
 import Config from '../../components/tabulator/config/Config';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Tutorial from '../../components/tabulator/tutorial/Tutorial';
 import Tab from '../../components/tabulator/tab/Tab';
 import { ITab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
+import WelcomeModal from '../../components/welcome-modal/WelcomeModal';
 import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
 import VideoModal from '../../components/video-modal/VideoModal';
 
@@ -16,8 +17,13 @@ export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(12);
   const [numRows, setNumRows] = useState<number>(1);
   const [showColors, setShowColors] = useState<boolean>(true);
-  const [modalOpen, setModalOpen] = useState('');
-  const [suggestTutorial, setSuggestTutorial] = useState(!hasLocalFlag(TABULATOR_TUTORIAL_FLAG));
+  const [modalOpen, setModalOpen] = useState(!hasLocalFlag(TABULATOR_WELCOME_FLAG)? 'welcome' : '');
+
+  useEffect(() => {
+    removeTutorialSuggestion();
+  })
+  // const [suggestTutorial, setSuggestTutorial] = useState(!hasLocalFlag(TABULATOR_WELCOME_FLAG));
+  // console.log(suggestTutorial);
 
   // const { loading, data } = useQuery(GET_PROFILE);
   // if (loading) return <div>Loading...</div>;
@@ -39,33 +45,35 @@ export default function Tabulator() {
   }
 
   function toggleModal(modalName: string) {
-    if (suggestTutorial && modalName === 'tutorial') {
-      removeTutorialSuggestion();
-    }
     setModalOpen(modalOpen === modalName ? '' : modalName);
   }
 
   function removeTutorialSuggestion() {
-    setLocalFlag(TABULATOR_TUTORIAL_FLAG);
-    setSuggestTutorial(false);
+    setLocalFlag(TABULATOR_WELCOME_FLAG);
   }
 
   return (
     <div id="tabulator-page" className='page center'>
-      {modalOpen === 'qualities' && (
-        <QualitiesModal 
+      {modalOpen === 'welcome' && (
+        <WelcomeModal 
           closeModal={() => setModalOpen('')} 
-          ignoreClickSelectors={['#quality-icon']}
+          onClick={() => setModalOpen('tutorial')}
         />
       )}
-      {modalOpen === 'tutorial' && 
+      {modalOpen === 'tutorial' && (
         <VideoModal
           title="Tabulator Tutorial"
           videoUrl="https://www.youtube.com/embed/WfepAydAV7I?si=2X9JltAGEeNKeI2U"
           closeModal={() => setModalOpen('')} 
           ignoreClickSelectors={['#tutorial-button']}
         />
-      }
+      )}
+      {modalOpen === 'qualities' && (
+        <QualitiesModal 
+          closeModal={() => setModalOpen('')} 
+          ignoreClickSelectors={['#quality-icon']}
+        />
+      )}
       <h2 className='tabulator-title'>Tabulator</h2>
       <div id='tabulator'>
         <div id='tab-mobile' className='container container-panel'>

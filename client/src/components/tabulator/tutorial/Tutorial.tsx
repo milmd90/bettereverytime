@@ -1,5 +1,5 @@
 import './tutorial.css';
-import Suggestion from '../../suggestion/Suggestion';
+// import Suggestion from '../../suggestion/Suggestion';
 
 function Tutorial(props: {
   onClick: () => void,
