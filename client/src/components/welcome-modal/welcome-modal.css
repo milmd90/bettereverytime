@@ -1,0 +1,11 @@
+#welcome-modal-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 350px;
+}
+
+#welcome-modal-content button {
+  margin: 5px;
+  width: 150px;
+}
