@@ -48,9 +48,12 @@ export default function Tabulator() {
   }
 
   function showWelcome() {
+    const isTesting = hasLocalFlag(TESTING_FLAG);
+    const hasWelcomeFlag = hasLocalFlag(TABULATOR_WELCOME_FLAG);
+
     // TODO: swap
-    return false;
-    // return !hasLocalFlag(TABULATOR_WELCOME_FLAG) || hasLocalFlag(TESTING_FLAG);
+    // return !hasWelcomeFlag || isTesting;
+    return isTesting;
   }
 
   return (
