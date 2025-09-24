@@ -1,6 +1,5 @@
-import './qualities-modal.css';
-import Modal from '../modal/Modal';
-import { getAllQualities, getAbbrevFromQuality } from '../../helpers/abbreviations';
+import Modal from '../../modal/Modal';
+import { getAllQualities, getAbbrevFromQuality } from '../../../helpers/abbreviations';
 
 interface QualitiesModalProps {
   closeModal: () => void;

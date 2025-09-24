@@ -1,5 +1,4 @@
-import './video.css'
-import Modal from '../modal/Modal';
+import Modal from '../../modal/Modal';
 import Video from './Video';
 
 interface VideoModalProps {

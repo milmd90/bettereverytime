@@ -9,9 +9,9 @@ import Tutorial from '../../components/tabulator/tutorial/Tutorial';
 import Tab from '../../components/tabulator/tab/Tab';
 import { ITab } from '../../helpers/common';
 import { getTabsFromChordTabArray } from '../../helpers/export';
-import WelcomeModal from '../../components/welcome-modal/WelcomeModal';
-import QualitiesModal from '../../components/qualities-modal/QualitiesModal';
-import VideoModal from '../../components/video-modal/VideoModal';
+import WelcomeModal from '../../components/tabulator/welcome-modal/WelcomeModal';
+import QualitiesModal from '../../components/tabulator/qualities-modal/QualitiesModal';
+import VideoModal from '../../components/tabulator/video-modal/VideoModal';
 
 export default function Tabulator() {
   const [numColumns, setNumColumns] = useState<number>(12);

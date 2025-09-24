@@ -1,5 +1,4 @@
-import './welcome-modal.css';
-import Modal from '../modal/Modal';
+import Modal from '../../modal/Modal';
 
 interface WelcomeModalProps {
   onClick?: () => void;

@@ -32,3 +32,21 @@
   align-items: center;
   padding: 8px 0;
 }
+
+/* Abbreviations */
+.abbrev-modal-table {
+  text-align: left;
+}
+
+/* Welcome */
+#welcome-modal-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 350px;
+}
+
+#welcome-modal-content button {
+  margin: 5px;
+  width: 150px;
+}
