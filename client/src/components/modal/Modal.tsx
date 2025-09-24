@@ -26,7 +26,7 @@ export default function Modal(props: ModalProps) {
             return <p key={i}>{message}</p>
           })}
           {props.children}
-          {props.showCloseButton &&<button
+          {props.showCloseButton && <button
             className='button'
             onClick={props.closeModal}
           >
