@@ -39,7 +39,7 @@ export default function Tabulator() {
   }
 
   function toggleModal(modalName: string) {
-    if (modalName === 'tutorial') {
+    if (suggestTutorial && modalName === 'tutorial') {
       removeTutorialSuggestion();
     }
     setModalOpen(modalOpen === modalName ? '' : modalName);
