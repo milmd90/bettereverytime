@@ -68,7 +68,7 @@ function Chord(props: {
   const [lastTab, setLastTab] = useState(emptyTab);
   const [voicing, setVoicing] = useState(0);
   const [hiddenStrings, setHiddenStrings] = useState([]);
-  const [requireComplete, setRequireComplete] = useState<boolean>(false);
+  const [requireComplete, setRequireComplete] = useState<boolean>(true);
 
   function getNextTab(tabArray: ITab[], allowRematch): ITab {
     if (tabArray.length === 0) return emptyTab;
@@ -110,7 +110,7 @@ function Chord(props: {
     let tabArray: ITab[] = [];
     tabArray = convertChordsToTabs(data.chords, params.root);
     tabArray = removeHiddenStrings(tabArray, hiddenStrings);
-    tabArray = requireComplete ? tabArray : filterIncomplete(tabArray);
+    tabArray = requireComplete ? filterIncomplete(tabArray) : tabArray;
 
     // if no valid tabs in this voicing, try next voicing
     if (hiddenStrings.length > 0 && tabArray.length === 0) {
