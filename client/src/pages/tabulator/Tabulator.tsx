@@ -20,7 +20,7 @@ export default function Tabulator() {
   const [modalOpen, setModalOpen] = useState(!hasLocalFlag(TABULATOR_WELCOME_FLAG)? 'welcome' : '');
 
   useEffect(() => {
-    // removeTutorialSuggestion();
+    removeTutorialSuggestion();
   })
 
   // const { loading, data } = useQuery(GET_PROFILE);
