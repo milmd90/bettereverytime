@@ -20,7 +20,7 @@ export default function Tabulator() {
   const [modalOpen, setModalOpen] = useState(!hasLocalFlag(TABULATOR_WELCOME_FLAG)? 'welcome' : '');
 
   useEffect(() => {
-    removeTutorialSuggestion();
+    setLocalFlag(TABULATOR_WELCOME_FLAG);
   })
 
   // const { loading, data } = useQuery(GET_PROFILE);
@@ -44,10 +44,6 @@ export default function Tabulator() {
 
   function toggleModal(modalName: string) {
     setModalOpen(modalOpen === modalName ? '' : modalName);
-  }
-
-  function removeTutorialSuggestion() {
-    setLocalFlag(TABULATOR_WELCOME_FLAG);
   }
 
   return (
@@ -107,7 +103,6 @@ export default function Tabulator() {
           />
           <Tutorial
             onClick={() => toggleModal('tutorial')}
-            onDismiss={removeTutorialSuggestion}
           />
         </div>
       </div>

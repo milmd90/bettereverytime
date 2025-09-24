@@ -3,7 +3,6 @@ import './tutorial.css';
 
 function Tutorial(props: {
   onClick: () => void,
-  onDismiss: () => void,
 }) {
   return (
     <button
