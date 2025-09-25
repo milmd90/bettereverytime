@@ -65,7 +65,8 @@ function Chord(props: {
     shape: '',
     position: '',
   });
-  const [lastTab, setLastTab] = useState(emptyTab);
+  // const [baseTab, setBaseTab] = useState(emptyTab);
+  const [currentTab, setCurrentTab] = useState(emptyTab);
   const [voicing, setVoicing] = useState(0);
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [requireComplete, setRequireComplete] = useState<boolean>(true);
@@ -73,13 +74,13 @@ function Chord(props: {
   function getNextTab(tabArray: ITab[], allowRematch): ITab {
     if (tabArray.length === 0) return emptyTab;
 
-    const nextTab =  tabArray.find((tab) => {
+    const nextTab = tabArray.find((tab) => {
       let tabKey = '';
       let lastTabKey = '';
       // start from low E string
       stringsReversed.forEach((string) => {
         const tabFret = tab[string].fret;
-        const lastTabFret = lastTab[string].fret;
+        const lastTabFret = currentTab[string].fret;
         if (tabFret !== null && lastTabFret !== null) {
           tabKey += String(tabFret).padStart(2, '0');
           lastTabKey += String(lastTabFret).padStart(2, '0');
@@ -114,6 +115,7 @@ function Chord(props: {
 
     // if no valid tabs in this voicing, try next voicing
     if (hiddenStrings.length > 0 && tabArray.length === 0) {
+      // console.log('hit')
       handleChangeVoicing();
       return;
     }
@@ -122,7 +124,8 @@ function Chord(props: {
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
     const tab = getNextTab(tabArray, allowRematch);
-    setLastTab(tab);
+
+    setCurrentTab(tab);
     props.onChange(tab)
   }
 
@@ -187,7 +190,7 @@ function Chord(props: {
   return (
     <div className="chord">
       <Display
-        tab={loading ? emptyTab : lastTab}
+        tab={loading ? emptyTab : currentTab}
         root={params.root}
         quality={quality}
         onChange={props.onChange}
