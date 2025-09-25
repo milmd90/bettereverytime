@@ -65,13 +65,13 @@ function Chord(props: {
     shape: '',
     position: '',
   });
-  // const [baseTab, setBaseTab] = useState(emptyTab);
   const [currentTab, setCurrentTab] = useState(emptyTab);
   const [voicing, setVoicing] = useState(0);
   const [hiddenStrings, setHiddenStrings] = useState([]);
-  const [requireComplete, setRequireComplete] = useState<boolean>(true);
+  const [requireComplete, setRequireComplete] = useState(true);
+  const [lastEvent, setEvent] = useState('');
 
-  function generateTab(allowRematch: boolean) {
+  function generateTab(match: boolean) {
     function getNextTab(tabArray: ITab[]): ITab {
       if (tabArray.length === 0) return emptyTab;
 
@@ -91,47 +91,50 @@ function Chord(props: {
         if (lastTabKey === '') return true;
 
         const compare = tabKey.localeCompare(lastTabKey);
-        return allowRematch ? compare === 0 : compare > 0;
+        return match ? compare === 0 : compare > 0;
       });
 
-      if (nextTab === undefined) {
-        return tabArray[0];
-      }
       return nextTab;
     }
     
     if (loading) return;
 
+    // start by getting all the valid tabs
     let tabArray: ITab[] = [];
     tabArray = convertChordsToTabs(data.chords, params.root);
     tabArray = removeHiddenStrings(tabArray, hiddenStrings);
     tabArray = requireComplete ? filterIncomplete(tabArray) : tabArray;
+    tabArray = deduplicateTabArray(tabArray);
 
     // if no valid tabs in this voicing, try next voicing
     if (hiddenStrings.length > 0 && tabArray.length === 0) {
-      // console.log('hit')
-      handleChangeVoicing();
+      console.log('no tabs')
+      getNextVoicing();
       return;
     }
 
-    tabArray = deduplicateTabArray(tabArray);
+    // update position and sort 
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
-    const tab = getNextTab(tabArray);
 
+    // Finally, get the next tab to render
+    let tab = getNextTab(tabArray);
+    if (tab === undefined) {
+        console.log('tab undefined', {lastEvent})
+      if (lastEvent === 'VOICING_CLICK') {
+        getNextVoicing();
+        return;
+      } else {
+        tab = tabArray[0];
+      }
+    }
+
+    // set the tab and trigger change
     setCurrentTab(tab);
-    props.onChange(tab)
+    props.onChange(tab);
   }
 
-  function handleInputChange(updates) {
-    setParams(prevData => ({...prevData, ...updates}));
-  }
-
-  function handleChangeOption() {
-    generateTab(false);
-  }
-
-  function handleChangeVoicing() {
+  function getNextVoicing() {
     const newVoicing = (voicing + 1) % filterArray.length;
     const newHiddenStrings = [];
     strings.map((string, index) => {
@@ -141,7 +144,22 @@ function Chord(props: {
     })
 
     setHiddenStrings(newHiddenStrings);
-    setVoicing(newVoicing);
+    setVoicing(newVoicing); 
+  }
+
+  function handleInputChange(updates) {
+    setEvent("INPUT_CHANGE");
+    setParams(prevData => ({...prevData, ...updates}));
+  }
+
+  function handleChangeOption() {
+    setEvent("OPTION_CLICK");
+    generateTab(false);
+  }
+
+  function handleChangeVoicing() {
+    setEvent("VOICING_CLICK");
+    getNextVoicing();
   }
 
   function handleCellClick(string) {
@@ -153,7 +171,7 @@ function Chord(props: {
       return arr;
     }
 
-    return () => {
+    return () => {      
       let newHiddenStrings = [...hiddenStrings];
       if (newHiddenStrings.includes(string)) {
         newHiddenStrings = removeItemOnce(newHiddenStrings, string)
@@ -161,7 +179,8 @@ function Chord(props: {
         newHiddenStrings = [...newHiddenStrings, string]
       }
 
-      setHiddenStrings(newHiddenStrings)
+      setEvent("CELL_CLICK");
+      setHiddenStrings(newHiddenStrings);
       setVoicing(newHiddenStrings.length === 0 ? 0 : -1);
     }
   }
@@ -175,11 +194,9 @@ function Chord(props: {
     },
   });
 
-  // 
   useEffect(() => {
     generateTab(true);
-  }, [loading, params, data, hiddenStrings, requireComplete]);
-
+  }, [loading, data, params, hiddenStrings, requireComplete]);
 
   return (
     <div className="chord">
