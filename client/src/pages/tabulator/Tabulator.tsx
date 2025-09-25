@@ -40,7 +40,8 @@ export default function Tabulator() {
   }
 
   function downloadTab() {
-    getTabsFromChordTabArray(tabColumns);
+    console.log({tabColumns, numRows, numColumns})
+    getTabsFromChordTabArray(tabColumns, numRows, numColumns);
   }
 
   function toggleModal(modalName: string) {
