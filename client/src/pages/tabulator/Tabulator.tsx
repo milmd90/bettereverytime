@@ -40,7 +40,6 @@ export default function Tabulator() {
   }
 
   function downloadTab() {
-    console.log({tabColumns, numRows, numColumns})
     getTabsFromChordTabArray(tabColumns, numRows, numColumns);
   }
 
