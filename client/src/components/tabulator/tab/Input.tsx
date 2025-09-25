@@ -6,7 +6,6 @@ function Input(props: {
   params: IChordParams,
   onChange: (chordUpdates: unknown) => void,
   onChangeOption: () => void,
-  voicing: number,
   onChangeVoicing: () => void,
   requireComplete: boolean,
   toggleRequireComplete: () => void,

@@ -193,15 +193,13 @@ function Chord(props: {
         tab={loading ? emptyTab : currentTab}
         root={params.root}
         quality={quality}
-        onChange={props.onChange}
-        handleCellClick={handleCellClick}
         showColors={props.showColors}
+        handleCellClick={handleCellClick}
       />
       <Input
         params={params}
         onChange={handleInputChange}
         onChangeOption={handleChangeOption}
-        voicing={voicing}
         onChangeVoicing={handleChangeVoicing}
         requireComplete={requireComplete}
         toggleRequireComplete={() => setRequireComplete(!requireComplete)}
