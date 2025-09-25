@@ -134,6 +134,7 @@ function Chord(props: {
     props.onChange(tab);
   }
 
+  // used by handleChangeVoicing and handleCellClick
   function getNextVoicing() {
     const newVoicing = (voicing + 1) % filterArray.length;
     const newHiddenStrings = [];
@@ -171,7 +172,7 @@ function Chord(props: {
       return arr;
     }
 
-    return () => {      
+    return () => {
       let newHiddenStrings = [...hiddenStrings];
       if (newHiddenStrings.includes(string)) {
         newHiddenStrings = removeItemOnce(newHiddenStrings, string)
