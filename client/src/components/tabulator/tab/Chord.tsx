@@ -71,41 +71,35 @@ function Chord(props: {
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [requireComplete, setRequireComplete] = useState<boolean>(true);
 
-  function getNextTab(tabArray: ITab[], allowRematch): ITab {
-    if (tabArray.length === 0) return emptyTab;
+  function generateTab(allowRematch: boolean) {
+    function getNextTab(tabArray: ITab[]): ITab {
+      if (tabArray.length === 0) return emptyTab;
 
-    const nextTab = tabArray.find((tab) => {
-      let tabKey = '';
-      let lastTabKey = '';
-      // start from low E string
-      stringsReversed.forEach((string) => {
-        const tabFret = tab[string].fret;
-        const lastTabFret = currentTab[string].fret;
-        if (tabFret !== null && lastTabFret !== null) {
-          tabKey += String(tabFret).padStart(2, '0');
-          lastTabKey += String(lastTabFret).padStart(2, '0');
-        } else if (
-          (tabFret === null && lastTabFret !== null) || 
-          (tabFret !== null && lastTabFret === null)
-        ) {
-          // tabs use difference strings
-          // dont use the fret value
-        }
+      const nextTab = tabArray.find((tab) => {
+        let tabKey = '';
+        let lastTabKey = '';
+        // start from low E string
+        stringsReversed.forEach((string) => {
+          const tabFret = tab[string].fret;
+          const lastTabFret = currentTab[string].fret;
+          if (tabFret !== null && lastTabFret !== null) {
+            tabKey += String(tabFret).padStart(2, '0');
+            lastTabKey += String(lastTabFret).padStart(2, '0');
+          }
+        });
+
+        if (lastTabKey === '') return true;
+
+        const compare = tabKey.localeCompare(lastTabKey);
+        return allowRematch ? compare === 0 : compare > 0;
       });
 
-      if (lastTabKey === '') return true;
-
-      const compare = tabKey.localeCompare(lastTabKey);
-      return allowRematch ? compare === 0 : compare > 0;
-    });
-
-    if (nextTab === undefined) {
-      return tabArray[0];
+      if (nextTab === undefined) {
+        return tabArray[0];
+      }
+      return nextTab;
     }
-    return nextTab;
-  }
-
-  function generateTab(allowRematch: boolean) {
+    
     if (loading) return;
 
     let tabArray: ITab[] = [];
@@ -123,7 +117,7 @@ function Chord(props: {
     tabArray = deduplicateTabArray(tabArray);
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
-    const tab = getNextTab(tabArray, allowRematch);
+    const tab = getNextTab(tabArray);
 
     setCurrentTab(tab);
     props.onChange(tab)
