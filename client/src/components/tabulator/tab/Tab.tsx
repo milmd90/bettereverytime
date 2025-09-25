@@ -146,7 +146,7 @@ function TabView(props: {
   numColumns: number,
   isEditing: boolean,
   handleEditClick: () => void,
-  onChange: (columnNum: number) => (data: ITab) => void
+  onChange: (columnNum: number) => (tab: ITab) => void
   handleClick: (modalName) => void
 }) {
   function renderChords(numColumns: number) {
@@ -183,7 +183,7 @@ export default function Tab(props: {
   showColors: boolean,
   numRows: number,
   numColumns: number,
-  onChange: (rowNum: number) => (columnNum: number) => (data: ITab) => void,
+  onChange: (rowNum: number) => (columnNum: number) => (tab: ITab) => void,
   handleClick: (modalName) => void
 }) {
   const [editingRow, setEditingRow] = useState<number | undefined>(0);

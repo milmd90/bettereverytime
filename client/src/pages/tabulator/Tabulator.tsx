@@ -49,7 +49,7 @@ export default function Tabulator() {
 
   function showWelcome() {
     const isTesting = hasLocalFlag(TESTING_FLAG);
-    const hasWelcomeFlag = hasLocalFlag(TABULATOR_WELCOME_FLAG);
+    // const hasWelcomeFlag = hasLocalFlag(TABULATOR_WELCOME_FLAG);
 
     // TODO: swap
     // return !hasWelcomeFlag || isTesting;

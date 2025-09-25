@@ -24,7 +24,6 @@ function getTabsFromChordTabRow(chordTabArray: ITab[], includeSpaces=true ): str
 }
 
 export function getTabsFromChordTabArray(chordTabArray: ITab[][]): void {
-
   let tabTxt: string = '';
   chordTabArray.forEach((chordRow) => {
     tabTxt += getTabsFromChordTabRow(chordRow)+ '\n';

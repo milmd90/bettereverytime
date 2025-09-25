@@ -56,7 +56,7 @@ export interface IChordParams {
 
 function Chord(props: {
   showColors: boolean,
-  onChange: (data: ITab) => void
+  onChange: (tab: ITab) => void
   isEditing: boolean,
 }) {
   const [params, setParams] = useState<IChordParams>({
@@ -123,6 +123,7 @@ function Chord(props: {
     tabArray = sortChordsByLowest(tabArray);
     const tab = getNextTab(tabArray, allowRematch);
     setLastTab(tab);
+    props.onChange(tab)
   }
 
   function handleInputChange(updates) {
