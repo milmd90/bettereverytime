@@ -39,7 +39,6 @@ function Display(props: {
   tab: ITab,
   root: string,
   quality: string,
-  onChange: (data: ITab) => void,
   showColors: boolean,
   handleCellClick: (string: string) => () => void,
 }) {

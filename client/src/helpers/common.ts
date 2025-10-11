@@ -219,40 +219,43 @@ export function updateChordsWithPosition(tabArray: ITab[], position: string): IT
   })
 }
 
-export function removeHiddenStrings(tabArray: ITab[], hiddenStrings: string[]) {
-  return tabArray.map((tab) => { 
-    const playedTones: number[] = [];
-    const hiddenTones: number[] = [];
-    const missingTones: number[] = [...tab.missing];
+export function removeHiddenStrings(fullTab: ITab, hiddenStrings: string[]): ITab{ 
+  const newTab = {...fullTab}
+  const playedTones: number[] = [];
+  const hiddenTones: number[] = [];
+  const missingTones: number[] = [...newTab.missing];
 
-    strings.forEach(string => {
-      const stringData = tab[string];
-      const hiddenString = hiddenStrings.includes(string);
-      if (!isNaN(stringData.tone)) {
-        if (hiddenString) {
-          hiddenTones.push(stringData.tone);
-        } else {
-          playedTones.push(stringData.tone);
-        }
-      }
+  strings.forEach(string => {
+    const stringData = newTab[string];
+    const hiddenString = hiddenStrings.includes(string);
+    if (!isNaN(stringData.tone)) {
       if (hiddenString) {
-        tab[string] = emptyStringData;
+        hiddenTones.push(stringData.tone);
+      } else {
+        playedTones.push(stringData.tone);
       }
-    });
+    }
+    if (hiddenString) {
+      newTab[string] = emptyStringData;
+    }
+  });
 
-    hiddenTones.forEach((tone) => {
-      if (!playedTones.includes(tone) && !missingTones.includes(tone)) {
-        missingTones.push(tone);
-      }
-    });
+  hiddenTones.forEach((tone) => {
+    if (!playedTones.includes(tone) && !missingTones.includes(tone)) {
+      missingTones.push(tone);
+    }
+  });
 
-    tab.missing = missingTones;
-    return tab;
-  })
+  newTab.missing = missingTones;
+  return newTab;
+}
+
+export function isComplete(tab) {
+  return tab.missing.length === 0;
 }
 
 export function filterIncomplete(tabArray: ITab[]): ITab[] {
-  return tabArray.filter((tab) => tab.missing.length === 0);
+  return tabArray.filter(isComplete);
 }
 
 export function deduplicateTabArray(tabArray: ITab[]): ITab[] {

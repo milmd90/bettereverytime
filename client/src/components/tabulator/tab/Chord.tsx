@@ -6,13 +6,12 @@ import Input from './Input';
 import { 
   ITab,
   convertChordsToTabs,
-  filterIncomplete,
+  isComplete,
   updateChordsWithPosition,
   removeHiddenStrings,
   sortChordsByLowest,
   strings,
   stringsReversed,
-  deduplicateTabArray,
   emptyTab,
   // getTabsFormatted
 } from '../../../helpers/common';
@@ -65,65 +64,81 @@ function Chord(props: {
     shape: '',
     position: '',
   });
-  const [lastTab, setLastTab] = useState(emptyTab);
+  const [currentTab, setCurrentTab] = useState(emptyTab);
   const [voicing, setVoicing] = useState(0);
   const [hiddenStrings, setHiddenStrings] = useState([]);
-  const [requireComplete, setRequireComplete] = useState<boolean>(true);
+  const [requireComplete, setRequireComplete] = useState(true);
 
-  function getNextTab(tabArray: ITab[], allowRematch): ITab {
-    if (tabArray.length === 0) return emptyTab;
+  function generateTab(event: string) {
+    // console.log('generateTab', {event});
 
-    const nextTab =  tabArray.find((tab) => {
-      let tabKey = '';
-      let lastTabKey = '';
-      // start from low E string
-      stringsReversed.forEach((string) => {
-        const tabFret = tab[string].fret;
-        const lastTabFret = lastTab[string].fret;
-        if (tabFret !== null && lastTabFret !== null) {
-          tabKey += String(tabFret).padStart(2, '0');
-          lastTabKey += String(lastTabFret).padStart(2, '0');
-        } else if (
-          (tabFret === null && lastTabFret !== null) || 
-          (tabFret !== null && lastTabFret === null)
-        ) {
-          // tabs use difference strings
-          // dont use the fret value
-        }
+    function getNextTab(tabArray: ITab[]): ITab {
+      if (tabArray.length === 0) return emptyTab;
+
+      const displayTab = removeHiddenStrings(currentTab, hiddenStrings);
+
+      // start by looking for the next tab that is different from the current one
+      let nextTab = tabArray.find((fullTab) => {
+        const tab = removeHiddenStrings(fullTab, hiddenStrings);
+        if (requireComplete && !isComplete(tab)) return false;
+
+
+        let tabKey = '';
+        let lastTabKey = '';
+        // start from low E string
+        stringsReversed.forEach((string) => {
+          const tabFret = tab[string].fret;
+          const lastTabFret = displayTab[string].fret;
+          if (tabFret !== null && lastTabFret !== null) {
+            tabKey += String(tabFret).padStart(2, '0');
+            lastTabKey += String(lastTabFret).padStart(2, '0');
+          }
+        });
+
+        if (lastTabKey === '') return true;
+
+        const compare = tabKey.localeCompare(lastTabKey);
+        return event !== 'OPTION_EVENT' ? compare === 0 : compare > 0;
       });
+      if (nextTab) return nextTab;
 
-      if (lastTabKey === '') return true;
+      // if no match, start from the beginning and take the first valid tab
+      nextTab = tabArray.find((fullTab) => {
+        const tab = removeHiddenStrings(fullTab, hiddenStrings);
+        return !requireComplete || isComplete(tab);
+      });
+      if (nextTab) return nextTab;
 
-      const compare = tabKey.localeCompare(lastTabKey);
-      return allowRematch ? compare === 0 : compare > 0;
-    });
-
-    if (nextTab === undefined) {
-      return tabArray[0];
+      // console.log('no valid tabs found');
+      return emptyTab;
     }
-    return nextTab;
-  }
-
-  function generateTab(allowRematch: boolean) {
+    
     if (loading) return;
 
+    // start by getting all the valid tabs
     let tabArray: ITab[] = [];
     tabArray = convertChordsToTabs(data.chords, params.root);
-    tabArray = removeHiddenStrings(tabArray, hiddenStrings);
-    tabArray = requireComplete ? filterIncomplete(tabArray) : tabArray;
+    // tabArray = tabArray.map((tab) => removeHiddenStrings(tab, hiddenStrings));
+    // tabArray = requireComplete ? filterIncomplete(tabArray) : tabArray;
+    // tabArray = deduplicateTabArray(tabArray);
 
-    // if no valid tabs in this voicing, try next voicing
-    if (hiddenStrings.length > 0 && tabArray.length === 0) {
-      handleChangeVoicing();
-      return;
-    }
+    // // if no valid tabs in this voicing, try next voicing
+    // if (hiddenStrings.length > 0 && tabArray.length === 0) {
+    //   console.log('no tabs')
+    //   handleChangeVoicing();
+    //   return;
+    // }
 
-    tabArray = deduplicateTabArray(tabArray);
+    // update position and sort 
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
-    const tab = getNextTab(tabArray, allowRematch);
-    setLastTab(tab);
-    props.onChange(tab)
+
+    // Finally, get the next tab to render
+    const tab = getNextTab(tabArray);
+
+    // set the tab and trigger change
+    props.onChange(tab);
+    setCurrentTab(tab);
   }
 
   function handleInputChange(updates) {
@@ -131,20 +146,28 @@ function Chord(props: {
   }
 
   function handleChangeOption() {
-    generateTab(false);
+    generateTab('OPTION_EVENT');
   }
 
   function handleChangeVoicing() {
-    const newVoicing = (voicing + 1) % filterArray.length;
-    const newHiddenStrings = [];
-    strings.map((string, index) => {
-      if (!filterArray[newVoicing][index]) {
-        newHiddenStrings.push(string);
-      }
-    })
+    let newVoicing = voicing;
+    let newHiddenStrings;
 
+    let isValid = false;
+    while (!isValid) {
+      newVoicing = (newVoicing + 1) % filterArray.length;
+      newHiddenStrings = [];
+      strings.map((string, index) => {
+        if (!filterArray[newVoicing][index]) {
+          newHiddenStrings.push(string);
+        }
+      });
+      const newTab = removeHiddenStrings(currentTab, newHiddenStrings);
+      isValid = !requireComplete || isComplete(newTab);
+    }
+
+    setVoicing(newVoicing); 
     setHiddenStrings(newHiddenStrings);
-    setVoicing(newVoicing);
   }
 
   function handleCellClick(string) {
@@ -164,12 +187,15 @@ function Chord(props: {
         newHiddenStrings = [...newHiddenStrings, string]
       }
 
-      setHiddenStrings(newHiddenStrings)
+      setHiddenStrings(newHiddenStrings);
       setVoicing(newHiddenStrings.length === 0 ? 0 : -1);
     }
   }
 
-  //
+
+
+
+  // use full quality name to fetch chord data
   const quality = getQualityFromAbbrev(params.abbrev);
   const { loading, data } = useQuery(QUERY_CHORDS, {
     variables: {
@@ -178,27 +204,23 @@ function Chord(props: {
     },
   });
 
-  // 
   useEffect(() => {
-    generateTab(true);
-  }, [loading, params, data, hiddenStrings, requireComplete]);
-
+    generateTab('EFFECT_EVENT');
+  }, [params, loading, data]);
 
   return (
     <div className="chord">
       <Display
-        tab={loading ? emptyTab : lastTab}
+        tab={loading ? emptyTab : removeHiddenStrings(currentTab, hiddenStrings)}
         root={params.root}
         quality={quality}
-        onChange={props.onChange}
-        handleCellClick={handleCellClick}
         showColors={props.showColors}
+        handleCellClick={handleCellClick}
       />
       <Input
         params={params}
         onChange={handleInputChange}
         onChangeOption={handleChangeOption}
-        voicing={voicing}
         onChangeVoicing={handleChangeVoicing}
         requireComplete={requireComplete}
         toggleRequireComplete={() => setRequireComplete(!requireComplete)}
