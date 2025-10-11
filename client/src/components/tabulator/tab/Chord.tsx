@@ -78,10 +78,10 @@ function Chord(props: {
 
       const displayTab = removeHiddenStrings(currentTab, hiddenStrings);
 
-      const nextTab = tabArray.find((fullTab) => {
+      // start by looking for the next tab that is different from the current one
+      let nextTab = tabArray.find((fullTab) => {
         const tab = removeHiddenStrings(fullTab, hiddenStrings);
         if (requireComplete && !isComplete(tab)) return false;
-
 
 
         let tabKey = '';
@@ -101,8 +101,17 @@ function Chord(props: {
         const compare = tabKey.localeCompare(lastTabKey);
         return event !== 'OPTION_EVENT' ? compare === 0 : compare > 0;
       });
+      if (nextTab) return nextTab;
 
-      return nextTab || tabArray[0];
+      // if no match, start from the beginning and take the first valid tab
+      nextTab = tabArray.find((fullTab) => {
+        const tab = removeHiddenStrings(fullTab, hiddenStrings);
+        return !requireComplete || isComplete(tab);
+      });
+      if (nextTab) return nextTab;
+
+      console.log('no valid tabs found');
+      return emptyTab;
     }
     
     if (loading) return;
@@ -129,8 +138,8 @@ function Chord(props: {
     const tab = getNextTab(tabArray);
 
     // set the tab and trigger change
-    setCurrentTab(tab);
     props.onChange(tab);
+    setCurrentTab(tab);
   }
 
   function handleInputChange(updates) {
