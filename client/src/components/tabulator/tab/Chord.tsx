@@ -70,8 +70,6 @@ function Chord(props: {
   const [hiddenStrings, setHiddenStrings] = useState([]);
   const [requireComplete, setRequireComplete] = useState(true);
 
-  // console.log({currentTab, voicing, hiddenStrings, requireComplete})
-
   function generateTab(event: string) {
     console.log('generateTab', {event});
 
@@ -135,26 +133,20 @@ function Chord(props: {
     props.onChange(tab);
   }
 
-
   function handleInputChange(updates) {
-    // console.log('handleInputChange')
     setParams(prevData => ({...prevData, ...updates}));
   }
 
   function handleChangeOption() {
-    // console.log('handleChangeOption')
     generateTab('OPTION_EVENT');
   }
 
   function handleChangeVoicing() {
-    console.log('handleChangeVoicing')
-    
     let newVoicing = voicing;
     let newHiddenStrings;
 
-    let i = 0;
     let isValid = false;
-    while (!isValid && i < 30) {
+    while (!isValid) {
       newVoicing = (newVoicing + 1) % filterArray.length;
       newHiddenStrings = [];
       strings.map((string, index) => {
@@ -163,9 +155,6 @@ function Chord(props: {
         }
       });
       const newTab = removeHiddenStrings(currentTab, newHiddenStrings);
-
-      // console.log(i++, {newTab, requireComplete, isComplete: isComplete(newTab)})
-
       isValid = !requireComplete || isComplete(newTab);
     }
 
@@ -183,8 +172,6 @@ function Chord(props: {
     }
 
     return () => {
-      // console.log('handleCellClick')
-
       let newHiddenStrings = [...hiddenStrings];
       if (newHiddenStrings.includes(string)) {
         newHiddenStrings = removeItemOnce(newHiddenStrings, string)
