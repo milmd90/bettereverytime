@@ -71,7 +71,7 @@ function Chord(props: {
   const [requireComplete, setRequireComplete] = useState(true);
 
   function generateTab(event: string) {
-    console.log('generateTab', {event});
+    // console.log('generateTab', {event});
 
     function getNextTab(tabArray: ITab[]): ITab {
       if (tabArray.length === 0) return emptyTab;
@@ -110,7 +110,7 @@ function Chord(props: {
       });
       if (nextTab) return nextTab;
 
-      console.log('no valid tabs found');
+      // console.log('no valid tabs found');
       return emptyTab;
     }
     
