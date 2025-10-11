@@ -70,8 +70,39 @@ function Chord(props: {
   const [requireComplete, setRequireComplete] = useState(true);
 
   function generateTab(event: string) {
-    // console.log('generateTab', {event});
+    // return the closest matching tab
+    function getClostestTab(tabArray: ITab[]): ITab {
+      if (tabArray.length === 0) return emptyTab;
 
+      const displayTab = removeHiddenStrings(currentTab, hiddenStrings);
+
+      // start by looking for the next tab that is different from the current one
+      return tabArray.reduce((closestFull, currentFull) => {
+        // if current tab not valid, skip
+        const currentTab = removeHiddenStrings(currentFull, hiddenStrings);
+        if (requireComplete && !isComplete(currentTab)) return closestFull;
+
+        // if no closest yet and valid tab, set it
+        if (closestFull === undefined) return currentFull;
+
+        // otherwise, find closest
+        let closestMissValue = 0;
+        let currentMissValue = 0;
+        const closestTab = removeHiddenStrings(closestFull, hiddenStrings);
+        stringsReversed.forEach((string) => {
+          if (hiddenStrings.includes(string)) return;
+          const displayTabFret = displayTab[string].fret;
+          const closestTabFret = closestTab[string].fret;
+          closestMissValue += Math.abs(closestTabFret - displayTabFret);
+          const currentTabFret = currentTab[string].fret;
+          currentMissValue += Math.abs(currentTabFret - displayTabFret);
+        });
+
+         return closestMissValue > currentMissValue ? currentFull : closestFull;
+      }, undefined);
+    }
+
+    // return the next ascending tab
     function getNextTab(tabArray: ITab[]): ITab {
       if (tabArray.length === 0) return emptyTab;
 
@@ -98,7 +129,8 @@ function Chord(props: {
         if (lastTabKey === '') return true;
 
         const compare = tabKey.localeCompare(lastTabKey);
-        return event !== 'OPTION_EVENT' ? compare === 0 : compare > 0;
+        // cant be 0
+        return compare > 0;
       });
       if (nextTab) return nextTab;
 
@@ -108,35 +140,17 @@ function Chord(props: {
         return !requireComplete || isComplete(tab);
       });
       if (nextTab) return nextTab;
-
-      // console.log('no valid tabs found');
-      return emptyTab;
     }
-    
+
     if (loading) return;
 
-    // start by getting all the valid tabs
     let tabArray: ITab[] = [];
     tabArray = convertChordsToTabs(data.chords, params.root);
-    // tabArray = tabArray.map((tab) => removeHiddenStrings(tab, hiddenStrings));
-    // tabArray = requireComplete ? filterIncomplete(tabArray) : tabArray;
-    // tabArray = deduplicateTabArray(tabArray);
-
-    // // if no valid tabs in this voicing, try next voicing
-    // if (hiddenStrings.length > 0 && tabArray.length === 0) {
-    //   console.log('no tabs')
-    //   handleChangeVoicing();
-    //   return;
-    // }
-
-    // update position and sort 
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
+    let tab = event === 'OPTION_EVENT' ? getNextTab(tabArray) : getClostestTab(tabArray);
 
-    // Finally, get the next tab to render
-    const tab = getNextTab(tabArray);
 
-    // set the tab and trigger change
     props.onChange(tab);
     setCurrentTab(tab);
   }
