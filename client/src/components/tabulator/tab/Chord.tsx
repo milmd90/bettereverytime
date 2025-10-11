@@ -147,18 +147,30 @@ function Chord(props: {
   }
 
   function handleChangeVoicing() {
-    // console.log('handleChangeVoicing')
+    console.log('handleChangeVoicing')
     
-    const newVoicing = (voicing + 1) % filterArray.length;
-    const newHiddenStrings = [];
-    strings.map((string, index) => {
-      if (!filterArray[newVoicing][index]) {
-        newHiddenStrings.push(string);
-      }
-    })
+    let newVoicing = voicing;
+    let newHiddenStrings;
 
-    setHiddenStrings(newHiddenStrings);
+    let i = 0;
+    let isValid = false;
+    while (!isValid && i < 30) {
+      newVoicing = (newVoicing + 1) % filterArray.length;
+      newHiddenStrings = [];
+      strings.map((string, index) => {
+        if (!filterArray[newVoicing][index]) {
+          newHiddenStrings.push(string);
+        }
+      });
+      const newTab = removeHiddenStrings(currentTab, newHiddenStrings);
+
+      // console.log(i++, {newTab, requireComplete, isComplete: isComplete(newTab)})
+
+      isValid = !requireComplete || isComplete(newTab);
+    }
+
     setVoicing(newVoicing); 
+    setHiddenStrings(newHiddenStrings);
   }
 
   function handleCellClick(string) {
