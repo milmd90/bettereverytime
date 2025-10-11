@@ -12,7 +12,6 @@ import {
   sortChordsByLowest,
   strings,
   stringsReversed,
-  deduplicateTabArray,
   emptyTab,
   // getTabsFormatted
 } from '../../../helpers/common';
