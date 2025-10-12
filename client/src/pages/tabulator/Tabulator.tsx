@@ -39,6 +39,14 @@ export default function Tabulator() {
     }
   }
 
+  function handleChangeNumColumns(numColumns) {
+    setNumColumns(numColumns < 1 ? 1 : numColumns);
+  }
+
+  function handleChangeNumRows(numRows) {
+    setNumRows(numRows < 1 ? 1 : numRows);
+  }
+
   function downloadTab() {
     getTabsFromChordTabArray(tabColumns, numRows, numColumns);
   }
@@ -105,9 +113,9 @@ export default function Tabulator() {
             showColors={showColors}
             toggleShowColors={() => setShowColors(!showColors)}
             numColumns={numColumns}
-            setNumColumns={setNumColumns}
+            setNumColumns={handleChangeNumColumns}
             numRows={numRows}
-            setNumRows={setNumRows}
+            setNumRows={handleChangeNumRows}
             downloadTab={downloadTab}
           />
           <ColorKey

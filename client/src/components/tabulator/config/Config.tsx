@@ -51,16 +51,16 @@ export default function Config(props: {
             </label>
           </div>
           <SetNumChords
-            text='Number of rows'
-            number={props.numRows}
-            increment={() => props.setNumRows(props.numRows + 1)}
-            decrement={() => props.setNumRows(props.numRows - 1)}
-          />
-          <SetNumChords
             text='Number of columns'
             number={props.numColumns}
             increment={() => props.setNumColumns(props.numColumns + 1)}
             decrement={() => props.setNumColumns(props.numColumns - 1)}
+          />
+          <SetNumChords
+            text='Number of rows'
+            number={props.numRows}
+            increment={() => props.setNumRows(props.numRows + 1)}
+            decrement={() => props.setNumRows(props.numRows - 1)}
           />
         </div>
       </div>
