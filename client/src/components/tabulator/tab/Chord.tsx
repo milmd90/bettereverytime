@@ -148,8 +148,8 @@ function Chord(props: {
     tabArray = convertChordsToTabs(data.chords, params.root);
     tabArray = updateChordsWithPosition(tabArray, params.position);
     tabArray = sortChordsByLowest(tabArray);
-    let tab = event === 'OPTION_EVENT' ? getNextTab(tabArray) : getClostestTab(tabArray);
-
+    const tab = event === 'OPTION_EVENT' ? getNextTab(tabArray) : getClostestTab(tabArray);
+    if (tab === undefined) return;
 
     props.onChange(tab);
     setCurrentTab(tab);
