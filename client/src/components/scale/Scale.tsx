@@ -23,7 +23,7 @@ export default function Scale(props: {
   const adjustedShapeName = getScaleLabel(shape, quality);
 
   const qualityClasses = `${quality}`.toLowerCase();
-  const patternClasses = `${pattern}`.toLowerCase();
+  const patternClasses = `${pattern.replace('7', 'seven')}`.toLowerCase();
   const qualityPatternClasses = `${qualityClasses} ${patternClasses}`;
   const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-');
 
