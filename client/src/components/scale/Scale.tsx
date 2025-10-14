@@ -27,8 +27,6 @@ export default function Scale(props: {
   const qualityPatternClasses = `${qualityClasses} ${patternClasses}`;
   const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-');
 
-  // console.log({root, quality, pattern, shape, scale});
-
   useEffect(() => {
     setScale(getScale(root, quality, pattern, shape));
   }, [root, quality, pattern, shape])
