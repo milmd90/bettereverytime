@@ -98,7 +98,7 @@ export default function Scales() {
         <div className='item left'>
           <ColorKey showColors={true} />
         </div>
-        <div className='item left'>
+        {/* <div className='item left'> */}
           {/* <h4 id='scale-names'>
             Pattern Names
           </h4> */}
@@ -119,7 +119,7 @@ export default function Scales() {
             The names of the patterns are not important for playing.
             The important thing to understand how to use these patterns to play in any key, anywhere on the fretboard.
           </p> */}
-        </div>
+        {/* </div> */}
         <div className='item left'>
           <h4 id='scale-practice'>
             Practicing
