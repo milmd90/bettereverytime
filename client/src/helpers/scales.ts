@@ -112,13 +112,19 @@ const baseScales = {
   }
 };
 
+const pentatonicAdjustments = {
+  'A/G':{
+    'third': [null, 1, 3],
+    'fourth': [null, 1, 3],
+  },
+  'G': {
+    'third': [null, 1, 3],
+  }
+}
+
 const fingeringAdjustments = {
   'Major': {
-    'Pentatonic Scale': {
-      'G': {
-        'third': [null, 1, 3]
-      }
-    },
+    'Pentatonic Scale': pentatonicAdjustments,
     'Seventh Arpeggio': {
       'A': {
         'first': [2],
@@ -135,17 +141,36 @@ const fingeringAdjustments = {
       }
     },
   },
+  // Note: relative to major shapes
   'Minor': {
-    'Pentatonic Scale': {
-      'E': {
-        'third': [1, 3]
+    'Pentatonic Scale': pentatonicAdjustments,
+    'Seventh Arpeggio': {
+      'A': {
+        'first': [2, 4],
+        'second': [null, 4],
+      },
+      'A/G': {
+        'third': [null, 1],
+        'fourth': [null, 1, 3],
+      },
+      'G': {
+        'third': [null, 1],
       }
     },
-    'Seventh Arpeggio': {
-
-    },
     'Arpeggio': {
- 
+      'A': {
+        'first': [null, 4],
+        'second': [null, 4]
+      },
+      'A/G': {
+        'third': [null, 1]
+      },
+      'G': {
+        'third': [null, 1]
+      },
+      'D': {
+        'second': [2, null, 4],
+      }
     },
   }
 };
