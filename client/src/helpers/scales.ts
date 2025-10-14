@@ -128,8 +128,26 @@ const fingeringAdjustments = {
         'first': [2],
         'second': [null, 4],
       },
+      'A/G': {
+        'third': [null, 1],
+        'fourth': [null, 1],
+      },
+       'G': {
+        'third': [null, 1],
+      },
+      'D': {
+        'third': [1, null, 3],
+      }
     },
     'Arpeggio': {
+      'A': {
+        'first': [2],
+        'second': [null, 4],
+      },
+      'A/G': {
+        'third': [null, 1],
+        'fourth': [null, 1],
+      },
       'G': {
         'third': [null, 1],
         'fourth': [1],
@@ -140,43 +158,45 @@ const fingeringAdjustments = {
     },
   },
   'Minor': {
-    // 'Pentatonic Scale': {
-      // 'E/G': {
-        // 'third': [null, 1, 3],
-        // 'fourth': [null, 1, 3],
-      // },
-    //   'G': {
-    //     'third': [null, 1, 3],
-    //   }
-    // },
-    // 'Seventh Arpeggio': {
-    //   'G': {
-    //     'first': [2, 4],
-    //     'second': [null, 4],
-    //   },
-    //   'E/G': {
-    //     'third': [null, 1],
-    //     'fourth': [null, 1, 3],
-    //   },
-    //   'E': {
-    //     'third': [null, 1],
-    //   }
-    // },
-    // 'Arpeggio': {
-    //   'G': {
-    //     'first': [null, 4],
-    //     'second': [null, 4]
-    //   },
-    //   'E/G': {
-    //     'third': [null, 1]
-    //   },
-    //   'E': {
-    //     'third': [null, 1]
-    //   },
-    //   'C': {
-    //     'second': [2, null, 4],
-    //   }
-    // },
+    'Pentatonic Scale': {
+      'E/G': {
+        'third': [null, 1, 3],
+        'fourth': [null, 1, 3],
+      },
+      'E': {
+        'third': [null, 1, 3],
+      }
+    },
+    '7th Arpeggio': {
+      'G': {
+        'first': [null, 4],
+        'second': [null, 4],
+      },
+      'E/G': {
+        'third': [null, 1],
+      },
+      'E': {
+        'third': [null, 1],
+      },
+      'C': {
+        'second': [2, null, 4],
+      }
+    },
+    'Arpeggio': {
+      'G': {
+        'first': [null, 4],
+        'second': [null, 4]
+      },
+      'E/G': {
+        'third': [null, 1]
+      },
+      'E': {
+        'third': [null, 1]
+      },
+      'C': {
+        'second': [2, null, 4],
+      }
+    },
   }
 };
 
@@ -186,7 +206,7 @@ export const getScale = (root: string, quality: IScaleQuality, pattern: IScalePa
 
   const scale = {
     frets: transposeScale(baseScale.frets, getTransposeValue(root, quality)),
-    fingers: Object.assign({}, baseScale.fingers, getFingeringAdjustments(quality, pattern, getAdjustedShapeName(shape, quality)))
+    fingers: Object.assign({}, baseScale.fingers, getFingeringAdjustments(quality, pattern, shape))
   }
 
   return scale;
@@ -253,6 +273,7 @@ function getAdjustedShapeName(shape: string, quality: IScaleQuality): string {
   } else if (shape === "D") {
     minorShape = "C";
   } else {
+    console.log({shape, quality})
     throw Error('Unsupported shape calculation');
   }
   return minorShape; 
