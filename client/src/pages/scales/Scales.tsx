@@ -9,8 +9,6 @@ export default function Scales() {
   const [quality, setQuality] = useState('Major');
   const [pattern, setPattern] = useState('Scale');
 
-  const CAGED = ['C', 'A', 'A/G', 'G', 'E', 'D'];
-
   function onRootChange(e: ChangeEvent<HTMLSelectElement>) {
     setRoot(e.target.value);
   }
@@ -86,7 +84,7 @@ export default function Scales() {
             </select>
           </p>
         </div>
-        {CAGED.map(shape => {
+        {['C', 'A', 'A/G', 'G', 'E', 'D'].map(shape => {
           return (
             <div key={shape} className='item center'>
               <Scale

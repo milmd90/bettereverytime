@@ -1,7 +1,7 @@
 import './scale.css';
 import { useEffect, useState } from "react";
 import Fretboard from "../fretboard/Fretboard"
-import { getShapeName } from "../../helpers/scales";
+import { getScaleLabel } from "../../helpers/scales";
 import { getScale  } from '../../helpers/scales';
 
 export default function Scale(props: {
@@ -20,12 +20,14 @@ export default function Scale(props: {
   const [offset, setOffset] = useState(0);
 
   const rootQualityPattern = `${root} ${quality} ${pattern}`;
-  const adjustedShapeName = getShapeName(shape, quality);
+  const adjustedShapeName = getScaleLabel(shape, quality);
 
   const qualityClasses = `${quality}`.toLowerCase();
   const patternClasses = `${pattern}`.toLowerCase();
   const qualityPatternClasses = `${qualityClasses} ${patternClasses}`;
   const fretboardId = adjustedShapeName.replace('/', ' ').split(' ').join('-');
+
+  // console.log({root, quality, pattern, shape, scale});
 
   useEffect(() => {
     setScale(getScale(root, quality, pattern, shape));
