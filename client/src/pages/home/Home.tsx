@@ -20,7 +20,7 @@ function Home() {
         />}
 
         <h2>Welcome to Better Every Time!</h2>
-        <h4>Accelerate your guitar practice using these tools and lessons</h4>
+        <h4>Guitar Tools and Lessons</h4>
         <div className="home-panels home-section"> 
           <Panel
             header="Tabulator"
