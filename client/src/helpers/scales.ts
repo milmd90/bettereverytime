@@ -174,6 +174,7 @@ const fingeringAdjustments = {
       },
       'E/G': {
         'third': [null, 1],
+        'fourth': [null, null, 3],
       },
       'E': {
         'third': [null, 1],
