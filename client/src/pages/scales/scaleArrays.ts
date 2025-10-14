@@ -1,5 +1,19 @@
-export const scales = {
-  'C Shape': {
+import { getTransposeValue, transposeScale } from "../../helpers/scales";
+
+export const getScale = (root: string, quality: string, pattern: string, shape: string) => {
+  const baseScale = baseScales[shape]
+  if (!baseScale) throw Error('Unsupported shape');
+
+  const scale = {
+    frets: transposeScale(baseScale.frets, getTransposeValue(root, quality)),
+    fingers: baseScale.fingers
+  }
+
+  return scale;
+}
+
+export const baseScales = {
+  'C': {
     frets: {
       'first': [2, 3, 5],
       'second': [2, 3, 5],
@@ -17,7 +31,7 @@ export const scales = {
       'sixth': [1, 2, 4]
     }
   },
-  'A Shape': {
+  'A': {
     frets: {
       'first': [5, 7],
       'second': [5, 7, 8],
@@ -35,7 +49,7 @@ export const scales = {
       'sixth': [2, 4]
     }
   },
-  'A/G Shape': {
+  'A/G': {
     frets: {
       'first': [7, 9, 10],
       'second': [7, 8, 10],
@@ -53,7 +67,7 @@ export const scales = {
       'sixth': [1, 2, 4]
     }
   },
-  'G Shape': {
+  'G': {
     frets: {
       'first': [7, 9, 10],
       'second': [7, 8, 10],
@@ -71,7 +85,7 @@ export const scales = {
       'sixth': [1, 3, 4]
     }
   },
-  'E Shape': {
+  'E': {
     frets: {
       'first': [9, 10, 12],
       'second': [10, 12],
@@ -89,7 +103,7 @@ export const scales = {
       'sixth': [1, 2, 4]
     }
   },
-  'D Shape': {
+  'D': {
     frets: {
       'first': [12, 14, 15],
       'second': [12, 14, 15],
