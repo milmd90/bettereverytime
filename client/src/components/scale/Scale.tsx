@@ -1,13 +1,13 @@
 import './scale.css';
 import { useEffect, useState } from "react";
 import Fretboard from "../fretboard/Fretboard"
-import { getScaleLabel } from "../../helpers/scales";
-import { getScale  } from '../../helpers/scales';
+import { getScale, getScaleLabel } from "../../helpers/scales";
+import { IScalePattern, IScaleQuality } from '../../helpers/common';
 
 export default function Scale(props: {
   root: string,
-  quality: string,
-  pattern: string,
+  quality: IScaleQuality,
+  pattern: IScalePattern,
   shape: string,
 }) {
   const {

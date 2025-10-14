@@ -1,4 +1,4 @@
-import { IScale, strings } from "./common";
+import { IScale, IScalePattern, IScaleQuality, strings } from "./common";
 import { pitchDifference } from '../helpers/pitchTones';
 
 const baseScales = {
@@ -180,7 +180,7 @@ const fingeringAdjustments = {
   }
 };
 
-export const getScale = (root: string, quality: string, pattern: string, shape: string) => {
+export const getScale = (root: string, quality: IScaleQuality, pattern: IScalePattern, shape: string) => {
   const baseScale = baseScales[shape];
   if (!baseScale) throw Error('Unsupported shape');
 
@@ -192,7 +192,7 @@ export const getScale = (root: string, quality: string, pattern: string, shape: 
   return scale;
 }
 
-function getFingeringAdjustments(quality: string, pattern: string, shape: string) {
+function getFingeringAdjustments(quality: IScaleQuality, pattern: IScalePattern, shape: string) {
   const qualityAdjArr = fingeringAdjustments[quality];
   if (!qualityAdjArr) return {};
   const patternAdjArr = qualityAdjArr[pattern];
@@ -229,12 +229,12 @@ function getMinScaleFretValue(scale: IScale): number {
   return Math.min(...fretValues);
 }
 
-function getTransposeValue(key: string, quality: string): number {
+function getTransposeValue(key: string, quality: IScaleQuality): number {
   const value = pitchDifference('D', key);
   return quality.includes('Minor') ? value + 3 : value;
 }
 
-function getAdjustedShapeName(shape: string, quality: string): string {
+function getAdjustedShapeName(shape: string, quality: IScaleQuality): string {
   if (quality === "Major") {
     return shape;
   }
@@ -258,6 +258,6 @@ function getAdjustedShapeName(shape: string, quality: string): string {
   return minorShape; 
 }
 
-export function getScaleLabel(shape: string, quality: string): string {
+export function getScaleLabel(shape: string, quality: IScaleQuality): string {
   return `${getAdjustedShapeName(shape, quality)} ${quality} Shape`; 
 }

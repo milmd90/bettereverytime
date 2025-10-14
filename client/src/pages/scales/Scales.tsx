@@ -2,12 +2,13 @@ import './scales.css';
 import { ChangeEvent, useState } from 'react';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Scale from '../../components/scale/Scale';
+import { IScalePattern, IScaleQuality } from '../../helpers/common';
 
 export default function Scales() {
   const [root, setRoot] = useState('D');
   const [dropdownValue, setDropdownValue] = useState('major');
-  const [quality, setQuality] = useState('Major');
-  const [pattern, setPattern] = useState('Scale');
+  const [quality, setQuality] = useState<IScaleQuality>('Major');
+  const [pattern, setPattern] = useState<IScalePattern>('Scale');
 
   function onRootChange(e: ChangeEvent<HTMLSelectElement>) {
     setRoot(e.target.value);
@@ -19,15 +20,13 @@ export default function Scales() {
 
     setQuality(patternValue.includes('major') ? 'Major' : 'Minor');
 
-    let pattern = '';
+    let pattern: IScalePattern = 'Scale';
     if (patternValue.includes('penta')) {
       pattern = 'Pentatonic Scale';
     } else if (patternValue.includes('arp')) {
       pattern = 'Arpeggio';
     } else if (patternValue.includes('7')) {
-      pattern = 'Seventh Arpeggio';
-    } else {
-      pattern = 'Scale';
+      pattern = '7th Arpeggio';
     }
     setPattern(pattern);
   }
