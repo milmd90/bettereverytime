@@ -123,7 +123,7 @@ const fingeringAdjustments = {
         'third': [null, 1, 3],
       }
     },
-    'Seventh Arpeggio': {
+    '7th Arpeggio': {
       'A': {
         'first': [2],
         'second': [null, 4],
