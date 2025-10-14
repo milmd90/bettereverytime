@@ -1,8 +1,8 @@
 import './scale.css';
 import { useEffect, useState } from "react";
 import Fretboard from "../fretboard/Fretboard"
-import { getShapeName, getTransposeValue, transposeScale } from "../../helpers/scales";
-import { getScale  } from '../../pages/scales/scaleArrays';
+import { getShapeName } from "../../helpers/scales";
+import { getScale  } from '../../helpers/scales';
 
 export default function Scale(props: {
   root: string,
