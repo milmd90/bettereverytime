@@ -44,10 +44,10 @@
   padding: 6px 0px 6px 25px;
 }
 
-.menu-folder-content .custom-link {
+#menu .menu-folder-content .custom-link {
   padding-left: 45px;
 }
-.menu-folder-content .menu-folder-content .custom-link {
+#menu .menu-folder-content .menu-folder-content .custom-link {
   padding-left: 65px;
 }
 
