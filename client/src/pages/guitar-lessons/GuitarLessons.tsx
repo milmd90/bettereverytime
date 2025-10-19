@@ -9,7 +9,7 @@ function GuitarLessons(): React.ReactElement {
       <h2>Guitar Lessons</h2>
       <div className='column narrow'>
         <div className='item left'>
-          <h3 id='table-of-contents'>
+          <h3>
             Table of Contents
           </h3>
           <ul>
@@ -73,9 +73,11 @@ function GuitarLessons(): React.ReactElement {
           {getGuitarLessonHeader('Introduction')}
           <p>
             Welcome to Better Every Time guitar lessons!
-            These lessons assume no prior guitar experience, but progress quickly.
-            They also require some understanding of music theory.
-            If any of the music theory concepts here are unfamiliar to you, please reference the music theory lessons linked below.
+            These free lessons start from the very beginning 
+              and cover all the fundamentals you need to become a proficient guitarist.
+            These lessons do assume a basic understanding of music theory.
+            If any of the music theory concepts here are unfamiliar to you, 
+              you may reference the music theory lessons.
           </p>
           <div className='lesson-links'>
             <Link className="center" to={`/music-theory`}>
@@ -88,31 +90,43 @@ function GuitarLessons(): React.ReactElement {
           <div className='row'> 
             <div className='column'>
               <p>
-                TODO: replace ai generated text with real content
-
-                Here is a basic diagram of a guitar and its parts.
-
-                Body - the large, hollow part of the guitar that amplifies the sound produced by the strings.
-                Neck - the long, thin part of the guitar that extends from the body to the headstock.
-
-                Strings - typically six in number, these are stretched over the guitar and produce sound when plucked or strummed.
-
-                Frets - metal strips embedded along the neck that divide it into fixed segments.
-                Fretboard - the front surface of the neck where the strings are pressed down to create different notes.
-
-                Headstock - the top part of the guitar where the tuning pegs are located.
-                Tuning pegs - used to tune the guitar by tightening or loosening the strings.
-                Saddle - a small piece on the bridge that supports the strings at the body end of the guitar.
-
-                Nut - a small piece that supports the strings at the headstock end of the guitar.
-                Bridge - a piece on the body that anchors the strings and transmits their vibrations to the body.
-
-                Sound Hole - an opening in acoustic guitars that helps project the sound.
+                Here is a rough diagram of the anatomy of a guitar.
+                There are two main sections of the guitar: the body and the neck.
+                The body is the large, hollow part of the guitar which amplifies the sound produced by the strings.
+                The neck is the long, thin part of the guitar, where we can control the pitch of the strings.
+              </p>
+              <p>
+                Stretched across the front of the guitar are six strings, each producing a different pitch when plucked.
+                Each string is connected to the guitar at two points: the bridge and the tuning pegs (or tuners).
+                The bridge anchors the strings and transmits their vibrations to the body.
+                The tuning pegs, located at the top of the neck is the headstock,
+                  are used to tune the guitar by tightening or loosening the strings.
               </p>
             </div>
             <img className="diagram desktop" src='/images/diagrams/guitar-anatomy.png' alt='labelled guitar diagram' />
           </div>
           <img className="diagram mobile" src='/images/diagrams/guitar-anatomy.png' alt='labelled guitar diagram' />
+              <p>
+                While the bridge and tuners connect the strings to the guitar, 
+                  there are two other components that allow the strings vibrate freely: the saddle and the nut.
+                The saddle is a small straight piece on the bridge that supports the strings at the body end of the guitar.
+                The nut is a similar piece on the neck with shallow slits for the strings to sit.
+                When we pluck an open string, it vibrates freely between the nut and the saddle.
+              </p>
+              <p>
+                Under the strings along the neck of the guitar is the fretboard.
+                The fretboard consists of metal strips embedded along the neck called frets.
+                By pressing a string down behind a fret, that string will now vibrate between that fret and the saddle.
+                Changing the length of the vibrating portion of the string changes its pitch. 
+                The higher up the neck we press, the higher the pitch when the string is plucked.
+              </p>
+              <p>
+                There are two main types of guitars: acoustic and electric.
+                Acoustic guitars have a hollow body that amplifies the sound of the strings naturally.
+                The hole in the body used to amplify the sound is called (not surpisingly) the soundhole.
+                Electric guitars on the other hand, have a solid body and use electronic pickups to capture the string vibrations 
+                  and amplify them through an external amplifier.
+              </p>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('Reading Tabs')}

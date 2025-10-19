@@ -1,7 +1,16 @@
+.lesson ul {
+  font-size: 13pt;
+}
+
 .lesson img {
   width: 100%;
   padding-top: 24px;
   padding-bottom: 32px;
+}
+
+.row img.diagram {
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .diagram {
@@ -16,14 +25,9 @@
   padding-left: 20px;
 }
 
-.row .diagram img {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
 .lesson-links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 10px;
+  gap: 6px;
+  padding-top: 6px;
 }

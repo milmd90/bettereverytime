@@ -11,7 +11,7 @@ function CustomLink(props: {
   if (props.to.includes('#')) {
     return (
       <HashLink 
-        className={`custom-link ${props.className}`} 
+        className={`custom-link ${props.className || ''}`} 
         to={props.to} 
         onClick={props.onClick} 
         scroll={customScroll} 
