@@ -1,6 +1,14 @@
 import { HashLink } from "react-router-hash-link";
 
-export const getSectionHeader = (title: string) => {
+export const getMusicTheoryHeader = (title: string) => {
+  return getSectionHeader('music-theory', title);
+}
+
+export const getGuitarLessonHeader = (title: string) => {
+  return getSectionHeader('guitar-lessons', title);
+}
+
+export const getSectionHeader = (section: string, title: string) => {
   const id = title.toLowerCase()
     .replace(/\s+/g, '-')
     .replace(/[.!?\\]/g, '');
@@ -8,7 +16,7 @@ export const getSectionHeader = (title: string) => {
   return (
     // Use HashLink to allow smooth scrolling to the section
     <h4 id={id}>
-      <HashLink to={`/music-theory#${id}`} scroll={customScroll} >
+      <HashLink to={`/${section}#${id}`} scroll={customScroll} >
         {title}
       </HashLink>
     </h4>

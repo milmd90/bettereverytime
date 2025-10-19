@@ -1,6 +1,6 @@
 import './guitar-lessons.css';
 import { Link } from 'react-router-dom';
-import { getSectionHeader } from '../../helpers/page';
+import { getGuitarLessonHeader } from '../../helpers/page';
 
 function GuitarLessons(): React.ReactElement {
   return (
@@ -39,7 +39,7 @@ function GuitarLessons(): React.ReactElement {
           </ul>
         </div>
         <div className='item left'>
-        {getSectionHeader('Guitar Anatomy')}
+        {getGuitarLessonHeader('Guitar Anatomy')}
           <div className='row'> 
             <div className='column'>
               <p>
@@ -54,7 +54,7 @@ function GuitarLessons(): React.ReactElement {
           </div>
         </div>
         <div className='item left'>
-          {getSectionHeader('Reading Tabs')}
+          {getGuitarLessonHeader('Reading Tabs')}
           <p>
             Tabs are just another way of writing music. 
             With tabs, each line represents a string. 
@@ -65,37 +65,37 @@ function GuitarLessons(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Playing Notes')}
+          {getGuitarLessonHeader('Playing Notes')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Major Scale')}
+          {getGuitarLessonHeader('Major Scale')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Minor Scale')}
+          {getGuitarLessonHeader('Minor Scale')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Pentatonic Scale')}
+          {getGuitarLessonHeader('Pentatonic Scale')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Open Chords')}
+          {getGuitarLessonHeader('Open Chords')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Barre Chords')}
+          {getGuitarLessonHeader('Barre Chords')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('CAGED System')}
+          {getGuitarLessonHeader('CAGED System')}
           <p>
           </p>
         </div>
