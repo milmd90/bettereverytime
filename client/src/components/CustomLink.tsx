@@ -3,20 +3,30 @@ import { HashLink } from 'react-router-hash-link';
 import { customScroll } from './lesson/lesson';
 
 function CustomLink(props: {
+  className?: string,
   title: string,
   to: string,
   onClick?: () => void,
 }) {
   if (props.to.includes('#')) {
     return (
-      <HashLink to={props.to} className='custom-link' onClick={props.onClick} scroll={customScroll} >
+      <HashLink 
+        className={`custom-link ${props.className}`} 
+        to={props.to} 
+        onClick={props.onClick} 
+        scroll={customScroll} 
+      >
         {props.title}
       </HashLink>
     );
   } else {
     // If no hash, use Link
     return (
-      <Link to={props.to} className='custom-link' onClick={props.onClick}>
+      <Link 
+        className={`custom-link ${props.className}`} 
+        to={props.to} 
+        onClick={props.onClick}
+      >
         {props.title}
       </Link>
     );

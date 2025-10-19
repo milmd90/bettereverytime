@@ -151,12 +151,16 @@ function GuitarLessons(): React.ReactElement {
             Practicings songs and riffs is a great way to improve your guitar skills...
           </p>
           <div className='lesson-links'>
-            <Link className="center" to={`/scales?page=major-scale`}>
-              Practice major scale patterns
-            </Link>
-            <Link className="center" to={`/music-theory#major-scale`}>
-              Click here to learn about the major scale
-            </Link>
+            <CustomLink 
+              className="center" 
+              to={`/scales?page=major-scale`}
+              title={'Practice major scale patterns'}
+            />
+            <CustomLink 
+              className="center" 
+              to={`/music-theory#major-scale`}
+              title={'Click here to learn about the major scale'}
+            />
           </div>
         </div>
         <div className='item left'>
@@ -165,12 +169,16 @@ function GuitarLessons(): React.ReactElement {
             Here is the text
           </p>
           <div className='lesson-links'>
-            <Link className="center" to={`/scales?page=minor-scale`}>
-              Practice minor scale patterns
-            </Link>
-            <Link className="center" to={`/music-theory#minor-scale`}>
-              Click here to learn about the minor scale
-            </Link>
+            <CustomLink 
+              className="center" 
+              to={`/scales?page=minor-scale`}
+              title='Practice minor scale patterns'
+            />
+            <CustomLink 
+              className="center" 
+              to={`/music-theory#minor-scale`}
+              title='Click here to learn about the minor scale'
+            />
           </div>
         </div>
         <div className='item left'>
@@ -179,12 +187,16 @@ function GuitarLessons(): React.ReactElement {
             Here is the text
           </p>
           <div className='lesson-links'>
-            <Link className="center" to={`/scales?page=minor-pentatonic`}>
-              Practice pentatonic scale patterns
-            </Link>
-            <Link className="center" to={`/music-theory#pentatonic`}>
-              Click here to learn about the pentatonic scale
-            </Link>
+            <CustomLink 
+              className="center" 
+              to={`/scales?page=minor-pentatonic`}
+              title='Practice pentatonic scale patterns'
+            />
+            <CustomLink 
+              className="center" 
+              to={`/music-theory#pentatonic`}
+              title='Click here to learn about the pentatonic scale'
+            />
           </div>
         </div>
         <div className='item left'>
