@@ -45,11 +45,6 @@ function Menu(props: {
           onClick={props.onClick}
         />
         <MenuItem
-          title='Playing Notes'
-          to='/guitar-lessons#playing-notes'
-          onClick={props.onClick}
-        />
-        <MenuItem
           title='Major Scale'
           to='/guitar-lessons#major-scale'
           onClick={props.onClick}

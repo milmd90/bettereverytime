@@ -1,6 +1,7 @@
 import './guitar-lessons.css';
 import { Link } from 'react-router-dom';
 import { getGuitarLessonHeader } from '../../helpers/page';
+// import Scale from '../../components/scale/Scale';
 
 function GuitarLessons(): React.ReactElement {
   return (
@@ -15,7 +16,6 @@ function GuitarLessons(): React.ReactElement {
             <li><a href='#introduction'>Introduction</a></li>
             <li><a href='#guitar-anatomy'>Guitar Anatomy</a></li>
             <li><a href='#reading-tabs'>Reading Tabs</a></li>
-            <li><a href='#playing-notes'>Playing Notes</a></li>
             <li><a href='#major-scale'>Major Scale</a></li>
             <li><a href='#minor-scale'>Minor Scale</a></li>
             <li><a href='#penta-scale'>Pentatonic Scale</a></li>
@@ -31,8 +31,8 @@ function GuitarLessons(): React.ReactElement {
           <p>
             Welcome to Better Every Time guitar lessons!
             These lessons assume no prior guitar experience, but progress quickly.
-            Additionally, they do require some understanding of music theory.
-            If any of the music theory concepts here are unfamiliar to you, please refer to the music theory lessons for learn more.
+            They also require some understanding of music theory.
+            If any of the music theory concepts here are unfamiliar to you, please reference the music theory lessons linked below.
           </p>
           <p>
             <Link className="center" to={`/music-theory`}>
@@ -74,42 +74,32 @@ function GuitarLessons(): React.ReactElement {
         <div className='item left'>
           {getGuitarLessonHeader('Reading Tabs')}
           <p>
-            Tabs are just another way of writing music. 
-            With tabs, each line represents a string. 
-            Each number represents a note played on that fret. 
+            Tabs are just one of many ways to write music. 
+            When reading tabs, each line represents a string on the guitar. 
+            Each number on these lines represent a note to play where the number is the fret to hold.
             While tabs don't have all the information sheet music does, they are easy to read and write. 
-            There are tons of sites where people post tabs to popular music.  
-            Frankly, this is about as much music theory as you need to jam! If all you can do is read tabs, you are in pretty good shape.
+            Due to their ease of use, tabs are often the prefered way to write guitar music.
+            For this reason, I will primarily use tabs throughout these lessons.
           </p>
-        </div>
-        <div className='item left'>
-          {getGuitarLessonHeader('Playing Notes')}
+          <p className='monospace'>
+            e|----------------------| <br/>
+            B|----------------------| <br/>
+            G|-----------0----------| <br/>
+            D|-------0-2---2-0------| <br/>
+            A|---0-2-----------2-0--| <br/>
+            E|-3-------------------3| <br/>
+          </p>
           <p>
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
+            Above is an example of a simple guitar tab.
+            Start by playing the 3rd fret on the low E string (6th string).
+            Next, play the open A string (5th string), followed by the 2nd fret on the A string.
+            Continue following the tab in this manner until all notes are played.
+          </p>
+          <p>
+            While this might take some time to get used to, with practice you'll be able to read tabs quickly and easily!
+            Once you are ready, I recommend you visit one of the many sites where musicians share tabs.
+            A great place to start is <a href='https://www.ultimate-guitar.com/' target='_blank' rel='noreferrer'> Ultimate Guitar</a>.
+            Search for a few of your favorite songs and try playing along using the tabs provided!
           </p>
         </div>
         <div className='item left'>
@@ -141,6 +131,20 @@ function GuitarLessons(): React.ReactElement {
             s dfgs dfgsdf
             gsd sdgfdsgdsf
           </p>
+          {/* <Scale
+            root={root} 
+            quality={quality} 
+            pattern={pattern} 
+            shape={shape} 
+          /> */}
+          <p>
+            <Link className="center" to={`/scales?pattern=major`}>
+              Practice the major scale patterns
+            </Link>
+            <Link className="center" to={`/music-theory#major-scale`}>
+              Click here to learn more about the major scale
+            </Link>
+          </p>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('Minor Scale')}
@@ -170,6 +174,11 @@ function GuitarLessons(): React.ReactElement {
             sdf sdf gdsf g sdfgs dfg
             s dfgs dfgsdf
             gsd sdgfdsgdsf
+          </p>
+          <p>
+            <Link className="center" to={`/music-theory#minor-scale`}>
+              Click here to learn more about the minor scale
+            </Link>
           </p>
         </div>
         <div className='item left'>
