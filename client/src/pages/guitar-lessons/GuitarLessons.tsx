@@ -1,6 +1,7 @@
 import './guitar-lessons.css';
 import { Link } from 'react-router-dom';
 import { getGuitarLessonHeader } from '../../helpers/page';
+import CustomLink from '../../components/CustomLink';
 
 function GuitarLessons(): React.ReactElement {
   return (
@@ -12,7 +13,12 @@ function GuitarLessons(): React.ReactElement {
             Table of Contents
           </h4>
           <ul>
-            <li><a href='#introduction'>Introduction</a></li>
+            <li>
+              <CustomLink
+                title='Introduction'
+                to='/guitar-lessons#introduction'
+              />
+            </li>
             <li><a href='#guitar-anatomy'>Guitar Anatomy</a></li>
             <li><a href='#reading-tabs'>Reading Tabs</a></li>
             <li><a href='#major-scale'>Major Scale</a></li>

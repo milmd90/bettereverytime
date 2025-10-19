@@ -32,6 +32,7 @@ export const customScroll = (el) => {
   const offsetPosition = elementPosition - offset;
 
   setTimeout(() => {
+    console.log('setTimeout');
     window.scrollTo({
       top: offsetPosition,
       behavior: "smooth" // For smooth scrolling

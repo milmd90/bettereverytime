@@ -2,7 +2,7 @@ import './menu.css';
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCaretDown, faCaretRight } from '@fortawesome/free-solid-svg-icons';
-import MenuItem from './MenuItem';
+import CustomLink from '../CustomLink';
 
 export default function MenuFolder(props: {
   title: string,
@@ -20,7 +20,7 @@ export default function MenuFolder(props: {
   return (
     <div className='menu-folder'>
       <div className='menu-folder-name'>
-        <MenuItem
+        <CustomLink
           title={props.title}
           to={props.to}
           onClick={props.onClick}

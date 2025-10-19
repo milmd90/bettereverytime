@@ -1,6 +1,6 @@
 import './menu.css';
 import MenuFolder from './MenuFolder';
-import MenuItem from './MenuItem';
+import CustomLink from '../CustomLink';
 
 function Menu(props: {
   open: boolean,
@@ -9,17 +9,17 @@ function Menu(props: {
 
   return (
     <div id="menu" className={`${props.open ? 'show' : 'hide'}`}>
-      <MenuItem
+      <CustomLink
         title='Home'
         to='/'
         onClick={props.onClick}
       />
-      <MenuItem
+      <CustomLink
         title='Tabulator'
         to='/tabulator'
         onClick={props.onClick}
       />
-      <MenuItem
+      <CustomLink
         title='Guitar Scale Patterns'
         to='/scales'
         onClick={props.onClick}
@@ -29,47 +29,47 @@ function Menu(props: {
         to='/guitar-lessons'
         onClick={props.onClick}
       >
-        <MenuItem
+        <CustomLink
           title='Introduction'
           to='/guitar-lessons#introduction'
           onClick={props.onClick}
         />
-        <MenuItem
+        <CustomLink
           title='Guitar Anatomy'
           to='/guitar-lessons#guitar-anatomy'
           onClick={props.onClick}
         />
-        <MenuItem
+        <CustomLink
           title='Reading Tabs'
           to='/guitar-lessons#reading-tabs'
           onClick={props.onClick}
         />
-        <MenuItem
+        <CustomLink
           title='Major Scale'
           to='/guitar-lessons#major-scale'
           onClick={props.onClick}
         />
-        <MenuItem
+        <CustomLink
           title='Minor Scale'
           to='/guitar-lessons#minor-scale'
           onClick={props.onClick}
         />
-        <MenuItem
+        <CustomLink
           title='Pentatonic Scale'
           to='/guitar-lessons#pentatonic-scale'
           onClick={props.onClick}
         />
-        <MenuItem
+        <CustomLink
           title='Open Chords'
           to='/guitar-lessons#open-chords'
           onClick={props.onClick}
         />
-        <MenuItem
+        <CustomLink
           title='Barre Chords'
           to='/guitar-lessons#barre-chords'
           onClick={props.onClick}
         />
-        <MenuItem
+        <CustomLink
           title='CAGED System'
           to='/guitar-lessons#caged-system'
           onClick={props.onClick}
@@ -85,32 +85,32 @@ function Menu(props: {
           to='/music-theory#sound'
           onClick={props.onClick}
         >
-          <MenuItem
+          <CustomLink
             title='Sound'
             to='/music-theory#sound'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Pitch'
             to='/music-theory#pitch'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Notes'
             to='/music-theory#notes'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Octaves'
             to='/music-theory#octaves'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Intervals'
             to='/music-theory#intervals'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Harmonic Equivalence'
             to='/music-theory#harmonic-equivalence'
             onClick={props.onClick}
@@ -121,52 +121,52 @@ function Menu(props: {
           to='/music-theory#chromatic-scale'
           onClick={props.onClick}
         >
-          <MenuItem
+          <CustomLink
             title='Chromatic Scale'
             to='/music-theory#chromatic-scale'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Major Scale'
             to='/music-theory#major-scale'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='More Intervals'
             to='/music-theory#more-intervals'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Sheet Music'
             to='/music-theory#sheet-music'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Key'
             to='/music-theory#key'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Why C major?'
             to='/music-theory#why-c-major'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Exploring of Keys'
             to='/music-theory#exploring-other-keys'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Circle of Fifths'
             to='/music-theory#circle-of-fifths'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Minor Scale'
             to='/music-theory#minor-scale'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Relative Minor'
             to='/music-theory#relative-minor'
             onClick={props.onClick}
@@ -177,39 +177,39 @@ function Menu(props: {
           to='/music-theory#chords'
           onClick={props.onClick}
         >
-          <MenuItem
+          <CustomLink
             title='Chords'
             to='/music-theory#chords'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Minor Chords'
             to='/music-theory#minor-chords'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Diatonic Chords'
             to='/music-theory#diatonic-chords'
             onClick={props.onClick}
           />
-          <MenuItem
+          <CustomLink
             title='Seventh Chords'
             to='/music-theory#seventh-chords'
             onClick={props.onClick}
           />
-          {/* <MenuItem
+          {/* <CustomLink
             title='Roman Numeral System'
             to='/music-theory#roman-numerals'
             onClick={props.onClick}
           /> */}
-          {/* <MenuItem
+          {/* <CustomLink
             title='Chord Progressions'
             to='/music-theory#chord-progressions'
             onClick={props.onClick}
           /> */}
         </MenuFolder>
       </MenuFolder>
-      <MenuItem
+      <CustomLink
         title='About'
         to='/about'
         onClick={props.onClick}

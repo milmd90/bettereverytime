@@ -38,19 +38,20 @@
   flex-direction: column;
 }
 
-.menu-item {
+#menu .custom-link {
   font-size: 15pt;
   width: 100%;
   padding: 6px 0px 6px 25px;
 }
 
-.menu-folder-content .menu-item {
+.menu-folder-content .custom-link {
   padding-left: 45px;
 }
-.menu-folder-content .menu-folder-content .menu-item {
+.menu-folder-content .menu-folder-content .custom-link {
   padding-left: 65px;
 }
-.menu-folder-name:hover,
-.menu-item:hover {
+
+#menu .menu-folder-name:hover,
+#menu .custom-link:hover {
   background: #888;
 }
