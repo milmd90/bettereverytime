@@ -145,7 +145,3 @@ export default function Scales() {
     </div>
   );
 }
-
-function isinstance(paramQuality: string, IScalePattern: any) {
-  throw new Error('Function not implemented.');
-}
