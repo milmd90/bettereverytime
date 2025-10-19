@@ -1,7 +1,6 @@
 import './guitar-lessons.css';
 import { Link } from 'react-router-dom';
 import { getGuitarLessonHeader } from '../../helpers/page';
-// import Scale from '../../components/scale/Scale';
 
 function GuitarLessons(): React.ReactElement {
   return (
@@ -34,11 +33,11 @@ function GuitarLessons(): React.ReactElement {
             They also require some understanding of music theory.
             If any of the music theory concepts here are unfamiliar to you, please reference the music theory lessons linked below.
           </p>
-          <p>
+          <div className='lesson-links'>
             <Link className="center" to={`/music-theory`}>
-              Click here to learn more about music theory!
+              Click here to learn about music theory
             </Link>
-          </p>
+          </div>
         </div>
         <div className='item left'>
         {getGuitarLessonHeader('Guitar Anatomy')}
@@ -99,206 +98,67 @@ function GuitarLessons(): React.ReactElement {
             While this might take some time to get used to, with practice you'll be able to read tabs quickly and easily!
             Once you are ready, I recommend you visit one of the many sites where musicians share tabs.
             A great place to start is <a href='https://www.ultimate-guitar.com/' target='_blank' rel='noreferrer'> Ultimate Guitar</a>.
-            Search for a few of your favorite songs and try playing along using the tabs provided!
+            Search for a few of your favorite songs and try playing along!
           </p>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('Major Scale')}
           <p>
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
+            Practicings songs and riffs is a great way to improve your guitar skills...
           </p>
-          {/* <Scale
-            root={root} 
-            quality={quality} 
-            pattern={pattern} 
-            shape={shape} 
-          /> */}
-          <p>
-            <Link className="center" to={`/scales?pattern=major`}>
-              Practice the major scale patterns
+          <div className='lesson-links'>
+            <Link className="center" to={`/scales?page=major-scale`}>
+              Practice major scale patterns
             </Link>
             <Link className="center" to={`/music-theory#major-scale`}>
-              Click here to learn more about the major scale
+              Click here to learn about the major scale
             </Link>
-          </p>
+          </div>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('Minor Scale')}
           <p>
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
+            Here is the text
           </p>
-          <p>
-            <Link className="center" to={`/music-theory#minor-scale`}>
-              Click here to learn more about the minor scale
+          <div className='lesson-links'>
+            <Link className="center" to={`/scales?page=minor-scale`}>
+              Practice minor scale patterns
             </Link>
-          </p>
+            <Link className="center" to={`/music-theory#minor-scale`}>
+              Click here to learn about the minor scale
+            </Link>
+          </div>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('Pentatonic Scale')}
           <p>
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
+            Here is the text
           </p>
+          <div className='lesson-links'>
+            <Link className="center" to={`/scales?page=minor-penta`}>
+              Practice pentatonic scale patterns
+            </Link>
+            <Link className="center" to={`/music-theory#pentatonic`}>
+              Click here to learn about the pentatonic scale
+            </Link>
+          </div>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('Open Chords')}
           <p>
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
+            Here is the text
           </p>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('Barre Chords')}
           <p>
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
+            Here is the text
           </p>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('CAGED System')}
           <p>
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
-            Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
-            ds gs dsfg dsfg
-            sdf sdf gdsf g sdfgs dfg
-            s dfgs dfgsdf
-            gsd sdgfdsgdsf
+            Here is the text
           </p>
         </div>
       </div>

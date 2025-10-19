@@ -1,31 +1,41 @@
 import './scales.css';
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useEffect, useState } from 'react';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Scale from '../../components/scale/Scale';
 import { IScalePattern, IScaleQuality } from '../../helpers/common';
+import { useSearchParams } from 'react-router-dom';
 
 export default function Scales() {
+  const [searchParams] = useSearchParams();
   const [root, setRoot] = useState('D');
-  const [dropdownValue, setDropdownValue] = useState('major');
+  const [dropdownValue, setDropdownValue] = useState('major-scale');
   const [quality, setQuality] = useState<IScaleQuality>('Major');
   const [pattern, setPattern] = useState<IScalePattern>('Scale');
+
+  useEffect(() => {
+    const page = searchParams.get('page');
+    handleDropdownChange(page || 'major-scale');
+  }, [searchParams]);
 
   function onRootChange(e: ChangeEvent<HTMLSelectElement>) {
     setRoot(e.target.value);
   }
 
   function onDropdownChange(e: ChangeEvent<HTMLSelectElement>) {
-    const patternValue = e.target.value;
-    setDropdownValue(patternValue);
+    handleDropdownChange(e.target.value);
+  }
 
-    setQuality(patternValue.includes('major') ? 'Major' : 'Minor');
+  function handleDropdownChange(dropdownValue: string) {
+    setDropdownValue(dropdownValue);
+
+    setQuality(dropdownValue.includes('major') ? 'Major' : 'Minor');
 
     let pattern: IScalePattern = 'Scale';
-    if (patternValue.includes('penta')) {
+    if (dropdownValue.includes('penta')) {
       pattern = 'Pentatonic Scale';
-    } else if (patternValue.includes('arp')) {
+    } else if (dropdownValue.includes('arp')) {
       pattern = 'Arpeggio';
-    } else if (patternValue.includes('7')) {
+    } else if (dropdownValue.includes('7')) {
       pattern = '7th Arpeggio';
     }
     setPattern(pattern);
@@ -72,11 +82,11 @@ export default function Scales() {
               <option value='G#'>G#</option>
             </select> &nbsp; 
             <select className='pattern' onChange={onDropdownChange} value={dropdownValue}>
-              <option value='major'>Major Scale</option>
+              <option value='major-scale'>Major Scale</option>
               <option value='major-penta'>Major Pentatonic Scale</option>
               <option value='major-7'>Major 7th Arpeggio</option>
               <option value='major-arp'>Major Arpeggio</option>
-              <option value='minor'>Minor Scale</option>
+              <option value='minor-scale'>Minor Scale</option>
               <option value='minor-penta'>Minor Pentatonic</option>
               <option value='minor-7'>Minor 7th Arpeggio</option>
               <option value='minor-arp'>Minor Arpeggio</option>
@@ -134,4 +144,8 @@ export default function Scales() {
       </div>
     </div>
   );
+}
+
+function isinstance(paramQuality: string, IScalePattern: any) {
+  throw new Error('Function not implemented.');
 }

@@ -29,6 +29,7 @@ import {
   UserPage
 } from './pages/index.ts';
 import OutsideClickHandler from './components/OutsideClickHandler.tsx';
+import ScrollToTop from './components/ScrollToTop.ts';
 
 const httpLink = createHttpLink({
   uri: '/graphql',
@@ -75,6 +76,7 @@ function App() {
               />
             </OutsideClickHandler>
             <div className='app-page'>
+              <ScrollToTop />
               <Routes>
                 <Route
                   path="/"

@@ -88,6 +88,10 @@ p a {
   display: contents;
 }
 
+ul {
+  margin: 0;
+}
+
 /* General formating */
 #app {
   display: flex;
@@ -149,6 +153,13 @@ p a {
 
 .item {
   padding-bottom: 20px;
+}
+
+.lesson-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
 }
 
 /* image css mobile first */
