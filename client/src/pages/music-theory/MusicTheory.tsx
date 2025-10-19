@@ -245,9 +245,9 @@ function MusicTheory(): React.ReactElement {
                 Since G major has only one sharp, C and G share 6 of 7 pitches.
               </p>
             </div>
-            <img className="circle-of-fifths-diagram desktop" src="/images/diagrams/circle-of-fifths.png" alt="circle-of-fifths"></img>
+            <img className="diagram desktop" src="/images/diagrams/circle-of-fifths.png" alt="circle-of-fifths"></img>
           </div>
-          <img className="circle-of-fifths-diagram mobile" src="/images/diagrams/circle-of-fifths.png" alt="circle-of-fifths"></img>
+          <img className="diagram mobile" src="/images/diagrams/circle-of-fifths.png" alt="circle-of-fifths"></img>
         </div>
         <div className='item left'>
           {getMusicTheoryHeader('Minor Scale')} 

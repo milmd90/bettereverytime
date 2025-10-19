@@ -31,8 +31,11 @@ export const customScroll = (el) => {
   const elementPosition = elementRect - bodyRect;
   const offsetPosition = elementPosition - offset;
 
-  window.scrollTo({
-    top: offsetPosition,
-    behavior: "smooth" // For smooth scrolling
-  });
+  setTimeout(() => {
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: "smooth" // For smooth scrolling
+    });
+  }, 10);
+  //Delay to allow time for the page to render images before scrolling
 };
