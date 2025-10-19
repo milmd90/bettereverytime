@@ -166,6 +166,10 @@ a {
   justify-content: right;
 }
 
+.circle img {
+  border-radius: 100%;
+}
+
 .spaced {
   justify-content: space-between;
 }

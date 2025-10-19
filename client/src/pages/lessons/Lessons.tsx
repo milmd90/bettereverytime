@@ -5,11 +5,12 @@ function Lessons() {
     <div id='lessons' className="page">
       <div className='center column'>
         <h2>Music Lessons</h2>
-        <div className="panels"> 
+        <div className="panels">
           <Panel
             header="Guitar Lessons"
             description="Guitar lessons for all skill levels"
             panelImage="/images/photos/strat.jpg"
+            circle={true}
             handleClick={() => window.location.href = "/guitar-lessons"}
           />    
           <Panel

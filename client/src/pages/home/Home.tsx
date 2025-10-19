@@ -32,13 +32,14 @@ function Home() {
             description="Visualize guitar scales and arpeggios"
             panelImage="/images/screenshots/scale.png"
             handleClick={() => window.location.href = "/scales"}
-          />     
+          />
           <Panel
             header="Music Lessons"
             description="Guitar and music theory lessons"
-            panelImage="/images/photos/strat.jpg"
+            panelImage="/images/music-theory/circle-of-fifths.png"
+            circle={true}
             handleClick={() => window.location.href = "/lessons"}
-          />     
+          />
           <Panel
             header="About"
             description="Hello fellow person!"
