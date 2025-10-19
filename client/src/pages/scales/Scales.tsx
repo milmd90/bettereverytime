@@ -48,9 +48,9 @@ export default function Scales() {
       <h2>Guitar Scale Patterns</h2>
       <div className='column narrow'>
         <div className='item left'>
-          <h4 id='scale-overview'>
+          <h3 id='scale-overview'>
             Overview
-          </h4>
+          </h3>
           <p>
             Below are 6 common patterns for playing scales and arpeggios.
             Each colored circle shows the string and fret location of a note in the pattern.
@@ -62,7 +62,7 @@ export default function Scales() {
           </p>
         </div>
         <div className='item left'>
-          <h4>Use the dropdowns to choose your key and pattern</h4>
+          <h3>Use the dropdowns to choose your key and pattern</h3>
           <p>
             <select className='root' onChange={onRootChange} value={root}>
               <option value='Ab'>A♭</option>
@@ -111,9 +111,9 @@ export default function Scales() {
           <ColorKey showColors={true} />
         </div>
         {/* <div className='item left'> */}
-          {/* <h4 id='scale-names'>
+          {/* <h3 id='scale-names'>
             Pattern Names
-          </h4> */}
+          </h3> */}
           {/* <p>
             There are two ways to refer to each of these patterns.
             The first is by the open chord shape contained in the pattern.
@@ -133,9 +133,9 @@ export default function Scales() {
           </p> */}
         {/* </div> */}
         <div className='item left'>
-          <h4 id='scale-practice'>
+          <h3 id='scale-practice'>
             Practicing
-          </h4>
+          </h3>
           <p>
             Each one of these patterns can be used to play a major or minor scale in any key.
             Use the dropsdown above to practice these patterns in all 12 keys.

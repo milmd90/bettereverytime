@@ -9,9 +9,9 @@ function GuitarLessons(): React.ReactElement {
       <h2>Guitar Lessons</h2>
       <div className='column narrow'>
         <div className='item left'>
-          <h4 id='table-of-contents'>
+          <h3 id='table-of-contents'>
             Table of Contents
-          </h4>
+          </h3>
           <ul>
             <li>
               <CustomLink

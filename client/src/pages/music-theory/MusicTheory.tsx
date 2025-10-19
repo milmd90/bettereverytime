@@ -439,9 +439,9 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         {/* <div className='item left'>
-          <h4 id='roman-numerals'>
+          <h3 id='roman-numerals'>
             Roman Numeral System
-          </h4>
+          </h3>
           <p>
             One key aspect of diatonic chords is that follow the same pattern regardless of what key you choose.
             This 
@@ -449,9 +449,9 @@ function MusicTheory(): React.ReactElement {
           <img src='/images/diagrams/roman-numeral.png' alt='diatonic agnostic of key' />
         </div> */}
         {/* <div className='item left'>
-          <h4 id='chord-progressions'>
+          <h3 id='chord-progressions'>
             Chord Progressions
-          </h4>
+          </h3>
           <p>
           </p>
         </div> */}
@@ -465,9 +465,9 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         {/* <div className='item left'>
-          <h4 id='guitar-lessons'>
+          <h3 id='guitar-lessons'>
             Continue Learning
-          </h4>
+          </h3>
           <p>
             <Link className="center" to={`/guitar-lessons`}>
               Click here to learn about playing guitar!

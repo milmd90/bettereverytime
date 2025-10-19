@@ -15,11 +15,11 @@ export const getSectionHeader = (section: string, title: string) => {
 
   return (
     // Use HashLink to allow smooth scrolling to the section
-    <h4 id={id}>
+    <h3 id={id}>
       <HashLink to={`/${section}#${id}`} scroll={customScroll} >
         {title}
       </HashLink>
-    </h4>
+    </h3>
   );
 }
 

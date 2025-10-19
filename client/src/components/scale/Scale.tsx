@@ -62,9 +62,9 @@ export default function Scale(props: {
 
   return (
     <div className='item left'>
-      <h4 className='scale-header'>
+      <h3 className='scale-header'>
         {rootQualityPattern}: {adjustedShapeName}
-      </h4>
+      </h3>
       <div id={`${fretboardId}`} className={`pattern ${qualityPatternClasses}`}>
         <div className='scale-offset' style={{ left: offset }}>
           <Fretboard
