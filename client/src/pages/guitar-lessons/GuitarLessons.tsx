@@ -179,7 +179,7 @@ function GuitarLessons(): React.ReactElement {
             Here is the text
           </p>
           <div className='lesson-links'>
-            <Link className="center" to={`/scales?page=minor-penta`}>
+            <Link className="center" to={`/scales?page=minor-pentatonic`}>
               Practice pentatonic scale patterns
             </Link>
             <Link className="center" to={`/music-theory#pentatonic`}>

@@ -6,7 +6,7 @@ import { IScalePattern, IScaleQuality } from '../../helpers/common';
 import { useSearchParams } from 'react-router-dom';
 
 export default function Scales() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [root, setRoot] = useState('D');
   const [dropdownValue, setDropdownValue] = useState('major-scale');
   const [quality, setQuality] = useState<IScaleQuality>('Major');
@@ -22,7 +22,9 @@ export default function Scales() {
   }
 
   function onDropdownChange(e: ChangeEvent<HTMLSelectElement>) {
-    handleDropdownChange(e.target.value);
+    const page = e.target.value
+    setSearchParams({page})
+    handleDropdownChange(page);
   }
 
   function handleDropdownChange(dropdownValue: string) {
@@ -31,7 +33,7 @@ export default function Scales() {
     setQuality(dropdownValue.includes('major') ? 'Major' : 'Minor');
 
     let pattern: IScalePattern = 'Scale';
-    if (dropdownValue.includes('penta')) {
+    if (dropdownValue.includes('pentatonic')) {
       pattern = 'Pentatonic Scale';
     } else if (dropdownValue.includes('arp')) {
       pattern = 'Arpeggio';
@@ -83,11 +85,11 @@ export default function Scales() {
             </select> &nbsp; 
             <select className='pattern' onChange={onDropdownChange} value={dropdownValue}>
               <option value='major-scale'>Major Scale</option>
-              <option value='major-penta'>Major Pentatonic Scale</option>
+              <option value='major-pentatonic'>Major Pentatonic Scale</option>
               <option value='major-7'>Major 7th Arpeggio</option>
               <option value='major-arp'>Major Arpeggio</option>
               <option value='minor-scale'>Minor Scale</option>
-              <option value='minor-penta'>Minor Pentatonic</option>
+              <option value='minor-pentatonic'>Minor Pentatonic</option>
               <option value='minor-7'>Minor 7th Arpeggio</option>
               <option value='minor-arp'>Minor Arpeggio</option>
             </select>
