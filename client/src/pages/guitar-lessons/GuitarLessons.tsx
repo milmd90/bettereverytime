@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
 import './guitar-lessons.css';
+import { Link } from 'react-router-dom';
+import { getSectionHeader } from '../../helpers/page';
 
 function GuitarLessons(): React.ReactElement {
   return (
@@ -12,8 +13,8 @@ function GuitarLessons(): React.ReactElement {
           </h4>
           <p>
             Welcome to Better Every Time guitar lessons!
-            These lessons assume a basic understanding of music theory.
-            If any of these concepts are unfamiliar to you, please refer to my music theory lessons.
+            While these lessons assume no prior guitar experience, they do require some understanding of music theory.
+            If any of the music theory concepts here are unfamiliar to you, please refer to the music theory lessons for learn more.
           </p>
           <p>
             <Link className="center" to={`/music-theory`}>
@@ -34,20 +35,26 @@ function GuitarLessons(): React.ReactElement {
             <li><a href='#penta-scale'>Pentatonic Scale</a></li>
             <li><a href='#open-chords'>Open Chords</a></li>
             <li><a href='#barre-chords'>Barre Chords</a></li>
-            <li><a href='#caged'>CAGED</a></li>
+            <li><a href='#caged'>CAGED System</a></li>
           </ul>
         </div>
         <div className='item left'>
-          <h4 id='guitar-anatomy'>
-            Guitar Anatomy
-          </h4>
-          <p>
-          </p>
+        {getSectionHeader('Guitar Anatomy')}
+          <div className='row'> 
+            <div className='column'>
+              <p>
+                Here is the tes\xt. sdgs fg sdfg dfg sdfg ds
+                ds gs dsfg dsfg
+                sdf sdf gdsf g sdfgs dfg
+                s dfgs dfgsdf
+                gsd sdgfdsgdsf
+              </p>
+            </div>
+            <img src='/images/diagrams/guitar-anatomy.png' alt='labelled guitar diagram' />
+          </div>
         </div>
         <div className='item left'>
-          <h4 id='reading-tabs'>
-            Reading Tabs
-          </h4>
+          {getSectionHeader('Reading Tabs')}
           <p>
             Tabs are just another way of writing music. 
             With tabs, each line represents a string. 
@@ -58,51 +65,37 @@ function GuitarLessons(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          <h4 id='playing-notes'>
-            Playing Notes
-          </h4>
+          {getSectionHeader('Playing Notes')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          <h4 id='major-scale'>
-            Major Scale
-          </h4>
+          {getSectionHeader('Major Scale')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          <h4 id='minor-scale'>
-            Minor Scale
-          </h4>
+          {getSectionHeader('Minor Scale')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          <h4 id='penta-scale'>
-            Pentatonic Scale
-          </h4>
+          {getSectionHeader('Pentatonic Scale')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          <h4 id='open-chords'>
-            Open Chords
-          </h4>
+          {getSectionHeader('Open Chords')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          <h4 id='barre-chords'>
-            Barre Chords
-          </h4>
+          {getSectionHeader('Barre Chords')}
           <p>
           </p>
         </div>
         <div className='item left'>
-          <h4 id='caged'>
-            CAGED System
-          </h4>
+          {getSectionHeader('CAGED System')}
           <p>
           </p>
         </div>

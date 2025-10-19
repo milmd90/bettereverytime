@@ -76,7 +76,7 @@ function Menu(props: {
         />
         <MenuItem
           title='CAGED System'
-          to='/guitar-lessons#caged'
+          to='/guitar-lessons#caged-system'
           onClick={props.onClick}
         />
       </MenuFolder>
@@ -213,17 +213,6 @@ function Menu(props: {
             onClick={props.onClick}
           /> */}
         </MenuFolder>
-        {/* <MenuFolder
-          title='Timbre'
-          to='/music-theory#timbre'
-          onClick={props.onClick}
-        >
-          <MenuItem
-            title='Timbre'
-            to='/music-theory#timbre'
-            onClick={props.onClick}
-          />
-        </MenuFolder> */}
       </MenuFolder>
       <MenuItem
         title='About'

@@ -16,7 +16,7 @@ function Lessons() {
           <Panel
             header="Music Theory"
             description="Learn music theory from the very beginning"
-            panelImage="/images/music-theory/circle-of-fifths.png"
+            panelImage="/images/diagrams/circle-of-fifths.png"
             handleClick={() => window.location.href = "/music-theory"}
           />
         </div>

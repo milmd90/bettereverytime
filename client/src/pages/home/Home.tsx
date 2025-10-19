@@ -36,14 +36,14 @@ function Home() {
           <Panel
             header="Music Lessons"
             description="Guitar and music theory lessons"
-            panelImage="/images/music-theory/circle-of-fifths.png"
+            panelImage="/images/diagrams/circle-of-fifths.png"
             circle={true}
             handleClick={() => window.location.href = "/lessons"}
           />
           <Panel
             header="About"
             description="Hello fellow person!"
-            panelImage="/images/profile.jpg"
+            panelImage="/images/photos/profile.jpg"
             handleClick={() => window.location.href = "/about"}
           />
         </div>
