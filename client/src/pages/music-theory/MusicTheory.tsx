@@ -235,16 +235,14 @@ function MusicTheory(): React.ReactElement {
         </div>
         <div className='item left'>
           {getMusicTheoryHeader('Circle of Fifths')} 
-          <div className='row'>  
-            <div className='column'>
-              <p>
-                One way people visualize the 12 major keys is called the circle of fifths.
-                The circle of fifths shows all keys arranged by the interval of a "perfect fifth", the distance between the first and fifth notes of the major scale.
-                At first, this might seem like an odd choice.
-                However, if you look at the accidentals in each key, you can see that adjacent keys share most of the same pitches.
-                Since G major has only one sharp, C and G share 6 of 7 pitches.
-              </p>
-            </div>
+          <div className='row'>
+            <p>
+              One way people visualize the 12 major keys is called the circle of fifths.
+              The circle of fifths shows all keys arranged by the interval of a "perfect fifth", the distance between the first and fifth notes of the major scale.
+              At first, this might seem like an odd choice.
+              However, if you look at the accidentals in each key, you can see that adjacent keys share most of the same pitches.
+              Since G major has only one sharp, C and G share 6 of 7 pitches.
+            </p>
             <img className="diagram desktop" src="/images/diagrams/circle-of-fifths.png" alt="circle-of-fifths"></img>
           </div>
           <img className="diagram mobile" src="/images/diagrams/circle-of-fifths.png" alt="circle-of-fifths"></img>

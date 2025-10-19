@@ -138,20 +138,22 @@ function GuitarLessons(): React.ReactElement {
             Due to their ease of use, tabs are often the prefered way to write guitar music.
             For this reason, I will primarily use tabs throughout these lessons.
           </p>
-          <p className='monospace'>
-            e|----------------------| <br/>
-            B|----------------------| <br/>
-            G|-----------0----------| <br/>
-            D|-------0-2---2-0------| <br/>
-            A|---0-2-----------2-0--| <br/>
-            E|-3-------------------3| <br/>
-          </p>
-          <p>
-            Above is an example of a simple guitar tab.
-            Start by playing the 3rd fret on the low E string (6th string).
-            Next, play the open A string (5th string), followed by the 2nd fret on the A string.
-            Continue following the tab in this manner until all notes are played.
-          </p>
+          <div className='row'>
+            <p className='tab-excerpt monospace'>
+              e|----------------------| <br/>
+              B|----------------------| <br/>
+              G|-----------0----------| <br/>
+              D|-------0-2---2-0------| <br/>
+              A|---0-2-----------2-0--| <br/>
+              E|-3-------------------3| <br/>
+            </p>
+            <p>
+              To the left is an example of a simple guitar tab.
+              Start by playing the 3rd fret on the low E string (6th string).
+              Next, play the open A string (5th string), followed by the 2nd fret on the A string.
+              Continue following the tab in this manner until all notes are played.
+            </p>
+          </div>
           <p>
             While this might take some time to get used to, with practice you'll be able to read tabs quickly and easily!
             Once you are ready, I recommend you visit one of the many sites where musicians share tabs.
