@@ -35,8 +35,48 @@ function Menu(props: {
           onClick={props.onClick}
         />
         <MenuItem
+          title='Guitar Anatomy'
+          to='/guitar-lessons#guitar-anatomy'
+          onClick={props.onClick}
+        />
+        <MenuItem
           title='Reading Tabs'
           to='/guitar-lessons#reading-tabs'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Playing Notes'
+          to='/guitar-lessons#playing-notes'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Major Scale'
+          to='/guitar-lessons#major-scale'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Minor Scale'
+          to='/guitar-lessons#minor-scale'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Pentatonic Scale'
+          to='/guitar-lessons#pentatonic-scale'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Open Chords'
+          to='/guitar-lessons#open-chords'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='Barre Chords'
+          to='/guitar-lessons#barre-chords'
+          onClick={props.onClick}
+        />
+        <MenuItem
+          title='CAGED System'
+          to='/guitar-lessons#caged'
           onClick={props.onClick}
         />
       </MenuFolder>
