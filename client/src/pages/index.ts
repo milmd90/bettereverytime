@@ -4,6 +4,7 @@ import Checkout from './Checkout.tsx';
 import Error from './Error.tsx';
 import GuitarLessons from './guitar-lessons/GuitarLessons.tsx';
 import Home from './home/Home.tsx';
+import Lessons from './lessons/Lessons.tsx';
 import Login from './login/Login.tsx';
 import MusicTheory from './music-theory/MusicTheory.tsx';
 import Profile from './profile/Profile.tsx';
@@ -20,6 +21,7 @@ export {
   Error,
   GuitarLessons,
   Home,
+  Lessons,
   Login,
   MusicTheory,
   Profile,

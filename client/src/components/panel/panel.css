@@ -1,3 +1,14 @@
+.panels {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-bottom: 8px;
+}
+
 .panel {
   display: flex;
   flex-direction: column;

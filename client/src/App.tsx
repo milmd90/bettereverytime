@@ -19,6 +19,7 @@ import {
   Home,
   Login,
   MusicTheory,
+  Lessons,
   GuitarLessons,
   Profile,
   // Return,
@@ -94,6 +95,10 @@ function App() {
                 <Route
                   path="/music-theory"
                   element={<MusicTheory />}
+                />
+                <Route
+                  path="/lessons"
+                  element={<Lessons />}
                 />
                 <Route
                   path="/guitar-lessons"
