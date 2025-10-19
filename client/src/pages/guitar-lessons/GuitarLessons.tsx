@@ -3,7 +3,7 @@ import './guitar-lessons.css';
 
 function GuitarLessons(): React.ReactElement {
   return (
-    <div id='guitar=lessons' className="page center">
+    <div id='guitar-lessons' className="page center">
       <h2>Guitar Lessons</h2>
       <div className='column narrow'>
         <div className='item left'>
@@ -11,8 +11,9 @@ function GuitarLessons(): React.ReactElement {
             Introduction
           </h4>
           <p>
-            Before we jump into discussing how to play guitar, you should be somewhat familiar with basic music theory.
-            If you are unfamiliar with the concepts of of pitch, scales, or chords, please refer to my lessons on music theory.
+            Welcome to Better Every Time guitar lessons!
+            These lessons assume a basic understanding of music theory.
+            If any of these concepts are unfamiliar to you, please refer to my music theory lessons.
           </p>
           <p>
             <Link className="center" to={`/music-theory`}>
@@ -27,6 +28,13 @@ function GuitarLessons(): React.ReactElement {
           <ul>
             <li><a href='#guitar-anatomy'>Guitar Anatomy</a></li>
             <li><a href='#reading-tabs'>Reading Tabs</a></li>
+            <li><a href='#playing-notes'>Playing Notes</a></li>
+            <li><a href='#major-scale'>Major Scale</a></li>
+            <li><a href='#minor-scale'>Minor Scale</a></li>
+            <li><a href='#penta-scale'>Pentatonic Scale</a></li>
+            <li><a href='#open-chords'>Open Chords</a></li>
+            <li><a href='#barre-chords'>Barre Chords</a></li>
+            <li><a href='#caged'>CAGED</a></li>
           </ul>
         </div>
         <div className='item left'>
@@ -47,6 +55,55 @@ function GuitarLessons(): React.ReactElement {
             While tabs don't have all the information sheet music does, they are easy to read and write. 
             There are tons of sites where people post tabs to popular music.  
             Frankly, this is about as much music theory as you need to jam! If all you can do is read tabs, you are in pretty good shape.
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='playing-notes'>
+            Playing Notes
+          </h4>
+          <p>
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='major-scale'>
+            Major Scale
+          </h4>
+          <p>
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='minor-scale'>
+            Minor Scale
+          </h4>
+          <p>
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='penta-scale'>
+            Pentatonic Scale
+          </h4>
+          <p>
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='open-chords'>
+            Open Chords
+          </h4>
+          <p>
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='barre-chords'>
+            Barre Chords
+          </h4>
+          <p>
+          </p>
+        </div>
+        <div className='item left'>
+          <h4 id='caged'>
+            CAGED System
+          </h4>
+          <p>
           </p>
         </div>
       </div>
