@@ -9,7 +9,7 @@ function Lessons() {
           <Panel
             header="Guitar Lessons"
             description="Guitar lessons for all skill levels"
-            panelImage="/images/screenshots/guitar-lessons.png"
+            panelImage="/images/photos/strat.jpg"
             handleClick={() => window.location.href = "/guitar-lessons"}
           />    
           <Panel

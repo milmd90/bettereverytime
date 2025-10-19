@@ -1,10 +1,9 @@
 .panels {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   flex-direction: row;
   flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
   align-items: stretch;
   margin-bottom: 8px;
 }

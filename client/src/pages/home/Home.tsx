@@ -36,7 +36,7 @@ function Home() {
           <Panel
             header="Music Lessons"
             description="Guitar and music theory lessons"
-            panelImage="/images/music-theory/circle-of-fifths.png"
+            panelImage="/images/photos/strat.jpg"
             handleClick={() => window.location.href = "/lessons"}
           />     
           <Panel
