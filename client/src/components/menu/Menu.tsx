@@ -31,17 +31,12 @@ function Menu(props: {
       >
         <MenuItem
           title='Introduction'
-          to='/guitar-lessons#intro'
+          to='/guitar-lessons#introduction'
           onClick={props.onClick}
         />
         <MenuItem
           title='Reading Tabs'
           to='/guitar-lessons#reading-tabs'
-          onClick={props.onClick}
-        />
-        <MenuItem
-          title='Reading Chords'
-          to='/guitar-lessons#reading-chords'
           onClick={props.onClick}
         />
       </MenuFolder>

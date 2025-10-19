@@ -7,7 +7,7 @@ function GuitarLessons(): React.ReactElement {
       <h2>Guitar Lessons</h2>
       <div className='column narrow'>
         <div className='item left'>
-          <h4 id='intro'>
+          <h4 id='introduction'>
             Introduction
           </h4>
           <p>
@@ -19,15 +19,19 @@ function GuitarLessons(): React.ReactElement {
               Click here to learn more about music theory!
             </Link>
           </p>
-          <h4 id='guitar-anatomy'>
-            Guitar Anatomy
-          </h4>
-          <p>
-          </p>
         </div>
         <div className='item left'>
-          <h4 id='timbre'>
-            Timbre
+          <h4 id='table-of-contents'>
+            Table of Contents
+          </h4>
+          <ul>
+            <li><a href='#guitar-anatomy'>Guitar Anatomy</a></li>
+            <li><a href='#reading-tabs'>Reading Tabs</a></li>
+          </ul>
+        </div>
+        <div className='item left'>
+          <h4 id='guitar-anatomy'>
+            Guitar Anatomy
           </h4>
           <p>
           </p>
@@ -43,14 +47,6 @@ function GuitarLessons(): React.ReactElement {
             While tabs don't have all the information sheet music does, they are easy to read and write. 
             There are tons of sites where people post tabs to popular music.  
             Frankly, this is about as much music theory as you need to jam! If all you can do is read tabs, you are in pretty good shape.
-          </p>
-        </div>
-        <div className='item left'>
-          <h4 id='reading-chords'>
-            Reading Chords
-          </h4>
-          <p>
-
           </p>
         </div>
       </div>
