@@ -1,9 +1,9 @@
-import './music-theory.css';
-import { getMusicTheoryHeader } from '../../helpers/page';
+import '../../components/lesson/lesson.css';
+import { getMusicTheoryHeader } from '../../components/lesson/lesson';
 
 function MusicTheory(): React.ReactElement {
   return (
-    <div id='music-theory' className="page center">
+    <div id='music-theory' className="lesson page center">
       <h2>Music Theory</h2>
       <div className='column narrow'>
         <div className='item left'>

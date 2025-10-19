@@ -1,11 +1,11 @@
-import './guitar-lessons.css';
+import '../../components/lesson/lesson.css';
 import { Link } from 'react-router-dom';
-import { getGuitarLessonHeader } from '../../helpers/page';
+import { getGuitarLessonHeader } from '../../components/lesson/lesson';
 import CustomLink from '../../components/CustomLink';
 
 function GuitarLessons(): React.ReactElement {
   return (
-    <div id='guitar-lessons' className="page center">
+    <div id='guitar-lessons' className="lesson page center">
       <h2>Guitar Lessons</h2>
       <div className='column narrow'>
         <div className='item left'>
@@ -19,20 +19,58 @@ function GuitarLessons(): React.ReactElement {
                 to='/guitar-lessons#introduction'
               />
             </li>
-            <li><a href='#guitar-anatomy'>Guitar Anatomy</a></li>
-            <li><a href='#reading-tabs'>Reading Tabs</a></li>
-            <li><a href='#major-scale'>Major Scale</a></li>
-            <li><a href='#minor-scale'>Minor Scale</a></li>
-            <li><a href='#penta-scale'>Pentatonic Scale</a></li>
-            <li><a href='#open-chords'>Open Chords</a></li>
-            <li><a href='#barre-chords'>Barre Chords</a></li>
-            <li><a href='#caged-system'>CAGED System</a></li>
+            <li>
+              <CustomLink
+                title='Guitar Anatomy'
+                to='/guitar-lessons#guitar-anatomy'
+              />
+            </li>
+            <li>
+              <CustomLink
+                title='Reading Tabs'
+                to='/guitar-lessons#reading-tabs'
+              />
+            </li>
+            <li>
+              <CustomLink
+                title='Major Scale'
+                to='/guitar-lessons#major-scale'
+              />
+            </li>
+            <li>
+              <CustomLink
+                title='Minor Scale'
+                to='/guitar-lessons#minor-scale'
+              />
+            </li>
+            <li>
+              <CustomLink
+                title='Pentatonic Scale'
+                to='/guitar-lessons#pentatonic-scale'
+              />
+            </li>
+            <li>
+              <CustomLink
+                title='Open Chords'
+                to='/guitar-lessons#open-chords'
+              />
+            </li>
+            <li>
+              <CustomLink
+                title='Barre Chords'
+                to='/guitar-lessons#barre-chords'
+              />
+            </li>
+            <li>
+              <CustomLink
+                title='CAGED System'
+                to='/guitar-lessons#caged-system'
+              />
+            </li>
           </ul>
         </div>
         <div className='item left'>
-          <h4 id='introduction'>
-            Introduction
-          </h4>
+          {getGuitarLessonHeader('Introduction')}
           <p>
             Welcome to Better Every Time guitar lessons!
             These lessons assume no prior guitar experience, but progress quickly.

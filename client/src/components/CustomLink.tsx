@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
-import { customScroll } from '../helpers/page';
+import { customScroll } from './lesson/lesson';
 
 function CustomLink(props: {
   title: string,

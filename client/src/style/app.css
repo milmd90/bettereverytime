@@ -155,37 +155,6 @@ ul {
   padding-bottom: 20px;
 }
 
-.lesson-links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 10px;
-}
-
-/* image css mobile first */
-.diagram {
-  align-self: center;
-  max-width: 250px;
-}
-
-.diagram.desktop {
-  position: relative;
-  top: -15px;
-  width: 40%;
-  padding-left: 20px;
-}
-
-.diagram img {
-  width: 100%;
-  padding-top: 24px;
-  padding-bottom: 32px;
-}
-
-.row .diagram img {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
 .center {
   display: flex;
   justify-content: center;
