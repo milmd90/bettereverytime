@@ -40,7 +40,7 @@
 
 #scales-and-arpeggios-table td {
   width: 0;
-  border: 1px solid black;
+  border: 1px solid #aaa;
 }
 
 .pattern-column {
