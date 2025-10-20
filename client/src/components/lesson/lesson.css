@@ -31,11 +31,18 @@
   margin-right: 10px;
 }
 
-#scales-and-arpeggios-table {
+#scales-and-arpeggios-table table {
   border-collapse: collapse;
+  width: 500px;
   margin-bottom: 8px;
 }
 
 #scales-and-arpeggios-table td {
+  width: 0;
   border: 1px solid black;
+}
+
+.pattern-column {
+  padding-left: 8px;
+  text-align: left;
 }
