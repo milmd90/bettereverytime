@@ -31,9 +31,11 @@
   margin-right: 10px;
 }
 
-.lesson-links {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 6px;
+#scales-and-arpeggios-table {
+  border-collapse: collapse;
+  margin-bottom: 8px;
+}
+
+#scales-and-arpeggios-table td {
+  border: 1px solid black;
 }

@@ -142,7 +142,7 @@ export default function Scales() {
             page by clicking&nbsp;
             <CustomLink
               title='here'
-              to='/guitar-lessons#scales'
+              to='/guitar-lessons#scales-and-arpeggios'
             />.
           </p>
         </div>
