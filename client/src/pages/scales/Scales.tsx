@@ -4,6 +4,7 @@ import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Scale from '../../components/scale/Scale';
 import { IScalePattern, IScaleQuality } from '../../helpers/common';
 import { useSearchParams } from 'react-router-dom';
+import CustomLink from '../../components/CustomLink';
 
 export default function Scales() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -35,10 +36,10 @@ export default function Scales() {
     let pattern: IScalePattern = 'Scale';
     if (dropdownValue.includes('pentatonic')) {
       pattern = 'Pentatonic Scale';
-    } else if (dropdownValue.includes('arp')) {
-      pattern = 'Arpeggio';
     } else if (dropdownValue.includes('7')) {
       pattern = '7th Arpeggio';
+    } else if (dropdownValue.includes('arpeggio')) {
+      pattern = 'Arpeggio';
     }
     setPattern(pattern);
   }
@@ -86,12 +87,12 @@ export default function Scales() {
             <select className='pattern' onChange={onDropdownChange} value={dropdownValue}>
               <option value='major-scale'>Major Scale</option>
               <option value='major-pentatonic'>Major Pentatonic Scale</option>
-              <option value='major-7'>Major 7th Arpeggio</option>
-              <option value='major-arp'>Major Arpeggio</option>
+              <option value='major-7-arpeggio'>Major 7th Arpeggio</option>
+              <option value='major-arpeggio'>Major Arpeggio</option>
               <option value='minor-scale'>Minor Scale</option>
               <option value='minor-pentatonic'>Minor Pentatonic</option>
               <option value='minor-7'>Minor 7th Arpeggio</option>
-              <option value='minor-arp'>Minor Arpeggio</option>
+              <option value='minor-arpeggio'>Minor Arpeggio</option>
             </select>
           </p>
         </div>
@@ -137,10 +138,12 @@ export default function Scales() {
             Practicing
           </h3>
           <p>
-            Each one of these patterns can be used to play a major or minor scale in any key.
-            Use the dropsdown above to practice these patterns in all 12 keys.
-            I plan on improving this page by include more detailed instructions for practicing scale patterns.
-            If you found this information useful, please send me a message!
+            For suggestions on how to practice these patterns, check out the guitar lessons
+            page by clicking&nbsp;
+            <CustomLink
+              title='here'
+              to='/guitar-lessons#scales'
+            />.
           </p>
         </div>
       </div>
