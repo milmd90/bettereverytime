@@ -212,7 +212,7 @@ function GuitarLessons(): React.ReactElement {
                   <td>
                     <CustomLink 
                       className="center" 
-                      to={`/music-theory#major-arpeggio`}
+                      to={`/music-theory#arpeggios`}
                       title={'Theory'}
                     />
                   </td>
@@ -231,7 +231,7 @@ function GuitarLessons(): React.ReactElement {
                   <td>
                     <CustomLink 
                       className="center" 
-                      to={`/music-theory#major-7-arpeggio`}
+                      to={`/music-theory#arpeggios`}
                       title={'Theory'}
                     />
                   </td>
@@ -288,7 +288,7 @@ function GuitarLessons(): React.ReactElement {
                   <td>
                     <CustomLink 
                       className="center" 
-                      to={`/music-theory#minor-arpeggio`}
+                      to={`/music-theory#arpeggios`}
                       title={'Theory'}
                     />
                   </td>
@@ -307,7 +307,7 @@ function GuitarLessons(): React.ReactElement {
                   <td>
                     <CustomLink 
                       className="center" 
-                      to={`/music-theory#minor-7-arpeggio`}
+                      to={`/music-theory#arpeggios`}
                       title={'Theory'}
                     />
                   </td>
