@@ -61,6 +61,14 @@ export default function Scales() {
             Note: The values for which finger to use are based on the major and minor scales 
               and are sometimes awkward for the other patterns. 
           </p>
+          <p>
+            For suggestions on how to practice these patterns, check out the guitar lessons
+            page by clicking&nbsp;
+            <CustomLink
+              title='here'
+              to='/guitar-lessons#scales-and-arpeggios'
+            />.
+          </p>
         </div>
         <div className='item left'>
           <h3>Use the dropdowns to choose your key and pattern</h3>
@@ -133,19 +141,6 @@ export default function Scales() {
             The important thing to understand how to use these patterns to play in any key, anywhere on the fretboard.
           </p> */}
         {/* </div> */}
-        <div className='item left'>
-          <h3 id='scale-practice'>
-            Practicing
-          </h3>
-          <p>
-            For suggestions on how to practice these patterns, check out the guitar lessons
-            page by clicking&nbsp;
-            <CustomLink
-              title='here'
-              to='/guitar-lessons#scales-and-arpeggios'
-            />.
-          </p>
-        </div>
       </div>
     </div>
   );

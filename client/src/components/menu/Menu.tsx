@@ -45,28 +45,13 @@ function Menu(props: {
           onClick={props.onClick}
         />
         <CustomLink
-          title='Major Scale'
-          to='/guitar-lessons#major-scale'
+          title='Scales and Arpeggios'
+          to='/guitar-lessons#scales-and-arpeggios'
           onClick={props.onClick}
         />
         <CustomLink
-          title='Minor Scale'
-          to='/guitar-lessons#minor-scale'
-          onClick={props.onClick}
-        />
-        <CustomLink
-          title='Pentatonic Scale'
-          to='/guitar-lessons#pentatonic-scale'
-          onClick={props.onClick}
-        />
-        <CustomLink
-          title='Open Chords'
-          to='/guitar-lessons#open-chords'
-          onClick={props.onClick}
-        />
-        <CustomLink
-          title='Barre Chords'
-          to='/guitar-lessons#barre-chords'
+          title='Chords'
+          to='/guitar-lessons#chords'
           onClick={props.onClick}
         />
         <CustomLink
@@ -171,6 +156,11 @@ function Menu(props: {
             to='/music-theory#relative-minor'
             onClick={props.onClick}
           />
+          <CustomLink
+            title='Pentatonic Scale'
+            to='/music-theory#pentatonic-scale'
+            onClick={props.onClick}
+          />
         </MenuFolder>
         <MenuFolder
           title='Chords'
@@ -180,6 +170,11 @@ function Menu(props: {
           <CustomLink
             title='Chords'
             to='/music-theory#chords'
+            onClick={props.onClick}
+          />
+          <CustomLink
+            title='Arpeggios'
+            to='/music-theory#arpeggios'
             onClick={props.onClick}
           />
           <CustomLink

@@ -146,9 +146,16 @@ function GuitarLessons(): React.ReactElement {
         <div className='item left'>
           {getGuitarLessonHeader('Scales and Arpeggios')}
           <p>
-            Practicing songs and riffs is a great place to learning guitar.
-            As you start learning more songs, you may start to notice certain patterns.
-            The this is because...
+            Practicing songs and riffs is a great place to start learning guitar.
+            As you learning more songs, you will start to notice certain patterns.
+            By practicing these underlying patterns, we can build the skills that 
+              will help us to move beyond learning songs note by note.
+          </p>
+          <p>
+            The table below lists many of these common patterns: scales and arpeggios.
+            Each scale and arpeggio has links to both a practice page and a theory page.
+            On each practice page, you will find 6 different shapes for playing that scale or arpeggio.
+            Practice each shape in all 12 keys using the dropdowns at the top of the practice page.
           </p>
           <div id='scales-and-arpeggios-table' className='center'>
             <table>
@@ -186,7 +193,7 @@ function GuitarLessons(): React.ReactElement {
                   <td>
                     <CustomLink 
                       className="center" 
-                      to={`/music-theory#pentatonic`}
+                      to={`/music-theory#pentatonic-scale`}
                       title={'Theory'}
                     />
                   </td>
@@ -262,7 +269,7 @@ function GuitarLessons(): React.ReactElement {
                   <td>
                     <CustomLink 
                       className="center" 
-                      to={`/music-theory#pentatonic`}
+                      to={`/music-theory#pentatonic-scale`}
                       title={'Theory'}
                     />
                   </td>
@@ -308,11 +315,6 @@ function GuitarLessons(): React.ReactElement {
               </tbody>
             </table>
           </div>
-          <p>
-            Use the dropsdown above to practice these patterns in all 12 keys. 
-            I plan on improving this page by include more detailed instructions for practicing scale patterns.
-            If you found this information useful, please send me a message!
-          </p>
         </div>
         <div className='item left'>
           {getGuitarLessonHeader('Chords')}

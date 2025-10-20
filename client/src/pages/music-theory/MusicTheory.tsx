@@ -291,6 +291,9 @@ function MusicTheory(): React.ReactElement {
           <img src='/images/diagrams/relative-minor.png' alt='relative-minor' />
         </div>
         <div className='item left'>
+          {getMusicTheoryHeader('Pentatonic Scale')} 
+        </div>
+        <div className='item left'>
           {getMusicTheoryHeader('Chords')} 
           <p>
             A chord is any group of pitches played together.
@@ -326,6 +329,9 @@ function MusicTheory(): React.ReactElement {
             This means that a D major chord is D, F# and A played together.
             Again, this major chord uses the intervals major third and perfect fifth.
           </p>
+        </div>
+        <div className='item left'>
+          {getMusicTheoryHeader('Arpeggios')} 
         </div>
         <div className='item left'>
           {getMusicTheoryHeader('Minor Chords')} 
