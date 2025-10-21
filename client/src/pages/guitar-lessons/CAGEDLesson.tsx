@@ -1,5 +1,4 @@
-import '../../components/lesson/lesson.css';
-import { getGuitarLessonHeader } from '../../helpers/lessons';
+import '../../components/lessons/lessons.css';
 
 function CAGEDLesson(): React.ReactElement {
   return (
@@ -7,7 +6,6 @@ function CAGEDLesson(): React.ReactElement {
       <h2>CAGED System</h2>
       <div className='column narrow'>
         <div className='item left'>
-          {getGuitarLessonHeader('CAGED System')}
         </div>
       </div>
     </div>

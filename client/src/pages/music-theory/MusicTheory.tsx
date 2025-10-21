@@ -1,4 +1,4 @@
-import '../../components/lesson/lesson.css';
+import '../../components/lessons/lessons.css';
 import { getMusicTheoryHeader } from '../../helpers/lessons';
 
 function MusicTheory(): React.ReactElement {

@@ -1,4 +1,4 @@
-import '../../components/lesson/lesson.css';
+import '../../components/lessons/lessons.css';
 import { getGuitarLessonHeader } from '../../helpers/lessons';
 import CustomLink from '../../components/CustomLink';
 
@@ -8,7 +8,7 @@ function IntroLesson(): React.ReactElement {
       <h2>Introduction to Guitar</h2>
       <div className='column narrow'>
         <div className='item left'>
-          {getGuitarLessonHeader('Introduction')}
+          {getGuitarLessonHeader('Introduction', 'intro-to-guitar')}
           <p>
             Welcome to Better Every Time guitar lessons!
             These free lessons start from the very beginning 

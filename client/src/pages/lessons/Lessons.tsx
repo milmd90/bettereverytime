@@ -17,7 +17,7 @@ function Lessons() {
             description="Guitar anatomy and reading tabs"
             panelImage="/images/photos/strat.jpg"
             circle={true}
-            handleClick={() => window.location.href = "/lessons/introduction"}
+            handleClick={() => window.location.href = "/lessons/intro-to-guitar"}
           />
           <Panel
             header="Scales & Arpeggios"

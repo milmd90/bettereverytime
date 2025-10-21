@@ -105,7 +105,7 @@ function App() {
                   element={<MusicTheory />}
                 />
                 <Route
-                  path="/lessons/introduction"
+                  path="/lessons/intro-to-guitar"
                   element={<IntroLesson />}
                 />
                 <Route

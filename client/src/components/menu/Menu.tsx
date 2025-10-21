@@ -31,7 +31,7 @@ function Menu(props: {
       >
         <CustomLink
           title='Introduction'
-          to='/lessons/introduction'
+          to='/lessons/intro-to-guitar'
           onClick={props.onClick}
         />
         <CustomLink
