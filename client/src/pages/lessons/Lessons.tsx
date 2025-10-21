@@ -15,8 +15,7 @@ function Lessons() {
           <Panel
             header="Introduction to Guitar"
             description="Guitar anatomy and reading tabs"
-            panelImage="/images/photos/strat.jpg"
-            circle={true}
+            panelImage='/images/diagrams/guitar-anatomy.png'
             handleClick={() => window.location.href = "/lessons/intro-to-guitar"}
           />
           <Panel
