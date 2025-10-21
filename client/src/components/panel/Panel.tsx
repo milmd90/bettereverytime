@@ -17,7 +17,9 @@ export default function Panel(props: PanelProps) {
   return (
     <div className="panel" onClick={props.handleClick}>
       <div className={`panel-content ${circularClass}`}>
-        <img src={panelImage}/>
+        <div>
+          <img src={panelImage}/>
+        </div>
       </div>
       <div className="panel-header">
         <h4>{header}</h4>

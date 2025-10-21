@@ -27,7 +27,7 @@ function Lessons() {
           <Panel
             header="CAGED System"
             description="Learn about the CAGED system"
-            panelImage="/images/diagrams/caged-system.png"
+            panelImage="/images/screenshots/caged-system.png"
             handleClick={() => window.location.href = "/lessons/caged-system"}
           />
         </div>
