@@ -59,7 +59,7 @@ function GuitarLessons(): React.ReactElement {
               and cover all the fundamentals you need to become a proficient guitarist.
             These lessons do assume a basic understanding of music theory.
             If any of the music theory concepts here are unfamiliar to you, 
-              you may reference the music theory lessons.
+              please reference these music theory lessons.
           </p>
           <div className='lesson-links'>
             <Link className="center" to={`/music-theory`}>
@@ -147,7 +147,7 @@ function GuitarLessons(): React.ReactElement {
           {getGuitarLessonHeader('Scales and Arpeggios')}
           <p>
             Practicing songs and riffs is a great place to start learning guitar.
-            As you learning more songs, you will start to notice certain patterns.
+            As you learn more songs, you will start to notice certain patterns.
             By practicing these underlying patterns, we can build the skills that 
               will help us to move beyond learning songs note by note.
           </p>
