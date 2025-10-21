@@ -15,6 +15,7 @@ function FretboardString(props: {
   start: number,
   end: number,
   frets: number[],
+  ghostNotes: number[],
   fingers: number[],
   root: string,
   string: ChordString,
@@ -22,12 +23,17 @@ function FretboardString(props: {
   const frets = range(props.start, props.end).map((i) => {
     const stringPitch = getStringPitch(props.string);
     if (!stringPitch) return [];
-    const tone = getTone(props.root, i, stringPitch)
-    const index = props.frets.indexOf(i);
+
     const fretMatch = props.frets.includes(i);
+    const ghostMatch = props.ghostNotes.includes(i);
+    const noteMatch = fretMatch || ghostMatch;
+
+    const index = props.frets.indexOf(i);
     const finger = props.fingers[index];
+    const toneClass = `tone-${fretMatch ? getTone(props.root, i, stringPitch) : 'x'}`;
+
     return <span key={i} className={`fret-box fret-${i}`}>
-      {fretMatch && <div className={`finger-value tone-${tone}`}>
+      {noteMatch && <div className={`finger-value ${toneClass}`}>
         {i === 0 ? 0 : finger}
       </div>}
     </span>
@@ -87,7 +93,7 @@ function Frets(props: {
   );
 }
 
-export function OpenFrets(props: {
+function OpenFrets(props: {
   scale: IScale
   root: string,
   showFingers?: boolean
@@ -113,6 +119,7 @@ export function OpenFrets(props: {
 
 export default function Fretboard(props: {
   frets: IScale
+  ghostNotes?: IScale
   fingers?: IFingers
   root: string,
   startFret?: number,
@@ -121,6 +128,7 @@ export default function Fretboard(props: {
 }) {
   const {
     frets,
+    ghostNotes,
     fingers,
     root,
     startFret = 0,
@@ -154,8 +162,9 @@ export default function Fretboard(props: {
                 start={startFretAdjusted}
                 end={endFret}
                 root={root}
-                string={string}
+                string={string}s
                 frets={frets[string]}
+                ghostNotes={ghostNotes ? ghostNotes[string] : []}
                 fingers={fingers ? fingers[string] : []}
               />
             )}
