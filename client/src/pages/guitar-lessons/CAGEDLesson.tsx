@@ -1,11 +1,22 @@
 import Fretboard from '../../components/fretboard/Fretboard';
 import '../../components/lessons/lessons.css';
+import { getSectionHeader } from '../../helpers/lessons';
 
 function CAGEDLesson(): React.ReactElement {
+  const getCAGEDLessonHeader = (title: string, section?: string) => {
+    return getSectionHeader(title, 'caged-system', (section || title));
+  }
+
   return (
     <div id='caged-lesson' className="lesson page center">
       <h2>CAGED System</h2>
       <div className='column narrow'>
+        <div className='item left'>
+          {getCAGEDLessonHeader('Overview')}
+          <p>
+            The CAGED system is a way of thinking of the whole fretboard in terms of open the chord shapes C, A, G, E and D.
+          </p>
+        </div>
         <div className='item left'>
           <Fretboard
             frets={{

@@ -1,7 +1,11 @@
 import '../../components/lessons/lessons.css';
-import { getMusicTheoryHeader } from '../../helpers/lessons';
+import { getSectionHeader } from '../../helpers/lessons';
 
 function MusicTheory(): React.ReactElement {
+  const getMusicTheoryHeader = (title: string, section?: string) => {
+    return getSectionHeader(title, 'music-theory', (section || title));
+  }
+
   return (
     <div id='music-theory' className="lesson page center">
       <h2>Music Theory</h2>

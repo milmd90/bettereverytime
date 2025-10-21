@@ -1,14 +1,18 @@
 import '../../components/lessons/lessons.css';
-import { getGuitarLessonHeader } from '../../helpers/lessons';
+import { getSectionHeader } from '../../helpers/lessons';
 import CustomLink from '../../components/CustomLink';
 
 function IntroLesson(): React.ReactElement {
+  const getIntroLessonHeader = (title: string, section?: string) => {
+    return getSectionHeader(title, 'intro-to-guitar', (section || title));
+  }
+
   return (
     <div id='intro-guitar-lesson' className="lesson page center">
       <h2>Introduction to Guitar</h2>
       <div className='column narrow'>
         <div className='item left'>
-          {getGuitarLessonHeader('Introduction', 'intro-to-guitar')}
+          {getIntroLessonHeader('Introduction')}
           <p>
             Welcome to Better Every Time guitar lessons!
             These free lessons start from the very beginning 
@@ -26,7 +30,7 @@ function IntroLesson(): React.ReactElement {
           </div>
         </div>
         <div className='item left'>
-        {getGuitarLessonHeader('Guitar Anatomy')}
+        {getIntroLessonHeader('Guitar Anatomy')}
           <div className='row'> 
             <div className='column'>
               <p>
@@ -69,7 +73,7 @@ function IntroLesson(): React.ReactElement {
               </p>
         </div>
         <div className='item left'>
-          {getGuitarLessonHeader('Reading Tabs')}
+          {getIntroLessonHeader('Reading Tabs')}
           <p>
             Tabs are just one of many ways to write music. 
             When reading tabs, each line represents a string on the guitar. 
