@@ -17,7 +17,7 @@ function CAGEDLesson(): React.ReactElement {
             The CAGED system is a way of thinking of the whole fretboard in terms of open the chord shapes C, A, G, E and D.
           </p>
         </div>
-        <div className='item left'>
+        <div className='item center'>
           <Fretboard
             frets={{
               'first': [0, 3, 8, 12, 15],
