@@ -14,9 +14,9 @@ function range(min: number, max: number) {
 function getFretHTML(props: {
   fretNumber: number, 
   string: ChordString,
-  frets: number[], 
-  ghostNotes?: number[], 
-  fingers?: number[], 
+  frets: IScale, 
+  ghostNotes?: IScale, 
+  fingers?: IScale, 
   root: string
 }) {
   const {fretNumber, string, frets, ghostNotes, fingers, root} = props;
@@ -24,14 +24,18 @@ function getFretHTML(props: {
   const stringPitch = getStringPitch(string);
   if (!stringPitch) return null;
 
-  const fretMatch = frets.includes(fretNumber);
-  const ghostMatch = ghostNotes.includes(fretNumber);
+  const stringFrets = frets[string];
+  const stringGhostNotes = ghostNotes ? ghostNotes[string] : [];
+  const stringFingers = fingers ? fingers[string] : [];
+
+  const fretMatch = stringFrets.includes(fretNumber);
+  const ghostMatch = stringGhostNotes.includes(fretNumber);
   const noteMatch = fretMatch || ghostMatch;
 
   const toneClass = `tone-${fretMatch ? getTone(root, fretNumber, stringPitch) : 'x'}`;
 
-  const index = frets.indexOf(fretNumber);
-  let fingerNumber = fingers && index >= 0 ? fingers[index] : undefined;
+  const index = stringFrets.indexOf(fretNumber);
+  let fingerNumber = fingers && index >= 0 ? stringFingers[index] : undefined;
   if (fretNumber === 0 && fingerNumber) {
     fingerNumber = 0;
   }
@@ -46,9 +50,9 @@ function getFretHTML(props: {
 function FretboardString(props: {
   start: number,
   end: number,
-  frets: number[],
-  ghostNotes: number[],
-  fingers: number[],
+  frets: IScale,
+  ghostNotes: IScale,
+  fingers: IScale,
   root: string,
   string: ChordString,
 }) {
@@ -124,16 +128,13 @@ function OpenFrets(props: {
   return (
     <div className="open-frets">
       {strings.map((string) => {
-        const stringFrets = frets[string];
-        const stringGhostNotes = ghostNotes ? ghostNotes[string] : [];
-        const stringFingers = fingers ? fingers[string] : [];
 
         return getFretHTML({
           fretNumber: 0, 
           string, 
-          frets: stringFrets, 
-          ghostNotes: stringGhostNotes, 
-          fingers: stringFingers, 
+          frets, 
+          ghostNotes, 
+          fingers, 
           root
         });
       })}
@@ -188,9 +189,9 @@ export default function Fretboard(props: {
                 end={endFret}
                 root={root}
                 string={string}
-                frets={frets[string]}
-                ghostNotes={ghostNotes ? ghostNotes[string] : []}
-                fingers={fingers ? fingers[string] : []}
+                frets={frets}
+                ghostNotes={ghostNotes}
+                fingers={fingers}
               />
             )}
           </div>
