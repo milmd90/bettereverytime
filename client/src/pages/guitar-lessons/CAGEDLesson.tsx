@@ -56,12 +56,57 @@ function CAGEDLesson(): React.ReactElement {
           <div className='center'>
             <CAGEDFretboard
               frets={{
-                'first': [1, 5, 8, 13],
-                'second': [1, 6, 10, 13],
-                'third': [2, 5, 10, 14],
-                'fourth': [3, 7, 10, 15],
-                'fifth': [0, 3, 8, 12, 15],
-                'sixth': [1, 5, 8, 13],
+                'first': [5],
+                'second': [6],
+                'third': [5],
+                'fourth': [3],
+                'fifth': [3],
+                'sixth': [],
+              }}
+            />
+          </div>
+          <p>
+            Below is a fretboard showing notes that can be used to play a F major chord.
+          </p>
+          <div className='center'>
+            <CAGEDFretboard
+              frets={{
+                'first': [5],
+                'second': [6],
+                'third': [5],
+                'fourth': [7],
+                'fifth': [8],
+                'sixth': [5],
+              }}
+            />
+          </div>
+          <p>
+            Below is a fretboard showing notes that can be used to play a F major chord.
+          </p>
+          <div className='center'>
+            <CAGEDFretboard
+              frets={{
+                'first': [8],
+                'second': [10],
+                'third': [10],
+                'fourth': [10],
+                'fifth': [8],
+                'sixth': [8],
+              }}
+            />
+          </div>
+          <p>
+            Below is a fretboard showing notes that can be used to play a F major chord.
+          </p>
+          <div className='center'>
+            <CAGEDFretboard
+              frets={{
+                'first': [13],
+                'second': [10],
+                'third': [10],
+                'fourth': [10],
+                'fifth': [12],
+                'sixth': [13],
               }}
             />
           </div>
@@ -75,52 +120,7 @@ function CAGEDLesson(): React.ReactElement {
                 'second': [1, 6, 10, 13],
                 'third': [2, 5, 10, 14],
                 'fourth': [3, 7, 10, 15],
-                'fifth': [0, 3, 8, 12, 15],
-                'sixth': [1, 5, 8, 13],
-              }}
-            />
-          </div>
-          <p>
-            Below is a fretboard showing notes that can be used to play a F major chord.
-          </p>
-          <div className='center'>
-            <CAGEDFretboard
-              frets={{
-                'first': [1, 5, 8, 13],
-                'second': [1, 6, 10, 13],
-                'third': [2, 5, 10, 14],
-                'fourth': [3, 7, 10, 15],
-                'fifth': [0, 3, 8, 12, 15],
-                'sixth': [1, 5, 8, 13],
-              }}
-            />
-          </div>
-          <p>
-            Below is a fretboard showing notes that can be used to play a F major chord.
-          </p>
-          <div className='center'>
-            <CAGEDFretboard
-              frets={{
-                'first': [1, 5, 8, 13],
-                'second': [1, 6, 10, 13],
-                'third': [2, 5, 10, 14],
-                'fourth': [3, 7, 10, 15],
-                'fifth': [0, 3, 8, 12, 15],
-                'sixth': [1, 5, 8, 13],
-              }}
-            />
-          </div>
-          <p>
-            Below is a fretboard showing notes that can be used to play a F major chord.
-          </p>
-          <div className='center'>
-            <CAGEDFretboard
-              frets={{
-                'first': [1, 5, 8, 13],
-                'second': [1, 6, 10, 13],
-                'third': [2, 5, 10, 14],
-                'fourth': [3, 7, 10, 15],
-                'fifth': [0, 3, 8, 12, 15],
+                'fifth': [3, 8, 12, 15],
                 'sixth': [1, 5, 8, 13],
               }}
             />
@@ -138,18 +138,27 @@ function CAGEDLesson(): React.ReactElement {
 }
 
 function CAGEDFretboard(props: {
-  frets: IScale
+  frets?: IScale
 }): React.ReactElement {
+  const notes = {
+    'first': [1, 5, 8, 13],
+    'second': [1, 6, 10, 13],
+    'third': [2, 5, 10, 14],
+    'fourth': [3, 7, 10, 15],
+    'fifth': [3, 8, 12, 15],
+    'sixth': [1, 5, 8, 13],
+  };
+
   return (
     <div className='center'>
       <Fretboard
-        frets={props.frets}
+        frets={props.frets || notes}
         ghostNotes={{
           'first': [1, 5, 8, 13],
           'second': [1, 6, 10, 13],
           'third': [2, 5, 10, 14],
           'fourth': [3, 7, 10, 15],
-          'fifth': [0, 3, 8, 12, 15],
+          'fifth': [3, 8, 12, 15],
           'sixth': [1, 5, 8, 13],
         }}
         root={'F'}
