@@ -1,6 +1,6 @@
 import './fretboard.css';
 import { getTone } from "../../helpers/pitchTones";
-import { strings, IScale, ChordString, getStringPitch, IFingers, stringPitch } from "../../helpers/common";
+import { strings, IScale, ChordString, getStringPitch, IFingers } from "../../helpers/common";
 
 function range(min: number, max: number) {
   const len = max - min + 1;
@@ -13,25 +13,32 @@ function range(min: number, max: number) {
 
 function getFretHTML(props: {
   fretNumber: number, 
+  string: ChordString,
   frets: number[], 
   ghostNotes?: number[], 
   fingers?: number[], 
-  root: string, 
-  stringPitch: stringPitch
+  root: string
 }) {
-  const {fretNumber, frets, ghostNotes, fingers, root, stringPitch} = props;
+  const {fretNumber, string, frets, ghostNotes, fingers, root} = props;
+
+  const stringPitch = getStringPitch(string);
+  if (!stringPitch) return null;
 
   const fretMatch = frets.includes(fretNumber);
   const ghostMatch = ghostNotes.includes(fretNumber);
   const noteMatch = fretMatch || ghostMatch;
 
-  const index = frets.indexOf(fretNumber);
-  const finger = fingers[index];
   const toneClass = `tone-${fretMatch ? getTone(root, fretNumber, stringPitch) : 'x'}`;
 
-  return <span key={fretNumber} className={`fret-box fret-${fretNumber}`}>
+  const index = frets.indexOf(fretNumber);
+  let fingerNumber = fingers && index >= 0 ? fingers[index] : undefined;
+  if (fretNumber === 0 && fingerNumber) {
+    fingerNumber = 0;
+  }
+
+  return <span key={`${string}-${fretNumber}`} className={`fret-box fret-${fretNumber}`}>
     {noteMatch && <div className={`finger-value ${toneClass}`}>
-      {fretNumber === 0 ? 0 : finger}
+      {fingerNumber}
     </div>}
   </span>
 }
@@ -45,12 +52,12 @@ function FretboardString(props: {
   root: string,
   string: ChordString,
 }) {
-  const {frets, ghostNotes, fingers, root} = props;
+  const {string, frets, ghostNotes, fingers, root} = props;
   const stringPitch = getStringPitch(props.string);
   if (!stringPitch) return [];
 
   const fretsHTML = range(props.start, props.end)
-    .map((i) => getFretHTML({fretNumber: i, frets, ghostNotes, fingers, root, stringPitch}))
+    .map((i) => getFretHTML({fretNumber: i, string, frets, ghostNotes, fingers, root}))
 
   return (
     <div className="fretboard-string">
@@ -109,18 +116,26 @@ function Frets(props: {
 function OpenFrets(props: {
   frets: IScale
   ghostNotes?: IScale
+  fingers?: IScale
   root: string,
-  showFingers?: boolean
 }) {
-  const {frets, ghostNotes, root} = props;
+  const {frets, ghostNotes, fingers, root} = props;
 
   return (
     <div className="open-frets">
       {strings.map((string) => {
         const stringFrets = frets[string];
-        const stringGhostNotes = ghostNotes[string];
-        const stringPitch = getStringPitch(string);
-        return getFretHTML({fretNumber: 0, frets: stringFrets, ghostNotes: stringGhostNotes, root, stringPitch});
+        const stringGhostNotes = ghostNotes ? ghostNotes[string] : [];
+        const stringFingers = fingers ? fingers[string] : [];
+
+        return getFretHTML({
+          fretNumber: 0, 
+          string, 
+          frets: stringFrets, 
+          ghostNotes: stringGhostNotes, 
+          fingers: stringFingers, 
+          root
+        });
       })}
     </div>
   );
@@ -155,8 +170,8 @@ export default function Fretboard(props: {
         {startFret < 1 && <OpenFrets
           frets={frets}
           ghostNotes={ghostNotes}
+          fingers={fingers}
           root={root}
-          showFingers={!!fingers}
         />}
         <div className="neck">
           <Frets
