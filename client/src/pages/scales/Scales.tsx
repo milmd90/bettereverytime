@@ -66,7 +66,7 @@ export default function Scales() {
             page by clicking&nbsp;
             <CustomLink
               title='here'
-              to='/guitar-lessons#scales-and-arpeggios'
+              to='/lessons/scales-and-arpeggios'
             />.
           </p>
         </div>
@@ -99,7 +99,7 @@ export default function Scales() {
               <option value='major-arpeggio'>Major Arpeggio</option>
               <option value='minor-scale'>Minor Scale</option>
               <option value='minor-pentatonic'>Minor Pentatonic</option>
-              <option value='minor-7'>Minor 7th Arpeggio</option>
+              <option value='minor-7-arpeggio'>Minor 7th Arpeggio</option>
               <option value='minor-arpeggio'>Minor Arpeggio</option>
             </select>
           </p>

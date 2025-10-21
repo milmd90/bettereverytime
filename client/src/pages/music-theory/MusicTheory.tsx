@@ -1,5 +1,5 @@
 import '../../components/lesson/lesson.css';
-import { getMusicTheoryHeader } from '../../components/lesson/lesson';
+import { getMusicTheoryHeader } from '../../helpers/lessons';
 
 function MusicTheory(): React.ReactElement {
   return (

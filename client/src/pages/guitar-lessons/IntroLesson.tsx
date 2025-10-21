@@ -1,56 +1,12 @@
 import '../../components/lesson/lesson.css';
-import { Link } from 'react-router-dom';
-import { getGuitarLessonHeader } from '../../components/lesson/lesson';
+import { getGuitarLessonHeader } from '../../helpers/lessons';
 import CustomLink from '../../components/CustomLink';
 
 function IntroLesson(): React.ReactElement {
   return (
-    <div id='guitar-lessons' className="lesson page center">
-      <h2>Guitar Lessons</h2>
+    <div id='intro-guitar-lesson' className="lesson page center">
+      <h2>Introduction to Guitar</h2>
       <div className='column narrow'>
-        <div className='item left'>
-          <h3>
-            Table of Contents
-          </h3>
-          <ul>
-            <li>
-              <CustomLink
-                title='Introduction'
-                to='/guitar-lessons#introduction'
-              />
-            </li>
-            <li>
-              <CustomLink
-                title='Guitar Anatomy'
-                to='/guitar-lessons#guitar-anatomy'
-              />
-            </li>
-            <li>
-              <CustomLink
-                title='Reading Tabs'
-                to='/guitar-lessons#reading-tabs'
-              />
-            </li>
-            <li>
-              <CustomLink
-                title='Scales and Arpeggios'
-                to='/guitar-lessons#scales-and-arpeggios'
-              />
-            </li>
-            <li>
-              <CustomLink
-                title='Chords'
-                to='/guitar-lessons#chords'
-              />
-            </li>
-            <li>
-              <CustomLink
-                title='CAGED System'
-                to='/guitar-lessons#caged-system'
-              />
-            </li>
-          </ul>
-        </div>
         <div className='item left'>
           {getGuitarLessonHeader('Introduction')}
           <p>
@@ -62,9 +18,11 @@ function IntroLesson(): React.ReactElement {
               please reference these music theory lessons.
           </p>
           <div className='lesson-links'>
-            <Link className="center" to={`/music-theory`}>
-              Click here to learn about music theory
-            </Link>
+            <CustomLink 
+              className="center" 
+              to={`/lessons/music-theory`}
+              title='Click here to learn about music theory'
+            />
           </div>
         </div>
         <div className='item left'>
@@ -142,185 +100,6 @@ function IntroLesson(): React.ReactElement {
             A great place to start is <a href='https://www.ultimate-guitar.com/' target='_blank' rel='noreferrer'> Ultimate Guitar</a>.
             Search for a few of your favorite songs and try playing along!
           </p>
-        </div>
-        <div className='item left'>
-          {getGuitarLessonHeader('Scales and Arpeggios')}
-          <p>
-            Practicing songs and riffs is a great place to start learning guitar.
-            As you learn more songs, you will start to notice certain patterns.
-            By practicing these underlying patterns, we can build the skills that 
-              will help us to move beyond learning songs note by note.
-          </p>
-          <p>
-            The table below lists many of these common patterns: scales and arpeggios.
-            Each scale and arpeggio has links to both a practice page and a theory page.
-            On each practice page, you will find 6 different shapes for playing that scale or arpeggio.
-            Practice each shape in all 12 keys using the dropdowns at the top of the practice page.
-          </p>
-          <div id='scales-and-arpeggios-table' className='center'>
-            <table>
-              <tbody>
-                <tr>
-                  <td className='pattern-column'>
-                    Major Scale
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/scales?page=major-scale`}
-                      title='Practice'
-                    />
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/music-theory#major-scale`}
-                      title={'Theory'}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className='pattern-column'>
-                    Major Pentatonic Scale
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/scales?page=major-pentatonic`}
-                      title='Practice'
-                    />
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/music-theory#pentatonic-scale`}
-                      title={'Theory'}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className='pattern-column'>
-                    Major Arpeggio
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/scales?page=major-arpeggio`}
-                      title='Practice'
-                    />
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/music-theory#arpeggios`}
-                      title={'Theory'}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className='pattern-column'>
-                    Major 7th Arpeggio
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/scales?page=major-7-arpeggio`}
-                      title='Practice'
-                    />
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/music-theory#arpeggios`}
-                      title={'Theory'}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className='pattern-column'>
-                    Minor Scale
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/scales?page=minor-scale`}
-                      title='Practice'
-                    />
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/music-theory#minor-scale`}
-                      title={'Theory'}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className='pattern-column'>
-                    Minor Pentatonic Scale
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/scales?page=minor-pentatonic`}
-                      title='Practice'
-                    />
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/music-theory#pentatonic-scale`}
-                      title={'Theory'}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className='pattern-column'>
-                    Minor Arpeggio
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/scales?page=minor-arpeggio`}
-                      title='Practice'
-                    />
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/music-theory#arpeggios`}
-                      title={'Theory'}
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <td className='pattern-column'>
-                    Minor 7th Arpeggio
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/scales?page=minor-7-arpeggio`}
-                      title='Practice'
-                    />
-                  </td>
-                  <td>
-                    <CustomLink 
-                      className="center" 
-                      to={`/music-theory#arpeggios`}
-                      title={'Theory'}
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div className='item left'>
-          {getGuitarLessonHeader('Chords')}
-        </div>
-        <div className='item left'>
-          {getGuitarLessonHeader('CAGED System')}
         </div>
       </div>
     </div>

@@ -22,14 +22,13 @@ function Lessons() {
           <Panel
             header="Scales & Arpeggios"
             description="Practice your scales and arpeggios"
-            panelImage="/images/photos/strat.jpg"
-            circle={true}
+            panelImage="/images/screenshots/scale.png"
             handleClick={() => window.location.href = "/lessons/scales-and-arpeggios"}
           />
           <Panel
             header="CAGED System"
             description="Learn about the CAGED system"
-            panelImage="/images/diagrams/circle-of-fifths.png"
+            panelImage="/images/diagrams/caged-system.png"
             handleClick={() => window.location.href = "/lessons/caged-system"}
           />
         </div>

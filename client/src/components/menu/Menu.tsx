@@ -26,165 +26,165 @@ function Menu(props: {
       />
       <MenuFolder
         title='Guitar Lessons'
-        to='/guitar-lessons'
+        to='/lessons'
         onClick={props.onClick}
       >
         <CustomLink
           title='Introduction'
-          to='/guitar-lessons/introduction'
+          to='/lessons/introduction'
           onClick={props.onClick}
         />
         <CustomLink
           title='Scales and Arpeggios'
-          to='/guitar-lessons/scales-and-arpeggios'
+          to='/lessons/scales-and-arpeggios'
           onClick={props.onClick}
         />
         <CustomLink
           title='CAGED System'
-          to='/guitar-lessons/caged-system'
+          to='/lessons/caged-system'
           onClick={props.onClick}
         />
       </MenuFolder>
       <MenuFolder
         title='Music Theory'
-        to='/music-theory#'
+        to='/lessons/music-theory#'
         onClick={props.onClick}
       >
         <MenuFolder
           title='Pitch & Intervals'
-          to='/music-theory#sound'
+          to='/lessons/music-theory#sound'
           onClick={props.onClick}
         >
           <CustomLink
             title='Sound'
-            to='/music-theory#sound'
+            to='/lessons/music-theory#sound'
             onClick={props.onClick}
           />
           <CustomLink
             title='Pitch'
-            to='/music-theory#pitch'
+            to='/lessons/music-theory#pitch'
             onClick={props.onClick}
           />
           <CustomLink
             title='Notes'
-            to='/music-theory#notes'
+            to='/lessons/music-theory#notes'
             onClick={props.onClick}
           />
           <CustomLink
             title='Octaves'
-            to='/music-theory#octaves'
+            to='/lessons/music-theory#octaves'
             onClick={props.onClick}
           />
           <CustomLink
             title='Intervals'
-            to='/music-theory#intervals'
+            to='/lessons/music-theory#intervals'
             onClick={props.onClick}
           />
           <CustomLink
             title='Harmonic Equivalence'
-            to='/music-theory#harmonic-equivalence'
+            to='/lessons/music-theory#harmonic-equivalence'
             onClick={props.onClick}
           />
         </MenuFolder>
         <MenuFolder
           title='Scales & Key'
-          to='/music-theory#chromatic-scale'
+          to='/lessons/music-theory#chromatic-scale'
           onClick={props.onClick}
         >
           <CustomLink
             title='Chromatic Scale'
-            to='/music-theory#chromatic-scale'
+            to='/lessons/music-theory#chromatic-scale'
             onClick={props.onClick}
           />
           <CustomLink
             title='Major Scale'
-            to='/music-theory#major-scale'
+            to='/lessons/music-theory#major-scale'
             onClick={props.onClick}
           />
           <CustomLink
             title='More Intervals'
-            to='/music-theory#more-intervals'
+            to='/lessons/music-theory#more-intervals'
             onClick={props.onClick}
           />
           <CustomLink
             title='Sheet Music'
-            to='/music-theory#sheet-music'
+            to='/lessons/music-theory#sheet-music'
             onClick={props.onClick}
           />
           <CustomLink
             title='Key'
-            to='/music-theory#key'
+            to='/lessons/music-theory#key'
             onClick={props.onClick}
           />
           <CustomLink
             title='Why C major?'
-            to='/music-theory#why-c-major'
+            to='/lessons/music-theory#why-c-major'
             onClick={props.onClick}
           />
           <CustomLink
             title='Exploring of Keys'
-            to='/music-theory#exploring-other-keys'
+            to='/lessons/music-theory#exploring-other-keys'
             onClick={props.onClick}
           />
           <CustomLink
             title='Circle of Fifths'
-            to='/music-theory#circle-of-fifths'
+            to='/lessons/music-theory#circle-of-fifths'
             onClick={props.onClick}
           />
           <CustomLink
             title='Minor Scale'
-            to='/music-theory#minor-scale'
+            to='/lessons/music-theory#minor-scale'
             onClick={props.onClick}
           />
           <CustomLink
             title='Relative Minor'
-            to='/music-theory#relative-minor'
+            to='/lessons/music-theory#relative-minor'
             onClick={props.onClick}
           />
           <CustomLink
             title='Pentatonic Scale'
-            to='/music-theory#pentatonic-scale'
+            to='/lessons/music-theory#pentatonic-scale'
             onClick={props.onClick}
           />
         </MenuFolder>
         <MenuFolder
           title='Chords'
-          to='/music-theory#chords'
+          to='/lessons/music-theory#chords'
           onClick={props.onClick}
         >
           <CustomLink
             title='Chords'
-            to='/music-theory#chords'
+            to='/lessons/music-theory#chords'
             onClick={props.onClick}
           />
           <CustomLink
             title='Arpeggios'
-            to='/music-theory#arpeggios'
+            to='/lessons/music-theory#arpeggios'
             onClick={props.onClick}
           />
           <CustomLink
             title='Minor Chords'
-            to='/music-theory#minor-chords'
+            to='/lessons/music-theory#minor-chords'
             onClick={props.onClick}
           />
           <CustomLink
             title='Diatonic Chords'
-            to='/music-theory#diatonic-chords'
+            to='/lessons/music-theory#diatonic-chords'
             onClick={props.onClick}
           />
           <CustomLink
             title='Seventh Chords'
-            to='/music-theory#seventh-chords'
+            to='/lessons/music-theory#seventh-chords'
             onClick={props.onClick}
           />
           {/* <CustomLink
             title='Roman Numeral System'
-            to='/music-theory#roman-numerals'
+            to='/lessons/music-theory#roman-numerals'
             onClick={props.onClick}
           /> */}
           {/* <CustomLink
             title='Chord Progressions'
-            to='/music-theory#chord-progressions'
+            to='/lessons/music-theory#chord-progressions'
             onClick={props.onClick}
           /> */}
         </MenuFolder>
