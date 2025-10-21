@@ -31,32 +31,17 @@ function Menu(props: {
       >
         <CustomLink
           title='Introduction'
-          to='/guitar-lessons#introduction'
-          onClick={props.onClick}
-        />
-        <CustomLink
-          title='Guitar Anatomy'
-          to='/guitar-lessons#guitar-anatomy'
-          onClick={props.onClick}
-        />
-        <CustomLink
-          title='Reading Tabs'
-          to='/guitar-lessons#reading-tabs'
+          to='/guitar-lessons/introduction'
           onClick={props.onClick}
         />
         <CustomLink
           title='Scales and Arpeggios'
-          to='/guitar-lessons#scales-and-arpeggios'
-          onClick={props.onClick}
-        />
-        <CustomLink
-          title='Chords'
-          to='/guitar-lessons#chords'
+          to='/guitar-lessons/scales-and-arpeggios'
           onClick={props.onClick}
         />
         <CustomLink
           title='CAGED System'
-          to='/guitar-lessons#caged-system'
+          to='/guitar-lessons/caged-system'
           onClick={props.onClick}
         />
       </MenuFolder>

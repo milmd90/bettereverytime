@@ -20,7 +20,9 @@ import {
   Login,
   MusicTheory,
   Lessons,
-  GuitarLessons,
+  IntroLesson,
+  ScaleLesson,
+  CAGEDLesson,
   Profile,
   // Return,
   Scales,
@@ -95,16 +97,24 @@ function App() {
                   element={<Login />}
                 />
                 <Route
-                  path="/music-theory"
-                  element={<MusicTheory />}
-                />
-                <Route
                   path="/lessons"
                   element={<Lessons />}
                 />
                 <Route
-                  path="/guitar-lessons"
-                  element={<GuitarLessons />}
+                  path="lessons/music-theory"
+                  element={<MusicTheory />}
+                />
+                <Route
+                  path="/lessons/introduction"
+                  element={<IntroLesson />}
+                />
+                <Route
+                  path="/lessons/scales-and-arpeggios"
+                  element={<ScaleLesson />}
+                />
+                <Route
+                  path="/lessons/caged-system"
+                  element={<CAGEDLesson />}
                 />
                 <Route
                   path="/profile"

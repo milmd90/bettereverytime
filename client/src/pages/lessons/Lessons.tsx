@@ -10,27 +10,27 @@ function Lessons() {
             header="Music Theory"
             description="Learn music theory from the very beginning"
             panelImage="/images/diagrams/circle-of-fifths.png"
-            handleClick={() => window.location.href = "/music-theory"}
+            handleClick={() => window.location.href = "/lessons/music-theory"}
           />
           <Panel
             header="Introduction to Guitar"
             description="Guitar anatomy and reading tabs"
             panelImage="/images/photos/strat.jpg"
             circle={true}
-            handleClick={() => window.location.href = "/guitar-lessons"}
+            handleClick={() => window.location.href = "/lessons/introduction"}
           />
           <Panel
             header="Scales & Arpeggios"
             description="Practice your scales and arpeggios"
             panelImage="/images/photos/strat.jpg"
             circle={true}
-            handleClick={() => window.location.href = "/scales-and-arpeggios"}
+            handleClick={() => window.location.href = "/lessons/scales-and-arpeggios"}
           />
           <Panel
             header="CAGED System"
             description="Learn about the CAGED system"
             panelImage="/images/diagrams/circle-of-fifths.png"
-            handleClick={() => window.location.href = "/caged-system"}
+            handleClick={() => window.location.href = "/lessons/caged-system"}
           />
         </div>
       </div>
