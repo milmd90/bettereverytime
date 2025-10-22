@@ -166,14 +166,16 @@ function CAGEDFretboard(props: {
   };
 
   return (
-    <LabelledFretboard
-      root={'F'}
-      quality='Major'
-      pattern='Scale'
-      shape={props.shape}
-      frets={props.frets || notes}
-      ghostNotes={notes}
-    />
+    <div className='center'>
+      <LabelledFretboard
+        root={'F'}
+        quality='Major'
+        pattern='Scale'
+        shape={props.shape}
+        frets={props.frets || notes}
+        ghostNotes={notes}
+      />
+    </div>
   )        
 }
 
