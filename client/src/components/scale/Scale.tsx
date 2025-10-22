@@ -18,15 +18,13 @@ export default function Scale(props: {
   const scale = getScale(root, quality, pattern, shape);
 
   return (
-    <div className='left'>
-      <LabelledFretboard
-        root={root}
-        quality={quality}
-        pattern={pattern}
-        shape={shape}
-        frets={scale.frets}
-        fingers={scale.fingers}
-      />
-    </div>
+    <LabelledFretboard
+      root={root}
+      quality={quality}
+      pattern={pattern}
+      shape={shape}
+      frets={scale.frets}
+      fingers={scale.fingers}
+    />
   )
 }
