@@ -16,17 +16,16 @@ export default function Scale(props: {
   } = props;
 
   const scale = getScale(root, quality, pattern, shape)
-  const rootQualityPattern = `${root} ${quality} ${pattern}`;
-  const adjustedShapeName = getScaleLabel(shape, quality);
+  // const rootQualityPattern = `${root} ${quality} ${pattern}`;
+  // const adjustedShapeName = getScaleLabel(shape, quality);
 
   return (
     <div className='left'>
       <LabelledFretboard
-        label={`${rootQualityPattern}: ${adjustedShapeName}`}
         root={root}
         quality={quality}
         pattern={pattern}
-        shape={adjustedShapeName}
+        shape={shape}
         frets={scale.frets}
         fingers={scale.fingers}
       />

@@ -1,12 +1,13 @@
 import Fretboard from "../fretboard/Fretboard";
-import { IFingers, IScale,} from '../../helpers/common';
+import { IFingers, IScale, IScalePattern, IScaleQuality,} from '../../helpers/common';
 import { useEffect, useRef, useState } from "react";
+import { getScaleLabel } from "../../helpers/scales";
 
 export default function LabelledFretboard(props: {
-  label: string
+  label?: string
   root: string
-  quality: string
-  pattern: string
+  quality: IScaleQuality,
+  pattern: IScalePattern,
   shape?: string
   frets: IScale
   ghostNotes?: IScale
@@ -16,16 +17,24 @@ export default function LabelledFretboard(props: {
   referenceFret?: boolean
 }) {
   const {
-    label,
     root,
     quality,
     pattern,
+    shape,
     frets,
     fingers
   } = props;
   const qualityClass = `${quality}`.toLowerCase();
   const patternClass = `${pattern.replace('7', 'seven')}`.toLowerCase();
   const qualityPatternClasses = `${qualityClass} ${patternClass}`;
+  let label = props.label ;
+  if (!label) {
+    label = `${root} ${quality} ${pattern}`
+    if (shape) {
+      label += `: ${getScaleLabel(shape, quality)}`
+    }
+  };
+
   const myRef = useRef(null);
 
   /* Adjusts the fretboard position so the notes are visible in mobile */
@@ -40,7 +49,7 @@ export default function LabelledFretboard(props: {
     const center = (frameRect.left + frameRect.right) / 2;
 
     // Find center position of visible tones
-    const allTones = frame.querySelectorAll(`.finger-value`);
+    const allTones: Element[] = frame.querySelectorAll(`.finger-value`);
     let leftTonePos;
     let rightTonePos;
     Array

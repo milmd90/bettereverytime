@@ -48,7 +48,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
-              label={'E Shape'}
+              shape={'E'}
               frets={{
                 'first': [1],
                 'second': [1],
@@ -65,7 +65,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
-              label={'D Shape'}
+              shape={'D'}
               frets={{
                 'first': [5],
                 'second': [6],
@@ -81,7 +81,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
-              label={'C Shape'}
+              shape={'C'}
               frets={{
                 'first': [5],
                 'second': [6],
@@ -97,7 +97,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
-              label={'A Shape'}
+              shape={'A'}
               frets={{
                 'first': [8],
                 'second': [10],
@@ -113,7 +113,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
-              label={'G Shape'}
+              shape={'G'}
               frets={{
                 'first': [13],
                 'second': [10],
@@ -137,10 +137,9 @@ function CAGEDLesson(): React.ReactElement {
 }
 
 function CAGEDFretboard(props: {
-  label?: string
   frets?: IScale
+  shape?: string
 }): React.ReactElement {
-  const {label} = props;
   const notes = {
     'first': [1, 5, 8, 13],
     'second': [1, 6, 10, 13],
@@ -153,10 +152,10 @@ function CAGEDFretboard(props: {
   return (
     <div className='center'>
       <LabelledFretboard
-        label={label ? `F Major: ${label}` : ''}
         root={'F'}
-        quality='major'
-        pattern='scale'
+        quality='Major'
+        pattern='Scale'
+        shape={props.shape}
         frets={props.frets || notes}
         ghostNotes={notes}
       />
