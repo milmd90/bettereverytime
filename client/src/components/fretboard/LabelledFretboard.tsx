@@ -1,13 +1,13 @@
 import Fretboard from "../fretboard/Fretboard";
 import { IFingers, IScale,} from '../../helpers/common';
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function LabelledFretboard(props: {
   label: string
   root: string
   quality: string
   pattern: string
-  shape: string
+  shape?: string
   frets: IScale
   ghostNotes?: IScale
   fingers?: IFingers
@@ -20,28 +20,27 @@ export default function LabelledFretboard(props: {
     root,
     quality,
     pattern,
-    shape,
     frets,
     fingers
   } = props;
   const qualityClass = `${quality}`.toLowerCase();
   const patternClass = `${pattern.replace('7', 'seven')}`.toLowerCase();
   const qualityPatternClasses = `${qualityClass} ${patternClass}`;
-  const rootQualityPattern = `${root} ${qualityPatternClasses} ${shape}`;
-  const fretboardId = rootQualityPattern.replace('/', ' ').split(' ').join('-').toLowerCase();
+  const myRef = useRef(null);
 
   /* Adjusts the fretboard position so the notes are visible in mobile */
   const [offset, setOffset] = useState(0);
-  function updateOffset() {
-    const frame = document.getElementById(fretboardId);
-    if (!frame) return;
+  function updateOffset(frame) {
+    if (!frame) {
+      return;
+    }
 
     // Find fretboard center
     const frameRect = frame.getBoundingClientRect();
     const center = (frameRect.left + frameRect.right) / 2;
 
     // Find center position of visible tones
-    const allTones = document.querySelectorAll(`#${fretboardId} .finger-value`);
+    const allTones = frame.querySelectorAll(`.finger-value`);
     let leftTonePos;
     let rightTonePos;
     Array
@@ -60,15 +59,15 @@ export default function LabelledFretboard(props: {
   }
 
   useEffect(() => {
-    updateOffset()
+    updateOffset(myRef.current)
   }, [frets])
 
   return (
-    <div className='labelled-fretboard'>
+    <div className='labelled-fretboard' ref={myRef}>
       <h4 className='fretboard-label'>
         {label}
       </h4>
-      <div id={`${fretboardId}`} className={`fretboard-window ${qualityPatternClasses}`}>
+      <div className={`fretboard-window ${qualityPatternClasses}`}>
         <div className='fretboard-offset' style={{left: offset}}>
           <Fretboard
             frets={frets}
