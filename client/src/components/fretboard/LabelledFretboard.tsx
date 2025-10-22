@@ -1,5 +1,6 @@
 import Fretboard from "../fretboard/Fretboard";
 import { IFingers, IScale,} from '../../helpers/common';
+import { useEffect, useState } from "react";
 
 export default function LabelledFretboard(props: {
   label: string
@@ -23,7 +24,6 @@ export default function LabelledFretboard(props: {
     frets,
     fingers
   } = props;
-  
   const qualityClass = `${quality}`.toLowerCase();
   const patternClass = `${pattern.replace('7', 'seven')}`.toLowerCase();
   const qualityPatternClasses = `${qualityClass} ${patternClass}`;
@@ -31,16 +31,19 @@ export default function LabelledFretboard(props: {
   const fretboardId = rootQualityPattern.replace('/', ' ').split(' ').join('-').toLowerCase();
 
   /* Adjusts the fretboard position so the notes are visible in mobile */
-  function getOffset() {
+  const [offset, setOffset] = useState(0);
+  function updateOffset() {
+    console.log('updateOffset')
+
     // Find fretboard center
     const frame = document.getElementById(fretboardId);
-    if (!frame) return 0;
+    // console.log({frame})
+    if (!frame) return;
 
     const frameRect = frame.getBoundingClientRect();
     const center = (frameRect.left + frameRect.right) / 2;
 
     // Find center position of visible tones
-    console.log({fretboard:document.querySelectorAll(`#${fretboardId}`)})
     const allTones = document.querySelectorAll(`#${fretboardId} .finger-value`);
     let leftTonePos;
     let rightTonePos;
@@ -54,11 +57,14 @@ export default function LabelledFretboard(props: {
         if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
       });
     const toneCenter = (leftTonePos + rightTonePos) / 2;
-    const offset = toneCenter ? center - toneCenter : 0;
+    const newOffset = toneCenter ? offset + center - toneCenter : 0;
 
-    // console.log({center, toneCenter, leftTonePos, rightTonePos, numTones: allTones.length, allTones})
-    return offset;
+    setOffset(newOffset);
   }
+
+  useEffect(() => {
+    updateOffset()
+  }, [frets])
 
   return (
     <div className='labelled-fretboard'>
@@ -66,7 +72,7 @@ export default function LabelledFretboard(props: {
         {label}
       </h4>
       <div id={`${fretboardId}`} className={`fretboard-window ${qualityPatternClasses}`}>
-        <div className='fretboard-offset' style={{left: getOffset()}}>
+        <div className='fretboard-offset' style={{left: offset}}>
           <Fretboard
             frets={frets}
             fingers={fingers}

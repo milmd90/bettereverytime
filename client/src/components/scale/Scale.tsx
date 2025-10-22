@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import LabelledFretboard from '../fretboard/LabelledFretboard';
 import { getScale, getScaleLabel } from "../../helpers/scales";
 import { IScalePattern, IScaleQuality } from '../../helpers/common';
@@ -16,12 +15,7 @@ export default function Scale(props: {
     shape,
   } = props;
 
-  const [scale, setScale] = useState(getScale(root, quality, pattern, shape));
-
-  useEffect(() => {
-    setScale(getScale(root, quality, pattern, shape));
-  }, [root, quality, pattern, shape])
-
+  const scale = getScale(root, quality, pattern, shape)
   const rootQualityPattern = `${root} ${quality} ${pattern}`;
   const adjustedShapeName = getScaleLabel(shape, quality);
 
