@@ -143,11 +143,11 @@ function OpenFrets(props: {
 }
 
 export default function Fretboard(props: {
+  root: string
   frets: IScale
   ghostNotes?: IScale
   fingers?: IFingers
-  root: string,
-  startFret?: number,
+  startFret?: number
   endFret?: number
   referenceFret?: boolean
 }) {
