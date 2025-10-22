@@ -32,6 +32,7 @@ export default function Scale(props: {
         root={root}
         quality={quality}
         pattern={pattern}
+        shape={adjustedShapeName}
         frets={scale.frets}
         fingers={scale.fingers}
       />

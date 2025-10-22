@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import Fretboard from "../fretboard/Fretboard";
 import { IFingers, IScale,} from '../../helpers/common';
 
@@ -7,6 +6,7 @@ export default function LabelledFretboard(props: {
   root: string
   quality: string
   pattern: string
+  shape: string
   frets: IScale
   ghostNotes?: IScale
   fingers?: IFingers
@@ -19,26 +19,28 @@ export default function LabelledFretboard(props: {
     root,
     quality,
     pattern,
+    shape,
     frets,
     fingers
   } = props;
   
-  const [offset, setOffset] = useState(0);
+  const qualityClass = `${quality}`.toLowerCase();
+  const patternClass = `${pattern.replace('7', 'seven')}`.toLowerCase();
+  const qualityPatternClasses = `${qualityClass} ${patternClass}`;
+  const rootQualityPattern = `${root} ${qualityPatternClasses} ${shape}`;
+  const fretboardId = rootQualityPattern.replace('/', ' ').split(' ').join('-').toLowerCase();
 
-  const qualityClasses = `${quality}`.toLowerCase();
-  const patternClasses = `${pattern.replace('7', 'seven')}`.toLowerCase();
-  const qualityPatternClasses = `${qualityClasses} ${patternClasses}`;
-  const fretboardId = qualityPatternClasses.replace('/', ' ').split(' ').join('-');
-
-  // Adjusts the fretboard position so the notes are visible in mobile
-  useEffect(() => {
+  /* Adjusts the fretboard position so the notes are visible in mobile */
+  function getOffset() {
     // Find fretboard center
     const frame = document.getElementById(fretboardId);
-    if (!frame) return;
+    if (!frame) return 0;
+
     const frameRect = frame.getBoundingClientRect();
     const center = (frameRect.left + frameRect.right) / 2;
 
     // Find center position of visible tones
+    console.log({fretboard:document.querySelectorAll(`#${fretboardId}`)})
     const allTones = document.querySelectorAll(`#${fretboardId} .finger-value`);
     let leftTonePos;
     let rightTonePos;
@@ -52,12 +54,11 @@ export default function LabelledFretboard(props: {
         if (!rightTonePos || rightTonePos < tonePos) rightTonePos = tonePos;
       });
     const toneCenter = (leftTonePos + rightTonePos) / 2;
-    if (!toneCenter) return;
+    const offset = toneCenter ? center - toneCenter : 0;
 
-    // This calculation is magic
-    // Document later
-    setOffset(offset + center - toneCenter);
-  }, [fretboardId])
+    // console.log({center, toneCenter, leftTonePos, rightTonePos, numTones: allTones.length, allTones})
+    return offset;
+  }
 
   return (
     <div className='labelled-fretboard'>
@@ -65,7 +66,7 @@ export default function LabelledFretboard(props: {
         {label}
       </h4>
       <div id={`${fretboardId}`} className={`fretboard-window ${qualityPatternClasses}`}>
-        <div className='fretboard-offset' style={{ left: offset }}>
+        <div className='fretboard-offset' style={{left: getOffset()}}>
           <Fretboard
             frets={frets}
             fingers={fingers}
