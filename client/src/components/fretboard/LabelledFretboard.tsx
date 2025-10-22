@@ -3,7 +3,7 @@ import Fretboard from "../fretboard/Fretboard";
 import { IFingers, IScale,} from '../../helpers/common';
 
 export default function LabelledFretboard(props: {
-  label?: string
+  label: string
   root: string
   quality: string
   pattern: string
@@ -60,12 +60,12 @@ export default function LabelledFretboard(props: {
   }, [fretboardId])
 
   return (
-    <div className='left'>
-      <h3 className='scale-header'>
+    <div className='labelled-fretboard'>
+      <h4 className='label'>
         {label}
-      </h3>
+      </h4>
       <div id={`${fretboardId}`} className={`pattern ${qualityPatternClasses}`}>
-        <div className='scale-offset' style={{ left: offset }}>
+        <div className='fretboard-offset' style={{ left: offset }}>
           <Fretboard
             frets={frets}
             fingers={fingers}

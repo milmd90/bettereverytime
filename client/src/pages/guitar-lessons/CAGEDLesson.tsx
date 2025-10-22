@@ -1,4 +1,4 @@
-import Fretboard from '../../components/fretboard/Fretboard';
+import LabelledFretboard from '../../components/fretboard/LabelledFretboard';
 import '../../components/lessons/lessons.css';
 import { IScale } from '../../helpers/common';
 import { getSectionHeader } from '../../helpers/lessons';
@@ -48,6 +48,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              label={'E Shape'}
               frets={{
                 'first': [1],
                 'second': [1],
@@ -64,6 +65,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              label={'D Shape'}
               frets={{
                 'first': [5],
                 'second': [6],
@@ -79,6 +81,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              label={'C Shape'}
               frets={{
                 'first': [5],
                 'second': [6],
@@ -94,6 +97,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              label={'A Shape'}
               frets={{
                 'first': [8],
                 'second': [10],
@@ -109,6 +113,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              label={'G Shape'}
               frets={{
                 'first': [13],
                 'second': [10],
@@ -132,8 +137,10 @@ function CAGEDLesson(): React.ReactElement {
 }
 
 function CAGEDFretboard(props: {
+  label?: string
   frets?: IScale
 }): React.ReactElement {
+  const label = props.label;
   const notes = {
     'first': [1, 5, 8, 13],
     'second': [1, 6, 10, 13],
@@ -145,10 +152,13 @@ function CAGEDFretboard(props: {
 
   return (
     <div className='center'>
-      <Fretboard
+      <LabelledFretboard
+        label={label ? `F Major: ${label}` : ''}
+        root={'F'}
+        quality='major'
+        pattern='scale'
         frets={props.frets || notes}
         ghostNotes={notes}
-        root={'F'}
       />
     </div>
   )        

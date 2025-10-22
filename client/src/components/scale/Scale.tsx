@@ -1,4 +1,3 @@
-import './scale.css';
 import { useEffect, useState } from "react";
 import LabelledFretboard from '../fretboard/LabelledFretboard';
 import { getScale, getScaleLabel } from "../../helpers/scales";

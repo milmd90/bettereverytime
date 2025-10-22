@@ -167,7 +167,7 @@ export default function Fretboard(props: {
 
   return (
     <div className={`fretboard`}>
-      <div className="fretboard-content">
+      <div className='fretboard-content'>
         {startFret < 1 && <OpenFrets
           frets={frets}
           ghostNotes={ghostNotes}

@@ -10,7 +10,7 @@
   display: none;
 }
 
-.labelled-fretboard {
+.chord-diagram > div {
   display: flex;
   flex-direction: row;
   transform: rotate(90deg) scale(.7);
@@ -19,7 +19,7 @@
   border-radius: 8px;
 }
 
-.fretboard-label {
+.chord-diagram-label {
   writing-mode: sideways-lr;
   margin: 0 4px 0 8px;
   font-size: 20px;

@@ -17,19 +17,17 @@ function ChordDiagram(props: {
 
   return (
     <div className={`chord-diagram ${props.hide ? 'hide' : ''}`}>
-      <div className='labelled-fretboard'>
-        <div className="fretboard-label">
-          {props.root} {props.quality}
-        </div>
-        <Fretboard
-          frets={scale}
-          fingers={fingers}
-          root={props.root}
-          startFret={min}
-          endFret={max}
-          referenceFret={true}
-        />
-      </div >
+      <div className='chord-diagram-label'>
+        {props.root} {props.quality}
+      </div>
+      <Fretboard
+        frets={scale}
+        fingers={fingers}
+        root={props.root}
+        startFret={min}
+        endFret={max}
+        referenceFret={true}
+      />
     </div>
   )
 }
