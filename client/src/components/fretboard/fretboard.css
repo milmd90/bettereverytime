@@ -226,6 +226,7 @@
 
 @media all and (max-width: 730px) {
   .fretboard-window {
+    display: flex;
     flex-direction: row;
     width: 300px;
     overflow-x: hidden;

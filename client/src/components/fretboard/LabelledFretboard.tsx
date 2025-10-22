@@ -33,13 +33,10 @@ export default function LabelledFretboard(props: {
   /* Adjusts the fretboard position so the notes are visible in mobile */
   const [offset, setOffset] = useState(0);
   function updateOffset() {
-    console.log('updateOffset')
-
-    // Find fretboard center
     const frame = document.getElementById(fretboardId);
-    // console.log({frame})
     if (!frame) return;
 
+    // Find fretboard center
     const frameRect = frame.getBoundingClientRect();
     const center = (frameRect.left + frameRect.right) / 2;
 
