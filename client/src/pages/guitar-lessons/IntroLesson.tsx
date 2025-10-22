@@ -47,9 +47,9 @@ function IntroLesson(): React.ReactElement {
                   are used to tune the guitar by tightening or loosening the strings.
               </p>
             </div>
-            <img className="diagram desktop" src='/images/diagrams/guitar-anatomy.png' alt='labelled guitar diagram' />
+            <img className="diagram desktop" src='/images/diagrams/guitar-anatomy-labelled.png' alt='labelled guitar diagram' />
           </div>
-          <img className="diagram mobile" src='/images/diagrams/guitar-anatomy.png' alt='labelled guitar diagram' />
+          <img className="diagram mobile" src='/images/diagrams/guitar-anatomy-labelled.png' alt='labelled guitar diagram' />
               <p>
                 While the bridge and tuners connect the strings to the guitar, 
                   there are two other components that allow the strings vibrate freely: the saddle and the nut.
