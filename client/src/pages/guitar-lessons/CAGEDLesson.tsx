@@ -33,7 +33,7 @@ function CAGEDLesson(): React.ReactElement {
               and transpose them up the fretboard to play any chord we want!
           </p>
         </div>
-        <div className='item left'>
+        <div className='left'>
           {getCAGEDLessonHeader('Example: F Major')}
           <div className='item'>
             <p>
@@ -130,12 +130,22 @@ function CAGEDLesson(): React.ReactElement {
               Put it all together and whadya got?
             </p>
           </div>
-          <div className='item'>
+          <div className=''>
             <CAGEDFretboard />
           </div>
         </div>
         <div className='item left'>
-          {getCAGEDLessonHeader('CAGED Scales')}
+          {getCAGEDLessonHeader('Beyond Major Chords')}
+          <div className=''>
+            <p>
+              Throughout this lesson, we have only discussed F major chords.
+              However, this technique can be applied to any chord of any quality.
+              For example, if we want to find ways to play minor chords, 
+                simply start with minor open chord shapes before transposing.
+              Futhermore, the CAGED system works for scales as well as chords.
+              Open position scale patterns can be moved up the fretboard to play in other keys.
+            </p>
+          </div>
         </div>
       </div>
     </div>
