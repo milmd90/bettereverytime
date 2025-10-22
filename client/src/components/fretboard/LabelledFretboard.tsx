@@ -61,10 +61,10 @@ export default function LabelledFretboard(props: {
 
   return (
     <div className='labelled-fretboard'>
-      <h4 className='label'>
+      <h4 className='fretboard-label'>
         {label}
       </h4>
-      <div id={`${fretboardId}`} className={`pattern ${qualityPatternClasses}`}>
+      <div id={`${fretboardId}`} className={`fretboard-window ${qualityPatternClasses}`}>
         <div className='fretboard-offset' style={{ left: offset }}>
           <Fretboard
             frets={frets}

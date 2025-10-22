@@ -140,7 +140,7 @@ function CAGEDFretboard(props: {
   label?: string
   frets?: IScale
 }): React.ReactElement {
-  const label = props.label;
+  const {label} = props;
   const notes = {
     'first': [1, 5, 8, 13],
     'second': [1, 6, 10, 13],

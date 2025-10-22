@@ -166,7 +166,7 @@ export default function Fretboard(props: {
   const fretNumbers = [...fretMarkers, referenceFret];
 
   return (
-    <div className={`fretboard`}>
+    <div className='fretboard'>
       <div className='fretboard-content'>
         {startFret < 1 && <OpenFrets
           frets={frets}
