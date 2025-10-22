@@ -13,7 +13,7 @@ function CAGEDLesson(): React.ReactElement {
       <h2>CAGED System</h2>
       <div className='column narrow'>
         <div className='item left'>
-          {getCAGEDLessonHeader('Introduction')}
+          {getCAGEDLessonHeader('Overview')}
           <p>
             The CAGED system is a way of thinking of all chords 
               in terms of the open chord shapes C, A, G, E and D.
@@ -34,9 +34,17 @@ function CAGEDLesson(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getCAGEDLessonHeader('CAGED Example')}
+          {getCAGEDLessonHeader('CAGED Shapes')}
           <p>
+            Let's take a look at the ways we can play an F major using the CAGED system.
             Below is a fretboard showing notes that can be used to play a F major chord.
+          </p>
+          <div className='center'>
+            <CAGEDFretboard />
+          </div>
+          <p>
+            We have already discussed the first shape we can use to play an F major: E.
+            An F barre on the first fret is equivalent to playing an open E major moved up one half step.
           </p>
           <div className='center'>
             <CAGEDFretboard
@@ -51,7 +59,8 @@ function CAGEDLesson(): React.ReactElement {
             />
           </div>
           <p>
-            Below is a fretboard showing notes that can be used to play a F major chord.
+            Moving up the neck, the next shape we can use is D.
+            An F barre on the third fret is equivalent to playing an open D major moved up three half steps.
           </p>
           <div className='center'>
             <CAGEDFretboard
@@ -66,7 +75,7 @@ function CAGEDLesson(): React.ReactElement {
             />
           </div>
           <p>
-            Below is a fretboard showing notes that can be used to play a F major chord.
+            An open C major shape moved up 5 frets creates an F major barre chord.
           </p>
           <div className='center'>
             <CAGEDFretboard
@@ -81,7 +90,7 @@ function CAGEDLesson(): React.ReactElement {
             />
           </div>
           <p>
-            Below is a fretboard showing notes that can be used to play a F major chord.
+            The F major chord below uses an A major shape on the 7th fret.
           </p>
           <div className='center'>
             <CAGEDFretboard
@@ -96,7 +105,7 @@ function CAGEDLesson(): React.ReactElement {
             />
           </div>
           <p>
-            Below is a fretboard showing notes that can be used to play a F major chord.
+            Finally, the F major chord below uses an G major shape on the 9th fret.
           </p>
           <div className='center'>
             <CAGEDFretboard
@@ -107,21 +116,6 @@ function CAGEDLesson(): React.ReactElement {
                 'fourth': [10],
                 'fifth': [12],
                 'sixth': [13],
-              }}
-            />
-          </div>
-          <p>
-            Below is a fretboard showing notes that can be used to play a F major chord.
-          </p>
-          <div className='center'>
-            <CAGEDFretboard
-              frets={{
-                'first': [1, 5, 8, 13],
-                'second': [1, 6, 10, 13],
-                'third': [2, 5, 10, 14],
-                'fourth': [3, 7, 10, 15],
-                'fifth': [3, 8, 12, 15],
-                'sixth': [1, 5, 8, 13],
               }}
             />
           </div>
@@ -153,14 +147,7 @@ function CAGEDFretboard(props: {
     <div className='center'>
       <Fretboard
         frets={props.frets || notes}
-        ghostNotes={{
-          'first': [1, 5, 8, 13],
-          'second': [1, 6, 10, 13],
-          'third': [2, 5, 10, 14],
-          'fourth': [3, 7, 10, 15],
-          'fifth': [3, 8, 12, 15],
-          'sixth': [1, 5, 8, 13],
-        }}
+        ghostNotes={notes}
         root={'F'}
       />
     </div>
