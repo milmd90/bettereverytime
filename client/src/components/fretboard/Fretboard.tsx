@@ -35,14 +35,25 @@ function getFretHTML(props: {
   const toneClass = `tone-${fretMatch ? getTone(root, fretNumber, stringPitch) : 'x'}`;
 
   const index = stringFrets.indexOf(fretNumber);
-  let fingerNumber = fingers && index >= 0 ? stringFingers[index] : undefined;
-  if (fretNumber === 0 && fingerNumber) {
-    fingerNumber = 0;
+  let fingerValue = fingers && index >= 0 ? stringFingers[index] : undefined;
+
+  const classList = ['fret-note'];
+  classList.push(toneClass)
+  if (fretMatch) {
+    classList.push('note');
+  }
+  if (fingerValue >= 0) {
+    classList.push('finger-value');
+  }
+
+  // adjusts for open strings
+  if (fretNumber === 0 && fingerValue) {
+    fingerValue = 0;
   }
 
   return <span key={`${string}-${fretNumber}`} className={`fret-box fret-${fretNumber}`}>
-    {noteMatch && <div className={`finger-value ${toneClass}`}>
-      {fingerNumber}
+    {noteMatch && <div className={classList.join(' ')}>
+      {fingerValue}
     </div>}
   </span>
 }

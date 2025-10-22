@@ -1,7 +1,7 @@
 import Fretboard from "../fretboard/Fretboard";
 import { IFingers, IScale, IScalePattern, IScaleQuality,} from '../../helpers/common';
 import { useEffect, useRef, useState } from "react";
-import { getScaleLabel } from "../../helpers/scales";
+import { getFretboardLabel } from "../../helpers/fretboard";
 
 export default function LabelledFretboard(props: {
   label?: string
@@ -22,6 +22,7 @@ export default function LabelledFretboard(props: {
     pattern,
     shape,
     frets,
+    ghostNotes,
     fingers
   } = props;
   const qualityClass = `${quality}`.toLowerCase();
@@ -31,9 +32,9 @@ export default function LabelledFretboard(props: {
   if (!label) {
     label = `${root} ${quality} ${pattern}`
     if (shape) {
-      label += `: ${getScaleLabel(shape, quality)}`
+      label += `: ${getFretboardLabel(shape, quality)}`
     }
-  };
+  }
 
   const myRef = useRef(null);
 
@@ -49,7 +50,7 @@ export default function LabelledFretboard(props: {
     const center = (frameRect.left + frameRect.right) / 2;
 
     // Find center position of visible tones
-    const allTones: Element[] = frame.querySelectorAll(`.finger-value`);
+    const allTones: Element[] = frame.querySelectorAll('.note');
     let leftTonePos;
     let rightTonePos;
     Array
@@ -80,6 +81,7 @@ export default function LabelledFretboard(props: {
         <div className='fretboard-offset' style={{left: offset}}>
           <Fretboard
             frets={frets}
+            ghostNotes={ghostNotes}
             fingers={fingers}
             root={root}
           />

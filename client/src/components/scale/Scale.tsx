@@ -1,5 +1,5 @@
 import LabelledFretboard from '../fretboard/LabelledFretboard';
-import { getScale, getScaleLabel } from "../../helpers/scales";
+import { getScale } from "../../helpers/scales";
 import { IScalePattern, IScaleQuality } from '../../helpers/common';
 
 export default function Scale(props: {
@@ -15,9 +15,7 @@ export default function Scale(props: {
     shape,
   } = props;
 
-  const scale = getScale(root, quality, pattern, shape)
-  // const rootQualityPattern = `${root} ${quality} ${pattern}`;
-  // const adjustedShapeName = getScaleLabel(shape, quality);
+  const scale = getScale(root, quality, pattern, shape);
 
   return (
     <div className='left'>

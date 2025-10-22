@@ -1,4 +1,4 @@
-import { IScale, IScalePattern, IScaleQuality, strings } from "./common";
+import { getAdjustedShapeName, IScale, IScalePattern, IScaleQuality, strings } from "./common";
 import { pitchDifference } from '../helpers/pitchTones';
 
 const baseScales = {
@@ -247,33 +247,4 @@ function getMinScaleFretValue(scale: IScale): number {
 function getTransposeValue(key: string, quality: IScaleQuality): number {
   const value = pitchDifference('D', key);
   return quality.includes('Minor') ? value + 3 : value;
-}
-
-function getAdjustedShapeName(shape: string, quality: IScaleQuality): string {
-  if (quality === "Major") {
-    return shape;
-  }
-
-  let minorShape = '';
-  if (shape === "C") {
-    minorShape = "A";
-  } else if (shape === "A") {
-    minorShape = "G";
-  } else if (shape === "A/G") {
-    minorShape = "E/G";
-  } else if (shape === "G") {
-    minorShape = "E";
-  } else if (shape === "E") {
-    minorShape = "D";
-  } else if (shape === "D") {
-    minorShape = "C";
-  } else {
-    console.log({shape, quality})
-    throw Error('Unsupported shape calculation');
-  }
-  return minorShape; 
-}
-
-export function getScaleLabel(shape: string, quality: IScaleQuality): string {
-  return `${getAdjustedShapeName(shape, quality)} ${quality} Shape`; 
 }
