@@ -1,4 +1,4 @@
-import Fretboard from '../../components/fretboard/Fretboard';
+import LabelledFretboard from '../../components/fretboard/LabelledFretboard';
 import '../../components/lessons/lessons.css';
 import { IScale } from '../../helpers/common';
 import { getSectionHeader } from '../../helpers/lessons';
@@ -48,6 +48,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              shape={'E'}
               frets={{
                 'first': [1],
                 'second': [1],
@@ -64,6 +65,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              shape={'D'}
               frets={{
                 'first': [5],
                 'second': [6],
@@ -79,6 +81,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              shape={'C'}
               frets={{
                 'first': [5],
                 'second': [6],
@@ -94,6 +97,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              shape={'A'}
               frets={{
                 'first': [8],
                 'second': [10],
@@ -109,6 +113,7 @@ function CAGEDLesson(): React.ReactElement {
           </p>
           <div className='center'>
             <CAGEDFretboard
+              shape={'G'}
               frets={{
                 'first': [13],
                 'second': [10],
@@ -133,6 +138,7 @@ function CAGEDLesson(): React.ReactElement {
 
 function CAGEDFretboard(props: {
   frets?: IScale
+  shape?: string
 }): React.ReactElement {
   const notes = {
     'first': [1, 5, 8, 13],
@@ -145,10 +151,13 @@ function CAGEDFretboard(props: {
 
   return (
     <div className='center'>
-      <Fretboard
+      <LabelledFretboard
+        root={'F'}
+        quality='Major'
+        pattern='Scale'
+        shape={props.shape}
         frets={props.frets || notes}
         ghostNotes={notes}
-        root={'F'}
       />
     </div>
   )        
