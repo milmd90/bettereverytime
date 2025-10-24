@@ -296,6 +296,22 @@ function MusicTheory(): React.ReactElement {
         </div>
         <div className='item left'>
           {getMusicTheoryHeader('Pentatonic Scale')} 
+          <p>
+            When people refer to a major or minor scale, they usually mean a major or minor diatonic scale.
+            A diatonic scale is a seven note scale based on the pattern of half and whole steps we have discussed.
+            However, there are also non-diatonic scales.
+            The only non-diatonic scale we will discuss is the pentatonic scale.
+          </p>
+          <p>
+            As you might have guessed from "penta", the pentatonic scale has only 5 notes.
+            You can think of the pentatonic scale as a subset of notes from the diatonic scale.
+            Specifically, the major diatonic scale includes the 1st, 2nd, 3rd, 5th, and 6th notes 
+              from the major diatonic scale.
+            There is also a minor pentatonic scale, which includes the 1st, 3rd, 4th, 5th, and 7th notes
+              from the minor diatonic scale.
+            Just like relative major and minor diatonic scales, relative pentatonic scales also share the 
+              same set of notes.
+          </p>
         </div>
         <div className='item left'>
           {getMusicTheoryHeader('Chords')} 
@@ -336,6 +352,14 @@ function MusicTheory(): React.ReactElement {
         </div>
         <div className='item left'>
           {getMusicTheoryHeader('Arpeggios')} 
+          <p>
+            Arpeggios and chords are very similar; 
+            the difference being that notes in a chord are played at the same time, 
+              and arpeggios one after the other like a scale.
+            For example, a D major arpeggio is just the notes of a D major chord played, either ascending or descending.
+            Since a D major chord is D, F# and A played together,
+              we could play a D major arpeggio by playing D, F#, then A.
+          </p>
         </div>
         <div className='item left'>
           {getMusicTheoryHeader('Minor Chords')} 
