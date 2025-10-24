@@ -1,6 +1,103 @@
+.fretboard-label {
+  margin-left: 30px;
+}
+
 .fretboard {
   display: flex;
   flex-direction: column;
+  --fret-scale: 60;
+}
+
+.fretboard .fret-0 {
+  width: 30px;
+}
+
+.fretboard .fret-1 {
+  width: calc(0.944px * var(--fret-scale));
+}
+
+.fretboard .fret-2 {
+  width: calc(0.891px * var(--fret-scale));
+}
+
+.fretboard .fret-3 {
+  width: calc(0.841px * var(--fret-scale));
+}
+
+.fretboard .fret-4 {
+  width: calc(0.794px * var(--fret-scale));
+}
+
+.fretboard .fret-5 {
+  width: calc(0.749px * var(--fret-scale));
+}
+
+.fretboard .fret-6 {
+  width: calc(.707px * var(--fret-scale));
+}
+
+.fretboard .fret-7 {
+  width: calc(.667px * var(--fret-scale));
+}
+
+.fretboard .fret-8 {
+  width: calc(.630px * var(--fret-scale));
+}
+
+.fretboard .fret-9 {
+  width: calc(.5951px * var(--fret-scale));
+}
+
+.fretboard .fret-10 {
+  width: calc(.561px * var(--fret-scale));
+}
+
+.fretboard .fret-11 {
+  width: calc(.530px * var(--fret-scale));
+}
+
+.fretboard .fret-12 {
+  width: calc(.500px * var(--fret-scale));
+}
+
+.fretboard .fret-13 {
+  width: calc(.472px * var(--fret-scale));
+}
+
+.fretboard .fret-14 {
+  width: calc(.445px * var(--fret-scale));
+}
+
+.fretboard .fret-15 {
+  width: calc(.420px * var(--fret-scale));
+}
+
+.fretboard .fret-16 {
+  width: calc(.397px * var(--fret-scale));
+}
+
+.fretboard .fret-17 {
+  width: calc(.375px * var(--fret-scale));
+}
+
+.fretboard .fret-18 {
+  width: calc(.354px * var(--fret-scale));
+}
+
+.fretboard .fret-19 {
+  width: calc(.334px * var(--fret-scale));
+}
+
+.fretboard .fret-20 {
+  width: calc(.315px * var(--fret-scale));
+}
+
+.fretboard .fret-21 {
+  width: calc(297px * var(--fret-scale));
+}
+
+.fretboard .fret-22 {
+  width: calc(1px * var(--fret-scale));
 }
 
 .fretboard-content {
@@ -33,7 +130,7 @@
   display: flex;
   position: absolute;
   height: 100%;
-  top: -.4px;
+  top: 0px;
 }
 
 .fret {
@@ -90,11 +187,51 @@
   top: 12px;
 }
 
-.finger-value {
+.fret-note {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 24px;
   width: 24px;
   border-radius: 50%;
+}
+
+/* minor penta hide */
+.minor.pentatonic .fretboard .tone-2,
+.minor.pentatonic .fretboard .tone-8 {
+  display: none;
+}
+
+/* major penta hide */
+.major.pentatonic .fretboard .tone-5,
+.major.pentatonic .fretboard .tone-11 {
+  display: none;
+}
+
+.arpeggio .fretboard .tone-1,
+.arpeggio .fretboard .tone-2,
+.arpeggio .fretboard .tone-5,
+.arpeggio .fretboard .tone-6, 
+.arpeggio .fretboard .tone-8,
+.arpeggio .fretboard .tone-9,
+.arpeggio .fretboard .tone-10,
+.arpeggio .fretboard .tone-11 {
+  display: none;
+}
+
+.seventh .fretboard .tone-10,
+.seventh .fretboard .tone-11 {
+  display: flex;
+}
+
+@media all and (max-width: 730px) {
+  .fretboard-window {
+    display: flex;
+    flex-direction: row;
+    width: 300px;
+    overflow-x: hidden;
+  }
+  .fretboard-offset {
+    position: relative;
+  }
 }

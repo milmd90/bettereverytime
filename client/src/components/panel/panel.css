@@ -1,3 +1,14 @@
+.panels {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+  align-items: stretch;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
 .panel {
   display: flex;
   flex-direction: column;
@@ -37,10 +48,18 @@
   display: flex;
   justify-content: center;
   margin-bottom: 8px;
+  height: 150px;
+
+}
+
+.panel-content div {
+  display: flex;
 }
 
 .panel-content img {
-  height: 150px;
+  max-height: 150px;
+  max-width: 100%;
+  margin: auto;
 }
 
 .panel-title {

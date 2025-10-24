@@ -21,7 +21,7 @@ export default function Modal(props: ModalProps) {
         ignoreClickSelectors={props.ignoreClickSelectors}
       >
         <div id="modal-content">
-          <h3>{title}</h3>
+          <h3 className='center'>{title}</h3>
           {messages.length > 0 && <div id="modal-messages">
             {messages.map((message, i) => {
               return <p key={i}>{message}</p>

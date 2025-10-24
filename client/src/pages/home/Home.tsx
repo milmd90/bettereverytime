@@ -1,4 +1,3 @@
-import './home.css';
 import { useState } from 'react';
 import Panel from "../../components/panel/Panel";
 import Banner from '../../components/banner/Banner';
@@ -20,8 +19,8 @@ function Home() {
         />}
 
         <h2>Welcome to Better Every Time!</h2>
-        <h4>Guitar Tools and Lessons</h4>
-        <div className="home-panels home-section"> 
+        <h3>Guitar Tools and Lessons</h3>
+        <div className="panels"> 
           <Panel
             header="Tabulator"
             description="Generate tabs from chord progressions"
@@ -33,17 +32,19 @@ function Home() {
             description="Visualize guitar scales and arpeggios"
             panelImage="/images/screenshots/scale.png"
             handleClick={() => window.location.href = "/scales"}
-          />     
+          />
           <Panel
-            header="Music Theory"
-            description="Learn music theory from the very beginning"
-            panelImage="/images/music-theory/circle-of-fifths.png"
-            handleClick={() => window.location.href = "/music-theory"}
-          />     
+            header="Music Lessons"
+            description="Guitar and music theory lessons"
+            panelImage="/images/photos/strat.jpg"
+            circle={true}
+            handleClick={() => window.location.href = "/lessons"}
+          />
           <Panel
             header="About"
             description="Hello fellow person!"
-            panelImage="/images/profile.jpg"
+            panelImage="/images/photos/profile.jpg"
+            circle={true}
             handleClick={() => window.location.href = "/about"}
           />
         </div>

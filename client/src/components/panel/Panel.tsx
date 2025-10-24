@@ -2,23 +2,27 @@ import './panel.css';
 
 interface PanelProps {
   panelImage?: string;
+  circle?: boolean;
   header?: string
   description?: string;
   handleClick: () => void;
 }
 
 export default function Panel(props: PanelProps) {
+  const panelImage = props.panelImage || "";
+  const circularClass = props.circle ? 'circle' : '';
   const header = props.header || "Panel Title";
   const description = props.description || "description";
-  const panelImage = props.panelImage || "";
   
   return (
     <div className="panel" onClick={props.handleClick}>
-      <div className="panel-content">
-        <img src={panelImage}/>
+      <div className={`panel-content ${circularClass}`}>
+        <div>
+          <img src={panelImage}/>
+        </div>
       </div>
       <div className="panel-header">
-        <h5>{header}</h5>
+        <h4>{header}</h4>
       </div>
       <div className="panel-description">
         <p>{description}</p>

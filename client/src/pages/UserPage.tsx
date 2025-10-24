@@ -11,10 +11,8 @@ function UserPage() {
   return (
     <div id='user-page' className="container">
       <h2> UserPage </h2>
-      <div className='column'>
-        <div className='item left'>
-          Features coming soon
-        </div>
+      <div className='item left'>
+        Features coming soon
       </div>
     </div>
   );

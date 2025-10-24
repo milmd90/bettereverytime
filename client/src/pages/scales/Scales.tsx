@@ -1,32 +1,45 @@
 import './scales.css';
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useEffect, useState } from 'react';
 import ColorKey from '../../components/tabulator/color-key/ColorKey';
 import Scale from '../../components/scale/Scale';
 import { IScalePattern, IScaleQuality } from '../../helpers/common';
+import { useSearchParams } from 'react-router-dom';
+import CustomLink from '../../components/CustomLink';
 
 export default function Scales() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [root, setRoot] = useState('D');
-  const [dropdownValue, setDropdownValue] = useState('major');
+  const [dropdownValue, setDropdownValue] = useState('major-scale');
   const [quality, setQuality] = useState<IScaleQuality>('Major');
   const [pattern, setPattern] = useState<IScalePattern>('Scale');
+
+  useEffect(() => {
+    const page = searchParams.get('page');
+    handleDropdownChange(page || 'major-scale');
+  }, [searchParams]);
 
   function onRootChange(e: ChangeEvent<HTMLSelectElement>) {
     setRoot(e.target.value);
   }
 
   function onDropdownChange(e: ChangeEvent<HTMLSelectElement>) {
-    const patternValue = e.target.value;
-    setDropdownValue(patternValue);
+    const page = e.target.value
+    setSearchParams({page})
+    handleDropdownChange(page);
+  }
 
-    setQuality(patternValue.includes('major') ? 'Major' : 'Minor');
+  function handleDropdownChange(dropdownValue: string) {
+    setDropdownValue(dropdownValue);
+
+    setQuality(dropdownValue.includes('major') ? 'Major' : 'Minor');
 
     let pattern: IScalePattern = 'Scale';
-    if (patternValue.includes('penta')) {
+    if (dropdownValue.includes('pentatonic')) {
       pattern = 'Pentatonic Scale';
-    } else if (patternValue.includes('arp')) {
-      pattern = 'Arpeggio';
-    } else if (patternValue.includes('7')) {
+    } else if (dropdownValue.includes('7')) {
       pattern = '7th Arpeggio';
+    } else if (dropdownValue.includes('arpeggio')) {
+      pattern = 'Arpeggio';
     }
     setPattern(pattern);
   }
@@ -36,9 +49,9 @@ export default function Scales() {
       <h2>Guitar Scale Patterns</h2>
       <div className='column narrow'>
         <div className='item left'>
-          <h4 id='scale-overview'>
+          <h3 id='scale-overview'>
             Overview
-          </h4>
+          </h3>
           <p>
             Below are 6 common patterns for playing scales and arpeggios.
             Each colored circle shows the string and fret location of a note in the pattern.
@@ -48,9 +61,17 @@ export default function Scales() {
             Note: The values for which finger to use are based on the major and minor scales 
               and are sometimes awkward for the other patterns. 
           </p>
+          <p>
+            For suggestions on how to practice these patterns, check out the guitar lessons
+            page by clicking&nbsp;
+            <CustomLink
+              title='here'
+              to='/lessons/scales-and-arpeggios'
+            />.
+          </p>
         </div>
         <div className='item left'>
-          <h4>Use the dropdowns to choose your key and pattern</h4>
+          <h3>Use the dropdowns to choose your key and pattern</h3>
           <p>
             <select className='root' onChange={onRootChange} value={root}>
               <option value='Ab'>A♭</option>
@@ -72,14 +93,14 @@ export default function Scales() {
               <option value='G#'>G#</option>
             </select> &nbsp; 
             <select className='pattern' onChange={onDropdownChange} value={dropdownValue}>
-              <option value='major'>Major Scale</option>
-              <option value='major-penta'>Major Pentatonic Scale</option>
-              <option value='major-7'>Major 7th Arpeggio</option>
-              <option value='major-arp'>Major Arpeggio</option>
-              <option value='minor'>Minor Scale</option>
-              <option value='minor-penta'>Minor Pentatonic</option>
-              <option value='minor-7'>Minor 7th Arpeggio</option>
-              <option value='minor-arp'>Minor Arpeggio</option>
+              <option value='major-scale'>Major Scale</option>
+              <option value='major-pentatonic'>Major Pentatonic Scale</option>
+              <option value='major-7-arpeggio'>Major 7th Arpeggio</option>
+              <option value='major-arpeggio'>Major Arpeggio</option>
+              <option value='minor-scale'>Minor Scale</option>
+              <option value='minor-pentatonic'>Minor Pentatonic</option>
+              <option value='minor-7-arpeggio'>Minor 7th Arpeggio</option>
+              <option value='minor-arpeggio'>Minor Arpeggio</option>
             </select>
           </p>
         </div>
@@ -99,9 +120,9 @@ export default function Scales() {
           <ColorKey showColors={true} />
         </div>
         {/* <div className='item left'> */}
-          {/* <h4 id='scale-names'>
+          {/* <h3 id='scale-names'>
             Pattern Names
-          </h4> */}
+          </h3> */}
           {/* <p>
             There are two ways to refer to each of these patterns.
             The first is by the open chord shape contained in the pattern.
@@ -120,17 +141,6 @@ export default function Scales() {
             The important thing to understand how to use these patterns to play in any key, anywhere on the fretboard.
           </p> */}
         {/* </div> */}
-        <div className='item left'>
-          <h4 id='scale-practice'>
-            Practicing
-          </h4>
-          <p>
-            Each one of these patterns can be used to play a major or minor scale in any key.
-            Use the dropsdown above to practice these patterns in all 12 keys.
-            I plan on improving this page by include more detailed instructions for practicing scale patterns.
-            If you found this information useful, please send me a message!
-          </p>
-        </div>
       </div>
     </div>
   );

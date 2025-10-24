@@ -1,30 +1,17 @@
-import './music-theory.css';
-// import { Link } from 'react-router-dom';
-import { HashLink } from 'react-router-hash-link';
-import { customScroll } from '../../helpers/page';
+import '../../components/lessons/lessons.css';
+import { getSectionHeader } from '../../helpers/lessons';
 
 function MusicTheory(): React.ReactElement {
-  const getSectionHeader = (title: string) => {
-    const id = title.toLowerCase()
-      .replace(/\s+/g, '-')
-      .replace(/[.!?\\]/g, '');
-
-    return (
-      // Use HashLink to allow smooth scrolling to the section
-      <h4 id={id}>
-        <HashLink to={`/music-theory#${id}`} scroll={customScroll} >
-          {title}
-        </HashLink>
-      </h4>
-    );
+  const getMusicTheoryHeader = (title: string, section?: string) => {
+    return getSectionHeader(title, 'music-theory', (section || title));
   }
 
   return (
-    <div id='music-theory' className="page center">
+    <div id='music-theory' className="lesson page center">
       <h2>Music Theory</h2>
       <div className='column narrow'>
         <div className='item left'>
-          {getSectionHeader('Sound')}  
+          {getMusicTheoryHeader('Sound')}  
           <p>
             Sound is the perceived experience of acoustic vibrations.
             This is a complicated definition for a simple experience.
@@ -36,7 +23,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Pitch')} 
+          {getMusicTheoryHeader('Pitch')} 
           <p>
             Pitches are named using letters, A, B, C, D, E, F, and G.
             Starting at A and continuing through G, each pitch is perceived as higher than the last.
@@ -49,7 +36,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Notes')} 
+          {getMusicTheoryHeader('Notes')} 
           <p>
             Notes are written representations of musical sounds.
             Every note specifies the pitch and duration of a sound.
@@ -58,7 +45,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Octaves')} 
+          {getMusicTheoryHeader('Octaves')} 
           <p>
             You might be asking, why do pitch names start again with A after G?
             The reason is that in our perception, two pitches will sound very similar when one is exactly twice the frequency of the other.
@@ -70,7 +57,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Intervals')} 
+          {getMusicTheoryHeader('Intervals')} 
           <p>
             An interval is the distance between two pitches.
             The smallest interval in Western music is called a half-step.
@@ -85,7 +72,7 @@ function MusicTheory(): React.ReactElement {
             Both of these intervals are only half-steps.
             Laid out evenly:
           </p>
-          <img src='/images/music-theory/half-steps.png' alt='chromatic scale' />
+          <img src='/images/diagrams/half-steps.png' alt='chromatic scale' />
           <p>
             The piano is a good way to visualize this pattern.
             All of the natural tones are played with white keys.
@@ -94,7 +81,7 @@ function MusicTheory(): React.ReactElement {
             Since E and F and B and C are only a half-step apart, there is no black key in between those keys on the piano.
             This pattern probably seems odd, but will make sense when we discuss the major scale.
           </p>
-          <img src='/images/music-theory/keyboard.png' alt='keyboard' />
+          <img src='/images/diagrams/keyboard.png' alt='keyboard' />
           <p>
             If you start on any note and count the half steps to the next note with the same name, you will count 12 half-steps.
             This means that there are 12 half-steps in an octave.
@@ -106,7 +93,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Harmonic Equivalence')} 
+          {getMusicTheoryHeader('Harmonic Equivalence')} 
           <p>
             You might notice that pitches with accidentals each have two names.
             For instance, one pitch above is labeled both C# and Db.
@@ -116,7 +103,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Chromatic Scale')} 
+          {getMusicTheoryHeader('Chromatic Scale')} 
           <p>
             Simply put, a scale is a pattern of pitches.
             We define scales as the series of intervals it takes to get from one pitch to the next.
@@ -124,7 +111,7 @@ function MusicTheory(): React.ReactElement {
             In the chromatic scale, every interval is a half-step.
             Since every pitch in Western music is a half-step away, the chromatic scale includes every pitch.
           </p>
-          <img src='/images/music-theory/chromatic-scale.png' alt='chromatic scale' />
+          <img src='/images/diagrams/chromatic-scale.png' alt='chromatic scale' />
           <p>
             Since a scale is defined as a series of intervals, we can apply this pattern to any starting pitch.
             Since I started on a C we could refer to this scale as the C chromatic scale.
@@ -133,7 +120,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Major Scale')}  
+          {getMusicTheoryHeader('Major Scale')}  
           <p>
             Modern Western music is built around a scale called the major scale.
             The series of intervals that make the major scale is W W H W W W H (W=whole step; H=half step).
@@ -143,17 +130,17 @@ function MusicTheory(): React.ReactElement {
             Starting on a C, the intervals of the natural tones are the same as the major scale.
             Therefore, if you start on a C and play all the white keys up to the next C, you have played a C major scale.
           </p>
-          <img src='/images/music-theory/keyboard-with-intervals.png' alt='keyboard with intervals' />
+          <img src='/images/diagrams/keyboard-with-intervals.png' alt='keyboard with intervals' />
         </div>
         <div className='item left'>
-          {getSectionHeader('More Intervals')} 
+          {getMusicTheoryHeader('More Intervals')} 
           <p>
             Every Western interval can be written as a multiple of half steps.
             We have learned that 2 half steps is (not surprisingly) a whole step.
             We have also learned that 12 half steps is an octave.
             However, there are many other common intervals whose names will make more sense now that we've learned the major scale.
           </p>
-          <img src='/images/music-theory/intervals.png' alt='more intervals' />
+          <img src='/images/diagrams/intervals.png' alt='more intervals' />
           <p>
             Above is a diagram of every interval between half step and octave plotted against both the C chromatic and C major scales.
             Notice, how these interval names relate to the major scale?
@@ -177,7 +164,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Sheet Music')} 
+          {getMusicTheoryHeader('Sheet Music')} 
           <p>
             Before we get too far ahead of ourselves, it's helpful to discuss how music is written.
             Traditionally, music is written down as "sheet music".
@@ -191,7 +178,7 @@ function MusicTheory(): React.ReactElement {
             Ledger lines can also be added to show notes above or below the staff.
             You can write any pitch with any clef, but most intruments have a preferred clef so that most notes lay on the staff.
           </p>
-          <img src='/images/music-theory/sheet-music.png' alt='sheet-music' />
+          <img src='/images/diagrams/sheet-music.png' alt='sheet-music' />
           <p>
             While reading sheet music is still a useful skill, there are many other ways people read and write music.
             For instance, guitar players often prefer to read "tabs" which more resemble the fretboard of a guitar.
@@ -199,7 +186,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Key')} 
+          {getMusicTheoryHeader('Key')} 
           <p>
             The concepts of keys and scales are very closely related.
             Each scale defines a key with the same name.
@@ -210,7 +197,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Why C major?')} 
+          {getMusicTheoryHeader('Why C major?')} 
           <p>
             The key used most often when discussing music theory, is C major.
             This is not because C major is different from other keys musically.
@@ -230,7 +217,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Exploring other keys')} 
+          {getMusicTheoryHeader('Exploring other keys')} 
           <div className='row'>
             <div className='column'>
               <p>
@@ -247,27 +234,25 @@ function MusicTheory(): React.ReactElement {
                 This means whenever we see an F or C on the staff, play it sharp, unless otherwise indicated.
               </p>
             </div>
-            {/* <img src='/images/music-theory/d-major.png' alt='d major' /> */}
+            {/* <img src='/images/diagrams/d-major.png' alt='d major' /> */}
           </div>
         </div>
         <div className='item left'>
-          {getSectionHeader('Circle of Fifths')} 
-          <div className='row'>  
-            <div className='column'>
-              <p>
-                One way people visualize the 12 major keys is called the circle of fifths.
-                The circle of fifths shows all keys arranged by the interval of a "perfect fifth", the distance between the first and fifth notes of the major scale.
-                At first, this might seem like an odd choice.
-                However, if you look at the accidentals in each key, you can see that adjacent keys share most of the same pitches.
-                Since G major has only one sharp, C and G share 6 of 7 pitches.
-              </p>
-            </div>
-            <img className="circle-of-fifths-diagram desktop" src="/images/music-theory/circle-of-fifths.png" alt="circle-of-fifths"></img>
+          {getMusicTheoryHeader('Circle of Fifths')} 
+          <div className='row'>
+            <p>
+              One way people visualize the 12 major keys is called the circle of fifths.
+              The circle of fifths shows all keys arranged by the interval of a "perfect fifth", the distance between the first and fifth notes of the major scale.
+              At first, this might seem like an odd choice.
+              However, if you look at the accidentals in each key, you can see that adjacent keys share most of the same pitches.
+              Since G major has only one sharp, C and G share 6 of 7 pitches.
+            </p>
+            <img className="diagram desktop" src="/images/diagrams/circle-of-fifths.png" alt="circle-of-fifths"></img>
           </div>
-          <img className="circle-of-fifths-diagram mobile" src="/images/music-theory/circle-of-fifths.png" alt="circle-of-fifths"></img>
+          <img className="diagram mobile" src="/images/diagrams/circle-of-fifths.png" alt="circle-of-fifths"></img>
         </div>
         <div className='item left'>
-          {getSectionHeader('Minor Scale')} 
+          {getMusicTheoryHeader('Minor Scale')} 
           <p>
             So far, I have only mentioned one scale: the major scale.
             There are, however, other scales that follow different patterns of intervals.
@@ -279,7 +264,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Relative Minor')} 
+          {getMusicTheoryHeader('Relative Minor')} 
           <p>
             Instead of starting on a C, what if we played a minor scale starting on an A?
             This would give us the A minor scale: A B C D E F G A.
@@ -307,10 +292,29 @@ function MusicTheory(): React.ReactElement {
             This is because the pitches in C minor are the same as those in Eb major.
             For example, since C is the sixth note in Eb major, C minor and Eb major both use the same notes.
           </p> */}
-          <img src='/images/music-theory/relative-minor.png' alt='relative-minor' />
+          <img src='/images/diagrams/relative-minor.png' alt='relative-minor' />
         </div>
         <div className='item left'>
-          {getSectionHeader('Chords')} 
+          {getMusicTheoryHeader('Pentatonic Scale')} 
+          <p>
+            When people refer to a major or minor scale, they usually mean a major or minor diatonic scale.
+            A diatonic scale is a seven note scale based on the pattern of half and whole steps we have discussed.
+            However, there are also non-diatonic scales.
+            The only non-diatonic scale we will discuss is the pentatonic scale.
+          </p>
+          <p>
+            As you might have guessed from "penta", the pentatonic scale has only 5 notes.
+            You can think of the pentatonic scale as a subset of notes from the diatonic scale.
+            Specifically, the major diatonic scale includes the 1st, 2nd, 3rd, 5th, and 6th notes 
+              from the major diatonic scale.
+            There is also a minor pentatonic scale, which includes the 1st, 3rd, 4th, 5th, and 7th notes
+              from the minor diatonic scale.
+            Just like relative major and minor diatonic scales, relative pentatonic scales also share the 
+              same set of notes.
+          </p>
+        </div>
+        <div className='item left'>
+          {getMusicTheoryHeader('Chords')} 
           <p>
             A chord is any group of pitches played together.
             However, we usually think of chords as following a simple pattern.
@@ -347,7 +351,18 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Minor Chords')} 
+          {getMusicTheoryHeader('Arpeggios')} 
+          <p>
+            Arpeggios and chords are very similar; 
+            the difference being that notes in a chord are played at the same time, 
+              and arpeggios one after the other like a scale.
+            For example, a D major arpeggio is just the notes of a D major chord played, either ascending or descending.
+            Since a D major chord is D, F# and A played together,
+              we could play a D major arpeggio by playing D, F#, then A.
+          </p>
+        </div>
+        <div className='item left'>
+          {getMusicTheoryHeader('Minor Chords')} 
           <p>
             The same way we make major chords using the major scale, we can make minor chords using the minor scale.
             Let's start by making an A minor chord using the A minor scale.
@@ -365,7 +380,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Diatonic Chords')} 
+          {getMusicTheoryHeader('Diatonic Chords')} 
           <p>
             What if we followed the pattern of playing the 1st, 3rd, and 5th, notes of a scale
               but didn't start on the first note of the scale?
@@ -383,7 +398,7 @@ function MusicTheory(): React.ReactElement {
           <p>
             Below is a diagram showing 7 diatonic chords for the key of C major.
           </p>
-          <img src='/images/music-theory/diatonic-triads.png' alt='diatonic triads' />
+          <img src='/images/diagrams/diatonic-triads.png' alt='diatonic triads' />
           <p>
             We see above that the diatonic chords in the key of C major include 
               C major, D minor, E minor, F major, G major, A minor, and B diminished.
@@ -405,7 +420,7 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         <div className='item left'>
-          {getSectionHeader('Seventh Chords')} 
+          {getMusicTheoryHeader('Seventh Chords')} 
           <p>
             Not all chords are made of only 3 notes. 
             If instead we take the 1st, 3rd, 5th, and 7th notes of a scale, we have a "seventh chord".
@@ -414,7 +429,7 @@ function MusicTheory(): React.ReactElement {
           <p>
             Below is another diagram showing 7 diatonic 7th chords in the key of C major.
           </p>
-          <img src='/images/music-theory/diatonic-sevenths.png' alt='diatonic seventh chords' />
+          <img src='/images/diagrams/diatonic-sevenths.png' alt='diatonic seventh chords' />
           <p>
             As you can see above, we have 4 different types of diatonic seventh chords.
             Where do we get the names for these chords?
@@ -456,24 +471,24 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         {/* <div className='item left'>
-          <h4 id='roman-numerals'>
+          <h3 id='roman-numerals'>
             Roman Numeral System
-          </h4>
+          </h3>
           <p>
             One key aspect of diatonic chords is that follow the same pattern regardless of what key you choose.
             This 
           </p>
-          <img src='/images/music-theory/roman-numeral.png' alt='diatonic agnostic of key' />
+          <img src='/images/diagrams/roman-numeral.png' alt='diatonic agnostic of key' />
         </div> */}
         {/* <div className='item left'>
-          <h4 id='chord-progressions'>
+          <h3 id='chord-progressions'>
             Chord Progressions
-          </h4>
+          </h3>
           <p>
           </p>
         </div> */}
         <div className='item left'>
-          {getSectionHeader('More to come...')} 
+          {getMusicTheoryHeader('More to come...')} 
           <p>
             Thank you for reading!
             If you got this far, please reach out to me and let me know your thoughts.
@@ -482,9 +497,9 @@ function MusicTheory(): React.ReactElement {
           </p>
         </div>
         {/* <div className='item left'>
-          <h4 id='guitar-lessons'>
+          <h3 id='guitar-lessons'>
             Continue Learning
-          </h4>
+          </h3>
           <p>
             <Link className="center" to={`/guitar-lessons`}>
               Click here to learn about playing guitar!

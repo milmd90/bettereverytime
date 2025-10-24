@@ -1,0 +1,49 @@
+.lesson ul {
+  font-size: 13pt;
+}
+
+.lesson img {
+  width: 100%;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+/* mobile default */
+.diagram {
+  max-width: 250px;
+}
+
+.diagram.mobile {
+  align-self: center;
+}
+
+.diagram.desktop {
+  position: relative;
+  top: -15px;
+  width: 40%;
+  margin-left: 20px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.tab-excerpt {
+  min-width: 250px;
+  margin-right: 10px;
+}
+
+#scales-and-arpeggios-table table {
+  border-collapse: collapse;
+  width: 500px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+#scales-and-arpeggios-table td {
+  width: 0;
+  border: 1px solid #aaa;
+}
+
+.pattern-column {
+  padding-left: 8px;
+  text-align: left;
+}

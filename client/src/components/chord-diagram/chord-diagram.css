@@ -1,31 +1,27 @@
 .chord-diagram {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   position: absolute;
   z-index: 1;
-}
-
-.chord-diagram.hide {
-  display: none;
-}
-
-.labelled-fretboard {
-  display: flex;
-  flex-direction: row;
   transform: rotate(90deg) scale(.7);
   background-color: #f6f6f6;
   border: 1px solid black;
   border-radius: 8px;
 }
 
-.fretboard-label {
+.chord-diagram.hide {
+  display: none;
+}
+
+.chord-diagram-label {
   writing-mode: sideways-lr;
   margin: 0 4px 0 8px;
   font-size: 20px;
 }
 
 .chord-diagram .fretboard {
+  flex-direction: column;
   padding: 12px 12px 0 0;
 }
 

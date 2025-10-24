@@ -19,7 +19,10 @@ import {
   Home,
   Login,
   MusicTheory,
-  GuitarLessons,
+  Lessons,
+  IntroLesson,
+  ScaleLesson,
+  CAGEDLesson,
   Profile,
   // Return,
   Scales,
@@ -28,6 +31,7 @@ import {
   UserPage
 } from './pages/index.ts';
 import OutsideClickHandler from './components/OutsideClickHandler.tsx';
+import ScrollToTop from './components/ScrollToTop.ts';
 
 const httpLink = createHttpLink({
   uri: '/graphql',
@@ -74,6 +78,7 @@ function App() {
               />
             </OutsideClickHandler>
             <div className='app-page'>
+              <ScrollToTop />
               <Routes>
                 <Route
                   path="/"
@@ -92,12 +97,24 @@ function App() {
                   element={<Login />}
                 />
                 <Route
-                  path="/music-theory"
+                  path="/lessons"
+                  element={<Lessons />}
+                />
+                <Route
+                  path="lessons/music-theory"
                   element={<MusicTheory />}
                 />
                 <Route
-                  path="/guitar-lessons"
-                  element={<GuitarLessons />}
+                  path="/lessons/intro-to-guitar"
+                  element={<IntroLesson />}
+                />
+                <Route
+                  path="/lessons/scales-and-arpeggios"
+                  element={<ScaleLesson />}
+                />
+                <Route
+                  path="/lessons/caged-system"
+                  element={<CAGEDLesson />}
                 />
                 <Route
                   path="/profile"

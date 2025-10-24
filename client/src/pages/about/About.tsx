@@ -6,7 +6,7 @@ function About() {
     <div id='about' className="page">
       <div className='item center column'>
         <div className='item center'>
-          <img id='headshot' src="/images/profile.jpg" alt="MDM"/>
+          <img id='headshot' src="/images/photos/profile.jpg" alt="MDM"/>
         </div>
         <h2>Hey!</h2>
         <p>
