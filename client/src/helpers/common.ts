@@ -45,7 +45,7 @@ export interface IScale {
 export type ScaleString = keyof IScale;
 
 export type IScaleQuality = 'Major' | 'Minor';
-export type IScalePattern = 'Scale' | 'Pentatonic Scale' | '7th Arpeggio' | 'Arpeggio';
+export type IScalePattern = 'Chord' | 'Scale' | 'Pentatonic Scale' | '7th Arpeggio' | 'Arpeggio';
 
 export interface IFingers {
   "first": number[],

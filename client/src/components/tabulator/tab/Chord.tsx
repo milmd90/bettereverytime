@@ -223,7 +223,7 @@ function Chord(props: {
   }, [params, loading, data]);
 
   return (
-    <div className="chord">
+    <div className='tab-chord'>
       <Display
         tab={loading ? emptyTab : removeHiddenStrings(currentTab, hiddenStrings)}
         root={params.root}

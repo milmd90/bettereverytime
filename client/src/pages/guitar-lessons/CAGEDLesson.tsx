@@ -170,7 +170,7 @@ function CAGEDFretboard(props: {
       <LabelledFretboard
         root={'F'}
         quality='Major'
-        pattern='Scale'
+        pattern='Chord'
         shape={props.shape}
         frets={props.frets || notes}
         ghostNotes={notes}
