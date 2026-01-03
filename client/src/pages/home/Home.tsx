@@ -1,23 +1,9 @@
-import { useState } from 'react';
 import Panel from "../../components/panel/Panel";
-import Banner from '../../components/banner/Banner';
-import { BANNER_CLOSED_FLAG, hasLocalFlag, setLocalFlag } from '../../utils/localHostHelper';
 
 function Home() {
-  const [showBanner, setShowBanner] = useState(!hasLocalFlag(BANNER_CLOSED_FLAG));
-
-  function handleBannerClose() {
-    setLocalFlag(BANNER_CLOSED_FLAG);
-    setShowBanner(false);
-  }
-
   return (
     <div id='home' className="page">
       <div className='center column'>
-        {showBanner && <Banner
-          handleClick={handleBannerClose}
-        />}
-
         <h2>Welcome to Better Every Time!</h2>
         <h3>Guitar Tools and Lessons</h3>
         <div className="panels"> 
