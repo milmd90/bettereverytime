@@ -32,6 +32,7 @@
 }
 
 #scales-and-arpeggios-table table {
+  font-size: larger;
   border-collapse: collapse;
   width: 500px;
   margin-top: 8px;
